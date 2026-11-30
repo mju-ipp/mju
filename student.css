@@ -222,3 +222,19 @@ body{background:var(--v-bg); color:var(--v-ink); font-variant-numeric:tabular-nu
 .w24-ex .ex-b{margin:2px 12px 6px; font-size:13px; line-height:1.6; color:var(--v-ink)}
 .w24-ex .ex-no{margin:2px 12px 6px; padding-left:18px; font-size:12.5px; line-height:1.6; color:var(--v-mute)}
 .w24-ex .ex-n{margin:6px 12px 12px; font-size:12px; color:var(--v-mute)}
+
+/* (11/30 개편) 홈 맨 위 '할 일' 카드 · 접힌 이번 달 OJT · 복사 안내 · 고용24 한 줄 */
+.today-card .ph-card-title{display:flex;align-items:center;gap:6px}
+.today-card .today-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--v-warn,#d9480f);color:#fff;font-size:13px;font-weight:700}
+.today-card .todo-item .tt{font-size:16px}
+.today-card .todo-item .td{font-size:14px}
+.today-card .dday{font-size:14px}
+.today-none{margin:4px 0 0;font-size:15px;color:var(--v-mute)}
+.op-fold{margin-top:14px;border:1px solid var(--v-line);border-radius:6px;padding:0 12px}
+.op-fold>summary{cursor:pointer;padding:12px 0;font-size:15px;font-weight:600;list-style-position:inside}
+.op-fold .op-fold-us{display:block;margin-top:2px;font-size:13.5px;font-weight:400;color:var(--v-mute)}
+.op-fold[open]>summary{border-bottom:1px solid var(--v-line);margin-bottom:8px}
+.ojd-copy:disabled{opacity:.45;cursor:default}
+.ojd-hint{margin:6px 0 0;font-size:13px;color:var(--v-mute)}
+.w24-one{margin:6px 0 10px;font-size:14px;line-height:1.55}
+.has-tabbar .home-back{display:none}

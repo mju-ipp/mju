@@ -12,7 +12,7 @@
   <script src="./config.js"></script>
   <style>
     /* [TASKS v2] 홈 할 일 완료 체크 버튼 */
-    .task-chk{flex:none;font:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;border:1.5px solid var(--blue-600);background:transparent;color:var(--blue-600);cursor:pointer;white-space:nowrap}
+    .task-chk{flex:none;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;min-height:40px;border-radius:8px;border:1.5px solid var(--blue-600);background:transparent;color:var(--blue-600);cursor:pointer;white-space:nowrap}
     .task-chk.done{border-color:var(--success-500);color:var(--success-500);background:var(--success-50)}
     .task-chk:disabled{opacity:.5;cursor:default}
   </style>
@@ -59,11 +59,7 @@
           <div class="w24">
             <p class="w24-t">학습일지(학습활동서) 작성은 고용24에서</p>
             <p class="w24-path">로그인한 뒤 <b>마이페이지</b> › <b>일학습병행훈련</b> › <b>학습진행현황</b></p>
-            <ul class="w24-form">
-              <li>첫 줄: <b>능력단위 - 능력단위요소 (n시간)</b> · 일정 달력에서 그 날 눌러 복사</li>
-              <li>본문: 그날 한 일을 자기 말로 · 학습모듈·전날 내용 복사 금지</li>
-              <li>능력단위 두 개인 날은 두 항목으로 나눠 쓰기</li>
-            </ul>
+            <p class="w24-one">첫 줄은 달력에서 그 날을 눌러 복사, 본문은 그날 한 일을 <b>자기 말로</b></p>
             <!-- (11/5 사용자) 학습일지 작성 예시 — 보고서 Ⅲ-2 와 같은 예시(기획사무 직무) -->
             <details class="w24-ex"><summary>작성 예시 보기</summary>
               <p class="ex-h">① 능력단위 하나인 날 · 6시간</p>
@@ -85,25 +81,13 @@
             <a class="mju-btn mju-btn--full" href="https://www.work24.go.kr/cm/z/b/0210/openLginPage.do" target="_blank" rel="noopener">고용24 로그인 ↗</a>
           </div>
         </div>
-        <p class="menu-group-label" style="margin-top:14px">소식</p>
+        <!-- (11/30 개편) 공지·자료·대화방은 아래 탭에 있어 홈 타일에서 뺌(중복). 나머지는 '더보기' 한 묶음 -->
+        <p class="menu-group-label" style="margin-top:14px">더보기</p>
         <div class="menu-grid">
-          <a href="./notice.html"   class="menu-tile"><span class="mi"><i data-lucide="megaphone"></i></span><span class="ml">공지사항</span></a>
-          <a href="./library.html"  class="menu-tile"><span class="mi"><i data-lucide="folder"></i></span><span class="ml">자료실</span></a>
           <a href="./company.html" id="m-coojt" class="menu-tile" style="display:none"><span class="mi"><i data-lucide="calendar-check"></i></span><span class="ml">우리 학생 OJT (출결·일정)</span></a>
-          <!-- (10/22 사용자) '내 학습기업' 타일 뺌 — 복원 시 mycompany.html 타일(id m-myco) 되살리기 -->
-        </div>
-        <p class="menu-group-label">소통·참여</p>
-        <div class="menu-grid">
-          <!-- [sql/65] 대화방(기업방·1:1) — 학생에게만 -->
-          <a href="./chat.html" id="m-chat" class="menu-tile" style="display:none"><span class="mi"><i data-lucide="messages-square"></i></span><span class="ml">대화방 (우리 회사·선생님)</span></a>
-          <!-- (10/22 사용자) 1:1 상담 타일 뺌 — 아래 탭과 함께. 복원 시 consult.html 타일 되살리기 -->
-          <!-- (2026-08-19) 투표 기능 폐지 — 복원 시 vote.html 복구 + 이 타일·admin 투표 탭·sw 캐시 목록 되살리기 -->
-          <a href="./survey.html" id="m-survey" class="menu-tile"><span class="mi"><i data-lucide="clipboard-list"></i></span><span class="ml">만족도 조사</span></a>
           <a href="./faq.html" class="menu-tile"><span class="mi"><i data-lucide="circle-help"></i></span><span class="ml">자주 묻는 질문</span></a>
-        </div>
-        <p class="menu-group-label">설정</p>
-        <div class="menu-grid">
-          <a href="./install.html"  class="menu-tile"><span class="mi"><i data-lucide="bell"></i></span><span class="ml">알림 설정</span></a>
+          <a href="./install.html"  class="menu-tile"><span class="mi"><i data-lucide="bell"></i></span><span class="ml">알림 받기</span></a>
+          <a href="./survey.html" id="m-survey" class="menu-tile"><span class="mi"><i data-lucide="clipboard-list"></i></span><span class="ml">만족도 조사</span></a>
         </div>
         <div class="ph-foot-links" style="margin-top:16px">
           <a href="./privacy.html">개인정보 처리방침</a><span>·</span><a href="#" id="resignup">다른 정보로 다시 가입</a>
@@ -251,7 +235,7 @@
             <div class="status" id="help-status"></div>
           </div>
           <p class="note" id="cfgwarn" style="display:none;color:var(--err)">
-            ⚠️ 아직 Supabase 연결이 설정되지 않았습니다. config.js 를 먼저 채워주세요(README_SETUP.md 참고).
+            지금은 앱에 연결할 수 없어요. 센터 담당 선생님께 알려 주세요.
           </p>
         </form>
       </div>
@@ -357,7 +341,6 @@
         }
         // 학생: 내 출석 진도 카드 (sql/42·44 — 코드 또는 토큰, RPC·데이터 없으면 조용히 미표시)
         if (_prof.target_type === 'student') document.getElementById('w24').style.display = '';
-        if (_prof.target_type === 'student' && (_prof.code || _prof.token)) document.getElementById('m-chat').style.display = '';
         if (_prof.target_type === 'student' && (_prof.code || _prof.token)) renderOjtPlan(_prof);
         if (_prof.target_type === 'student' && (_prof.code || _prof.token)) renderAttendance(_prof);
         renderSchedule(_prof);
@@ -440,10 +423,12 @@
         if (!sel) return;
         const box = sel.closest('.ojd-u').querySelector('.ojd-line');
         box.textContent = diaryFirstLine(sel.dataset.u, sel.value, sel.dataset.h);
+        const cp = sel.closest('.ojd-u').querySelector('.ojd-copy'); if (cp) cp.disabled = !sel.value;
+        const hn = sel.closest('.ojd-u').querySelector('.ojd-hint'); if (hn) hn.hidden = !!sel.value;
       });
       document.addEventListener('click', async ev => {
         const b = ev.target.closest && ev.target.closest('.ojd-copy');
-        if (!b) return;
+        if (!b || b.disabled) return;
         const txt = b.closest('.ojd-u').querySelector('.ojd-line').textContent;
         try { await navigator.clipboard.writeText(txt); b.textContent = '복사됨'; }
         catch (_) { const r = document.createRange(); r.selectNodeContents(b.closest('.ojd-u').querySelector('.ojd-line')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '길게 눌러 복사'; }
@@ -480,7 +465,7 @@
       const big = u => {
         const i = info(u), els = (i && i.elements) || [];
         const mu = bigYm && mUnits(bigYm) ? mUnits(bigYm).find(x => x.unit === u) : null;
-        const meta = mu ? `<span> · 이번 달 ${Number(mu.hours)}시간${mu.days ? ` · ${mu.days}일` : ''}</span>${i && i.hours != null ? `<small class="op-guide">학습안내서 ${Number(i.hours)}시간 중</small>` : ''}`
+        const meta = mu ? `<span> · 이번 달 ${Number(mu.hours)}시간${mu.days ? ` · ${mu.days}일` : ''}</span>${i && i.hours != null ? `` : ''}`
           : (i && i.hours != null ? `<span> · ${Number(i.hours)}시간</span>` : '');
         return `<div class="op-big"><p class="op-bn">${e(u)}${meta}</p>` +
           (els.length ? `<ol class="op-els">${els.map(el => `<li><details><summary>${e(el.name)}</summary><ul>${(el.tasks || []).map(t => `<li>${e(t)}</li>`).join('')}</ul></details></li>`).join('')}</ol>` : '') +
@@ -491,17 +476,16 @@
         const ym = String(cur.month).slice(0, 7);
         bigYm = ym;
         const us = mUnits(ym) ? mUnits(ym).map(x => x.unit) : unitsOf(cur);
-        h += `<p class="menu-group-label" style="margin-top:14px">${ym === curYm ? '이번 달 OJT' : '다음 OJT'} · ${moName(ym)}${cur.planned != null ? ` 예정 ${Number(cur.planned)}시간` : ''}</p>` +
-          `<div class="op-cur">` + (us.length ? us.map(big).join('') : `<p class="op-none">능력단위 아직 없음</p>`) +
-          (us.some(u => ((info(u) || {}).elements || []).length) ? `<p class="oj-copy">참고만 하고 <b>자기 말로</b> 바꿔 쓰기 — 그대로 복사 시 공단 모니터링 대상</p>` : '') +
-          `</div>`;
+        // (11/30 개편) 홈이 길어 접어 둠 — 제목 줄에 능력단위 이름만, 누르면 요소
+        h += `<details class="op-fold"><summary>${ym === curYm ? '이번 달 OJT' : '다음 OJT'} · ${moName(ym)}${cur.planned != null ? ` ${Number(cur.planned)}시간` : ''}<span class="op-fold-us">${us.map(e).join(' · ') || '능력단위 아직 없음'}</span></summary>` +
+          `<div class="op-cur">` + (us.length ? us.map(big).join('') : '') + `</div>`;
       }
       h += `<details class="op-all"><summary>전체 월 보기</summary><div class="op-list">` + rows.map(r => {
         const ym = String(r.month).slice(0, 7), mu = mUnits(ym), us = mu ? mu.map(x => x.unit) : unitsOf(r);
         const hOf = u => { const x = mu && mu.find(y => y.unit === u); if (x) return Number(x.hours); const i = info(u); return i && i.hours != null ? Number(i.hours) : null; };
         return `<div class="op-row${ym === curYm ? ' now' : ym < curYm ? ' past' : ''}"><span class="op-mo">${moName(ym)}</span><span class="op-p">${r.planned != null ? Number(r.planned) + 'h' : '—'}</span>` +
           `<span class="op-us">${us.map(u => { const hh = hOf(u); return `<span>${e(u)}${hh != null ? ` <small>${hh}h</small>` : ''}</span>`; }).join('') || '—'}</span></div>`;
-      }).join('') + `</div><p class="op-note">${Object.keys(sd.monthUnits || {}).length ? 'h = 그 달 배정 시간(행정지원시스템 시간표) · 배정이 없는 달은 학습안내서 전체 시간' : 'h = 그 능력단위 전체 시간(학습안내서 기준)'}</p></details>`;
+      }).join('') + `</div><p class="op-note">${Object.keys(sd.monthUnits || {}).length ? 'h = 그 달 배정 시간 · 배정이 없는 달은 능력단위 전체 시간' : 'h = 그 능력단위 전체 시간'}</p></details>` + (cur ? '</details>' : '');
       const box = document.getElementById('ojt-plan');
       box.innerHTML = h;
       box.style.display = '';
@@ -561,7 +545,7 @@
     if (!_centerBlocked && !(_prof && _prof.name) && !_obSeen && !isStandalone() && !_convert && !_linkCode) {   // (10/27) 개인 링크(현장 설치)는 소개 건너뜀
       const slides = [
         { icon: 'megaphone',  t: '공지·자료·일정을 한곳에서',      s: '공동훈련센터 공지사항, 학습안내서·서식, 외부평가·마감 일정을 앱 하나로 확인' },
-        { icon: 'user-check', t: '가입은 이름·휴대폰이면 끝',      s: '센터 명단과 자동 대조, 30초면 가입. 직무·기업 정보는 명단에서 자동 입력' },
+        { icon: 'user-check', t: '가입은 초대코드만 넣으면 끝',      s: '30초면 가입. 이름·직무·기업은 센터 명단에서 자동으로 채워져요' },
         { icon: 'bell-ring',  t: '홈 화면에 추가하고 알림 받기',   s: '가입 후 "홈 화면에 추가"하면 앱처럼 사용, 새 공지는 푸시 알림으로 수신. 아이폰은 Safari에서 열기' },
       ];
       let obIdx = 0;
@@ -859,15 +843,27 @@
         }
         const dd = dday(r.event_date); return `<span class="dday ${dd.cls}">${dd.label}</span>`;
       };
+      // (11/30 개편) 홈 맨 위 '할 일' — 아직 안 한 할 일(지난 7일 놓친 것 ~ 다음 달 7일 마감, 마감 미정)만. 달력 아래 목록에서는 뺌(중복)
+      const isOpenTask = r => r.task_id && !myChecks.has(r.task_id) && (!isCompany || r.aud === '기업');
+      function todoCard() {
+        if (isCompany) return '';
+        const lim = ymAdd(thisYm, 1) + '-07';
+        const open = all.filter(r => isOpenTask(r) && r.event_date >= weekAgoStr && r.event_date <= lim).concat(undated.filter(isOpenTask));
+        const rows = open.slice(0, 5).map(r => rowHtml(r, r.event_date ? badgeOf(r) : `<span class="dday muted">미정</span>`)).join('');
+        return `<div class="card today-card"><p class="ph-card-title"><i data-lucide="list-checks"></i> 할 일${open.length ? ' <b class="today-n">' + open.length + '</b>' : ''}</p>` +
+          (rows || `<p class="today-none">지금 남은 할 일이 없어요</p>`) +
+          (open.length > 5 ? `<p class="ph-note" style="margin:8px 0 0">나머지 ${open.length - 5}건은 아래 달력 목록에</p>` : '') + `</div>`;
+      }
       function monthList(ym) {
         let rs = all.filter(r => r.event_date.slice(0, 7) === ym);
-        if (ym === thisYm) {
+        if (ym === thisYm && !isCompany) rs = rs.filter(r => !isOpenTask(r));   // 위 '할 일' 카드에 있음
+        if (ym === thisYm && isCompany) {
           rs = all.filter(r => r.task_id && r.event_date < ym + '-01' && r.event_date >= weekAgoStr).concat(rs);   // 지난달 말 놓친 마감
           // 다음 달 1~7일 마감 할 일도 이번 달 목록 끝에 — 옛 '다가오는 일정'처럼 월초 마감(학습활동서 3일 등)을 미리 보이게
           const nextYm = ymAdd(ym, 1);
           rs = rs.concat(all.filter(r => r.task_id && r.event_date.slice(0, 7) === nextYm && Number(r.event_date.slice(8)) <= 7));
         }
-        const und = ym === thisYm ? undated : [];   // 마감 미정 할 일은 이번 달 목록 끝에
+        const und = ym === thisYm ? undated.filter(r => !(!isCompany && isOpenTask(r))) : [];   // 마감 미정 할 일은 이번 달 목록 끝에(안 한 것은 위 '할 일' 카드)
         const kinds = [...new Set(rs.map(r => r.kind).concat(und.length ? ['할 일'] : []).filter(Boolean))];
         if (homeKind && !kinds.includes(homeKind)) homeKind = '';
         const shown = rs.filter(r => !homeKind || r.kind === homeKind);
@@ -909,7 +905,6 @@
           const meta = info && info.hours != null ? `<span class="oj-u-meta">학습안내서 ${Number(info.hours)}시간</span>` : '';
           if (!els.length) return `<div class="oj-u"><span class="oj-u-n">${esc(u)}</span>${meta}</div>`;
           return `<details class="oj-u"><summary><span class="oj-u-n">${esc(u)}</span>${meta}<span class="oj-u-more">요소 보기</span></summary>` +
-            `<p class="oj-copy">참고만 하고 <b>자기 말로</b> 바꿔 쓰기 — 그대로 복사 시 공단 모니터링 대상</p>` +
             els.map((el, i) => `<details class="oj-el"><summary>${i + 1}. ${esc(el.name)}</summary><ul>${(el.tasks || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('') +
             `</details>`;
         }).join('');
@@ -926,7 +921,9 @@
             els.map(el => `<option value="${esc(el.name)}">${esc(el.name)}</option>`).join('') + `</select>` : '';
           return `<div class="oj-u ojd-u"><div class="ojd-head"><span class="oj-u-n">${esc(x.unit)}</span><span class="ojd-h">${Number(x.hours)}시간</span>` +
             (x.src === 'teacher' ? `<span class="oj-u-meta">현장교사 수정${x.by ? ' · ' + esc(x.by) : ''}</span>` : '') + `</div>` +
-            `<div class="ojd-row"><span class="ojd-line">${esc(diaryFirstLine(x.unit, '', x.hours))}</span><button type="button" class="ojd-copy">복사</button></div>` + opts + `</div>`;
+            // (11/30 레드팀) 요소를 고르기 전 [복사]는 '(능력단위요소)' 글자가 그대로 복사됐음 → 고를 때까지 막음
+            `<div class="ojd-row"><span class="ojd-line">${esc(diaryFirstLine(x.unit, '', x.hours))}</span><button type="button" class="ojd-copy" disabled>복사</button></div>` + opts +
+            (els.length ? `<p class="ojd-hint">능력단위요소를 고르면 복사할 수 있어요</p>` : `<p class="ojd-hint">능력단위요소는 학습안내서를 보고 직접 적어 주세요</p>`) + `</div>`;
         }).join('');
         h += `<ul class="oj-copy ojd-list"><li>첫 줄은 위 문구</li><li>본문은 그날 한 일을 <b>자기 말로</b></li>${us.length > 1 ? '<li>능력단위 두 개인 날은 <b>두 항목</b>으로 나눠 쓰기</li>' : ''}</ul>`;
         return h;
@@ -945,8 +942,7 @@
               const meta = info && info.hours != null ? `<span class="oj-u-meta">학습안내서 ${Number(info.hours)}시간</span>` : '';
               if (!els.length) return `<div class="oj-u"><span class="oj-u-s">${esc(x.s)}</span><span class="oj-u-n">${esc(x.u)}</span>${meta}</div>`;
               return `<details class="oj-u"><summary><span class="oj-u-s">${esc(x.s)}</span><span class="oj-u-n">${esc(x.u)}</span>${meta}<span class="oj-u-more">요소 보기</span></summary>` +
-                `<p class="oj-copy">참고만 하고 <b>자기 말로</b> 바꿔 쓰기 — 그대로 복사 시 공단 모니터링 대상</p>` +
-                els.map((el, i) => `<details class="oj-el"><summary>${i + 1}. ${esc(el.name)}</summary><ul>${(el.tasks || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('') +
+                    els.map((el, i) => `<details class="oj-el"><summary>${i + 1}. ${esc(el.name)}</summary><ul>${(el.tasks || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('') +
                 `</details>`;
             }).join('');
             return;
@@ -1010,7 +1006,7 @@
           const cls = 'cal-cell' + (evts.length ? ' has' : '') + (sch ? ' offjt' : att.length ? ' ojt' : '') + (ds < todayStr ? ' past' : '') + (ds === todayStr ? ' today' : '') + (ds === homeSel ? ' sel' : '');
           cells += any ? `<button type="button" class="${cls}" data-d="${ds}" aria-label="${fmtDate(ds)} 보기">${inner}</button>` : `<span class="${cls}">${inner}</span>`;
         }
-        mount.innerHTML =
+        mount.innerHTML = todoCard() +
           `<div class="card accent">` +
             `<p class="ph-card-title"><i data-lucide="calendar-days"></i> 일정</p>` +
               `<div class="cal-head" style="margin-bottom:8px">` +
