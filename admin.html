@@ -2482,7 +2482,7 @@
       if (regSeg === 'company') {
         if (ccReady) {
           const joined = regCache.filter(r => r.target_type === 'company' && r.signed).length;
-          cntTxt += ' · 가입 ' + joined + ' · 미가입 ' + (segTotal - joined) + ' (노션 HRD담당자 명단 기준)';
+          cntTxt += ' · 가입 ' + joined + ' · 미가입 ' + (segTotal - joined) + ' (기업 담당자 명단 기준)';
         } else cntTxt += ' — 앱 가입자만 표시 (HRD담당자 명단 연동은 시스템 담당자에게 설정 12·동기화 적용을 요청)';
       }
       $('rg-count').textContent = cntTxt + (rows.length !== segTotal ? ' · 필터 ' + rows.length + '명' : '');
@@ -2597,7 +2597,7 @@
             db.style.marginLeft = '6px'; db.title = '이 가입 기록 삭제'; db.setAttribute('aria-label', '가입 기록 삭제');
             db.innerHTML = '<i data-lucide="trash-2"></i>';
             db.addEventListener('click', async () => {
-              if (!confirm(`'${r.name || '(이름 없음)'} / ${r.company || '-'}' 가입 기록을 삭제할까요?\n앱 가입 행만 지워지고 노션 명단에는 영향이 없어요.`)) return;
+              if (!confirm(`'${r.name || '(이름 없음)'} / ${r.company || '-'}' 가입 기록을 삭제할까요?\n앱 가입 행만 지워지고 기업 담당자 명단에는 영향이 없어요.`)) return;
               db.disabled = true;
               // .select()로 실제 삭제 행을 확인 — RLS가 막으면 에러 없이 0행이라 성공으로 오인됨
               const { data: del, error } = await supabase.from('registrations').delete().eq('id', r.id).select('id');
@@ -2620,7 +2620,7 @@
             db2.style.marginLeft = '6px'; db2.title = '명단에서 이 담당자 삭제'; db2.setAttribute('aria-label', '담당자 명단에서 삭제');
             db2.innerHTML = '<i data-lucide="trash-2"></i>';
             db2.addEventListener('click', async () => {
-              if (!confirm(`'${r.name || '(이름 없음)'} / ${r.company || '-'}' 기업담당자를 명단에서 삭제할까요?\n되돌릴 수 없어요(노션 동기화 시 재추가될 수 있음).`)) return;
+              if (!confirm(`'${r.name || '(이름 없음)'} / ${r.company || '-'}' 기업담당자를 명단에서 삭제할까요?\n되돌릴 수 없어요.`)) return;
               db2.disabled = true;
               const { data: del, error } = await supabase.from('company_contacts').delete().eq('id', r.ccId).select('id');
               if (error) { setStatus($('rg-status'), delErr(error), 'error'); db2.disabled = false; return; }
