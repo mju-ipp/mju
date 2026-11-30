@@ -1,3 +1,5 @@
+/* (11/30 개편 1단계) 명지대 색(남색 #002968 주색 · 하늘색 #0086D1 보조 — 학교 공식 UI 파일 로고에서 측정) + 프리텐다드 한 가족.
+ *  아래 --v-cobalt 이름은 그대로 두고 값만 명지 남색으로 바꿈(쓰는 곳이 많아서). */
 /* =====================================================================
  *  student.css — 학생 앱 디자인을 관리자(admin.css)와 같은 계열로 (1단계: 값 바꿔 끼우기)
  *  기준: 04_일학습병행앱_v2/DESIGN.md — 먹색 + 코발트 하나 + 마감 임박만 warn,
@@ -5,21 +7,21 @@
  *  styles.css 다음에 학생 화면에서만 로드(관리자 admin.html 은 안 씀) → :root 를 바로 덮어도 관리자 무변화.
  *  화면 구조는 그대로 두고 styles.css 가 var() 로 참조하는 값과 몇 가지 부품 모양만 바꾼다.
  * ===================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
 
 /* ── 1. 토큰 — admin.css 와 같은 값 ── */
 :root{
-  --v-bg:#fafaf8; --v-paper:#fff; --v-ink:#121318; --v-mute:#5f626c; --v-mute-on-ink:#b4b7c2;
-  --v-line:#dcdcd6; --v-sunken:#f1f1ed; --v-cobalt:#2b3fd6; --v-cobalt-d:#1f2fa8; --v-cobalt-l:#8592ff; --v-cobalt-bg:#eef0fd;
+  --v-bg:#F5F7FA; --v-paper:#fff; --v-ink:#1A1F2B; --v-mute:#5B6475; --v-mute-on-ink:#B9C6DC;
+  --v-line:#E3E8EF; --v-sunken:#EEF2F7; --v-cobalt:#002968; --v-cobalt-d:#001B47; --v-cobalt-l:#0086D1; --v-cobalt-bg:#E8F1FA;
   --v-warn:#b3400b; --v-warn-bg:#f8ebe4;
-  --v-head:#121318;   /* 홈 머리(먹색) — 다크에서도 바탕보다 한 단 어둡게 */
+  --v-head:#002968;   /* 홈 머리 — 명지 남색 */
+  --v-on-head:#8FCBF2; /* 남색 머리 위 작은 강조 글자(하늘색은 대비가 약해 밝게) */
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --v-bg:#121318; --v-paper:#1a1c22; --v-ink:#ececea; --v-mute:#a3a6b0; --v-mute-on-ink:#b4b7c2;
-    --v-line:#2c2f38; --v-sunken:#202229; --v-cobalt:#8592ff; --v-cobalt-d:#a3adff; --v-cobalt-l:#8592ff; --v-cobalt-bg:#20264a;
+    --v-bg:#0F1420; --v-paper:#161C2A; --v-ink:#E8ECF3; --v-mute:#A0A9BA; --v-mute-on-ink:#B9C6DC;
+    --v-line:#273044; --v-sunken:#1C2332; --v-cobalt:#6CB4EE; --v-cobalt-d:#9CCBF3; --v-cobalt-l:#3DA5E6; --v-cobalt-bg:#12233F;
     --v-warn:#f0a07a; --v-warn-bg:#3a2218;
-    --v-head:#0a0b0e;
+    --v-head:#0B1A36; --v-on-head:#8FCBF2;
   }
 }
 /* styles.css 다크 블록이 body:not(.adm) 에 옛 값을 다시 선언하므로 같은 선택자로도 덮음(뒤에 로드돼 이김) */
@@ -40,7 +42,7 @@
   --focus-ring:var(--v-cobalt); --brand-gold:var(--v-cobalt); --accent-orange:var(--v-mute); --kdp-cyan:var(--v-cobalt);
   --tint-bg:var(--v-cobalt-bg); --tint-fg:var(--v-cobalt); --accent:var(--v-cobalt); --link:var(--v-cobalt);
   --tabbar-bg:color-mix(in srgb, var(--v-paper) 96%, transparent);
-  --font-sans:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --font-sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
   --mono:var(--font-sans); --font-mono:var(--font-sans);
   --radius-xs:6px; --radius-sm:6px; --radius-md:6px; --radius-lg:6px;
   --shadow-xs:none; --shadow-sm:none; --shadow-md:none;
@@ -50,8 +52,8 @@
 body{background:var(--v-bg); color:var(--v-ink); font-variant-numeric:tabular-nums}
 .app{background:var(--v-bg); box-shadow:0 0 0 1px var(--v-line)}
 ::selection{background:var(--v-cobalt-bg)}
-/* Noto Sans KR 굵기는 300·400·500·700 — 800/750 등은 700으로 */
-.ph-title,.greet-row .greet,h2,.ph-card-title,.kdp-word b{font-weight:700}
+/* 프리텐다드 — 제목 600 */
+.ph-title,.greet-row .greet,h2,.ph-card-title,.kdp-word b{font-weight:600}
 .todo-item .tt,.menu-tile .ml{font-weight:500}
 
 /* ── 3. 카드 — 그림자 대신 1px 선, 주황 윗줄 없앰 ── */
@@ -99,7 +101,7 @@ body{background:var(--v-bg); color:var(--v-ink); font-variant-numeric:tabular-nu
 .is-home .ph-header{background:var(--v-head); color:#fff; border-bottom:0; padding-bottom:24px}
 .is-home .kdp-word b{color:#fff}
 .is-home .kdp-word small{color:var(--v-mute-on-ink)}
-.is-home .ph-center-chip{background:rgba(255,255,255,.08); color:var(--v-cobalt-l)}
+.is-home .ph-center-chip{background:rgba(255,255,255,.1); color:var(--v-on-head)}
 .is-home .ph-title{color:#fff; font-size:22px; font-weight:700; line-height:1.4; letter-spacing:-.02em}
 .hero[hidden]{display:none}
 .hero{margin-top:16px}
@@ -195,7 +197,7 @@ body{background:var(--v-bg); color:var(--v-ink); font-variant-numeric:tabular-nu
 /* ── 7. 기능 글자 12px 하한(DESIGN.md) ── */
 .notice-card-time,.scale-ends,.pv-table th,.pv-table td,.cite,.act-row .at{font-size:12px}
 .cal-dow{font-size:12px}
-.ojt-t,.ojt-st,.oj-s,.oj-star{font-size:12px}
+.ojt-t,.ojt-st,.oj-s,.oj-star{font-size:12.5px}
 .mju-btn,.btn{border-radius:6px}
 
 /* [sql/89] 그날 능력단위·학습일지 첫 줄(달력 펼친 날) · 홈 이번 달 배정 시간 · 고용24 양식 안내 */
@@ -238,3 +240,8 @@ body{background:var(--v-bg); color:var(--v-ink); font-variant-numeric:tabular-nu
 .ojd-hint{margin:6px 0 0;font-size:13px;color:var(--v-mute)}
 .w24-one{margin:6px 0 10px;font-size:14px;line-height:1.55}
 .has-tabbar .home-back{display:none}
+
+/* (11/30 개편 1단계) 글자 크기 — 본문 15 · 보조 13 (큰 숫자·제목은 기존 규칙) */
+body:not(.adm){font-size:15px}
+.ph-note,.note,.todo-item .td,.hc-sub{font-size:13px}
+.dday{font-family:var(--font-sans)}

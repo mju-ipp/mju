@@ -65,7 +65,7 @@ function previewToast() {
     const el = document.createElement('div');
     el.id = 'preview-toast'; el.setAttribute('role', 'status');
     el.textContent = '미리보기에서는 저장되지 않아요';
-    el.style.cssText = 'position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:999px;background:#121318;color:#fff;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2)';
+    el.style.cssText = 'position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:999px;background:#002968;color:#fff;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2)';
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 2500);
   } catch (_) {}
@@ -82,7 +82,7 @@ function renderPreviewBand() {
   const who = PREVIEW.target_type === 'company' ? `${PREVIEW.name} 담당자` : PREVIEW.name;
   const b = document.createElement('div');
   b.id = 'preview-band'; b.setAttribute('role', 'note');
-  b.style.cssText = 'position:sticky;top:0;z-index:10001;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;background:#121318;color:#fff;font-size:13.5px;line-height:1.4';
+  b.style.cssText = 'position:sticky;top:0;z-index:10001;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;background:#002968;color:#fff;font-size:13.5px;line-height:1.4';
   const t = document.createElement('span'); t.textContent = `${who} 화면 미리보기 · 보기 전용`;
   const x = document.createElement('button'); x.type = 'button'; x.textContent = '닫기';
   x.style.cssText = 'border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer';
@@ -427,7 +427,7 @@ if ('serviceWorker' in navigator) {
     if (document.getElementById('sw-update-toast')) return;
     const b = document.createElement('button');
     b.type = 'button'; b.id = 'sw-update-toast'; b.textContent = '새 버전이 있어요 · 다 쓴 뒤 눌러서 적용';
-    b.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;max-width:calc(100% - 32px);padding:10px 16px;border:0;border-radius:999px;background:#121318;color:#fff;font:inherit;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2);cursor:pointer';
+    b.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;max-width:calc(100% - 32px);padding:10px 16px;border:0;border-radius:999px;background:#002968;color:#fff;font:inherit;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2);cursor:pointer';
     b.addEventListener('click', () => location.reload());
     document.body.appendChild(b);
   });

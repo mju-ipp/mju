@@ -5,29 +5,30 @@
  *  styles.css 를 학생 앱과 공유하므로 전부 body.adm 범위로만 덮어쓴다(학생 화면 무변화).
  *  styles.css 다음에 로드할 것.
  * ===================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+/* (11/30 개편 1단계) 명지대 색 + 프리텐다드 — 값은 student.css 와 같음 */
 
 /* ── 1. 토큰 리맵 — styles.css 가 var() 로 참조하는 값을 관리자 범위에서만 교체 ── */
 body.adm{
-  --v-bg:#fafaf8; --v-paper:#fff; --v-ink:#121318; --v-mute:#5f626c; --v-mute-on-ink:#b4b7c2;
-  --v-line:#dcdcd6; --v-cobalt:#2b3fd6; --v-cobalt-d:#1f2fa8; --v-cobalt-l:#8592ff; --v-cobalt-bg:#eef0fd;
+  --v-bg:#F5F7FA; --v-paper:#fff; --v-ink:#1A1F2B; --v-mute:#5B6475; --v-mute-on-ink:#B9C6DC;
+  --v-line:#E3E8EF; --v-cobalt:#002968; --v-cobalt-d:#001B47; --v-cobalt-l:#0086D1; --v-cobalt-bg:#E8F1FA;
+  --v-head:#002968; --v-on-head:#8FCBF2;
   --v-warn:#b3400b; --v-warn-bg:#f8ebe4;
 
-  --blue-50:var(--v-cobalt-bg); --blue-100:#dfe3fb; --blue-200:#c5cbf6; --blue-300:#8592ff;
+  --blue-50:var(--v-cobalt-bg); --blue-100:#D3E5F5; --blue-200:#A9CDEC; --blue-300:#5FA9DD;
   --blue-400:var(--v-cobalt); --blue-500:var(--v-cobalt); --blue-600:var(--v-cobalt); --blue-700:var(--v-cobalt-d);
   --gold-300:var(--v-cobalt-bg); --gold-500:var(--v-cobalt); --gold-600:var(--v-cobalt-d);
   --coral-300:var(--v-warn-bg); --coral-500:var(--v-warn); --coral-600:var(--v-warn);
   --white:var(--v-paper); --paper:var(--v-bg);
-  --gray-100:#f1f1ed; --gray-200:var(--v-line); --gray-300:#c9c9c2; --gray-400:#8e9098;
-  --gray-500:var(--v-mute); --gray-600:var(--v-mute); --gray-700:#2e3038; --ink-800:var(--v-ink); --ink-900:var(--v-ink);
-  --success-500:var(--v-ink); --success-50:#f1f1ed; --warning-500:var(--v-warn); --warning-50:var(--v-warn-bg);
+  --gray-100:#EEF2F7; --gray-200:var(--v-line); --gray-300:#CBD3DF; --gray-400:#8A93A5;
+  --gray-500:var(--v-mute); --gray-600:var(--v-mute); --gray-700:#2A3142; --ink-800:var(--v-ink); --ink-900:var(--v-ink);
+  --success-500:var(--v-ink); --success-50:#EEF2F7; --warning-500:var(--v-warn); --warning-50:var(--v-warn-bg);
   --danger-500:var(--v-warn); --danger-50:var(--v-warn-bg); --info-500:var(--v-cobalt); --info-50:var(--v-cobalt-bg);
-  --surface-page:var(--v-bg); --surface-card:var(--v-paper); --surface-sunken:#f1f1ed;
+  --surface-page:var(--v-bg); --surface-card:var(--v-paper); --surface-sunken:#EEF2F7;
   --text-primary:var(--v-ink); --text-secondary:var(--v-mute); --text-muted:var(--v-mute);
   --border-subtle:var(--v-line); --border-default:var(--v-line);
   --focus-ring:var(--v-cobalt); --accent-orange:var(--v-mute); --kdp-cyan:var(--v-cobalt);
   --tint-bg:var(--v-cobalt-bg); --tint-fg:var(--v-cobalt); --accent:var(--v-cobalt); --link:var(--v-cobalt);
-  --font-sans:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --font-sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
   --mono:var(--font-sans); --font-mono:var(--font-sans);
   --radius-xs:6px; --radius-sm:6px; --radius-md:6px; --radius-lg:6px;
   --shadow-xs:none; --shadow-sm:none; --shadow-md:none;
@@ -37,7 +38,7 @@ body.adm{
 }
 
 /* ── 2. 머리 — 먹색 ── */
-body.adm .adm-header{background:var(--v-ink); color:#fff; border-bottom:0; padding:0 32px}
+body.adm .adm-header{background:var(--v-head); color:#fff; border-bottom:0; padding:0 32px}
 body.adm .adm-header-inner{max-width:none; min-height:60px}
 body.adm .adm-mark{display:none}
 body.adm .adm-header .lk{font-size:12px; font-weight:400; letter-spacing:0; text-transform:none; color:var(--v-mute-on-ink)}
@@ -108,11 +109,11 @@ body.adm .mju-badge--coral{color:var(--v-warn); border-color:#e7c3b1; background
 body.adm .mju-badge--neutral{color:var(--v-mute); background:transparent}
 body.adm .mju-badge--success{color:var(--v-ink); background:transparent}
 body.adm .chip{border:1px solid var(--v-line); font-weight:400; color:var(--v-ink); padding:6px 14px}
-body.adm .chip.on{background:var(--v-ink); border-color:var(--v-ink); color:#fff}
+body.adm .chip.on{background:var(--v-head); border-color:var(--v-head); color:#fff}
 body.adm #mo-seg,body.adm #at-track{background:transparent; border:1px solid var(--v-line); border-radius:6px; padding:0; gap:0; overflow:hidden}
 body.adm #mo-seg .chip,body.adm #at-track .chip{border:0; border-radius:0; font-weight:400; padding:9px 16px}
 body.adm #mo-seg .chip + .chip,body.adm #at-track .chip + .chip{border-left:1px solid var(--v-line)}
-body.adm #mo-seg .chip.on,body.adm #at-track .chip.on{background:var(--v-ink); color:#fff}
+body.adm #mo-seg .chip.on,body.adm #at-track .chip.on{background:var(--v-head); color:#fff}
 body.adm #at-track{display:inline-flex}
 body.adm .role-card{border:1px solid var(--v-line); border-radius:6px}
 body.adm .role-card .rc-t{font-weight:500}
@@ -215,7 +216,7 @@ body.adm .attn-row .note{margin:0}
 body.adm .stu-sheet{position:fixed; top:0; right:0; z-index:1000; width:440px; max-width:100vw; height:100vh; overflow:auto; background:var(--v-paper);
   box-shadow:-24px 0 48px -24px rgba(18,19,24,.28); transform:translateX(100%); visibility:hidden; transition:transform .18s ease-out, visibility 0s .18s}
 body.adm .stu-sheet.open{transform:none; visibility:visible; transition:transform .18s ease-out}
-body.adm .stu-sheet .sh{background:var(--v-ink); color:#fff; padding:20px 24px 18px}
+body.adm .stu-sheet .sh{background:var(--v-head); color:#fff; padding:20px 24px 18px}
 body.adm .stu-sheet .sh h3{margin:0; font-size:20px; font-weight:700}
 body.adm .stu-sheet .sh p{margin:4px 0 0; font-size:13px; color:var(--v-mute-on-ink)}
 body.adm .stu-sheet .x{all:unset; cursor:pointer; float:right; min-height:44px; margin-top:-10px; font-size:13px; color:var(--v-mute-on-ink)}
@@ -227,7 +228,7 @@ body.adm .stu-cal .d{min-height:58px; padding:4px 5px; font-size:12px; border-ri
 body.adm .stu-cal .d.off{background:var(--v-bg); color:var(--v-mute)}
 body.adm .stu-cal .d.plan{background:var(--v-cobalt-bg)}
 body.adm .stu-cal .d .dn{font-size:12px}
-body.adm .stu-cal .d.today .dn{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--v-ink); color:#fff}
+body.adm .stu-cal .d.today .dn{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--v-head); color:#fff}
 body.adm .stu-cal .d .t{display:block; margin-top:2px; font-size:12px; line-height:1.3; color:var(--v-cobalt); font-weight:500}
 body.adm .stu-cal .d .st-dot{display:flex; font-size:12px; gap:4px; margin-top:2px}
 /* OFF-JT 수업일정 달력 — 시트를 넓히고(주말 칸은 좁게) 칸이 과목·능력단위만큼 세로로 늘어남 */
@@ -304,10 +305,10 @@ body.adm .adm-main{padding:32px 40px 72px; max-width:1200px}
 body.adm .adm-h2{font-size:24px; margin:0 0 4px}
 
 /* 오늘 — 먹색 결론 띠: 메뉴 선부터 오른쪽 끝까지 */
-body.adm .dash-hero{background:var(--v-ink); color:#fff; margin:-32px -40px 8px; padding:28px 40px 24px}
+body.adm .dash-hero{background:var(--v-head); color:#fff; margin:-32px -40px 8px; padding:28px 40px 24px}
 body.adm .dash-hero .when{font-size:13px; color:var(--v-mute-on-ink)}
 body.adm .dash-hero .hero-h{margin:6px 0 0; font-size:24px; font-weight:700; letter-spacing:-.01em; display:flex; align-items:baseline; gap:12px; color:#fff}
-body.adm .dash-hero .big{font-size:56px; font-weight:300; line-height:1; color:var(--v-cobalt-l)}
+body.adm .dash-hero .big{font-size:56px; font-weight:300; line-height:1; color:var(--v-on-head)}
 body.adm .dash-hero .unit{font-size:17px; font-weight:400; color:var(--v-mute-on-ink)}
 body.adm .dash-hero .meta{margin-top:14px; display:flex; flex-wrap:wrap; gap:4px 20px; font-size:13px; color:var(--v-mute-on-ink); white-space:pre}
 
@@ -404,7 +405,7 @@ body.adm .ch-link{border:0; background:transparent; padding:0; font:inherit; fon
 body.adm .ch-list{border-top:1px solid var(--v-line)}
 body.adm .ch-row{display:flex; gap:12px; align-items:flex-start; width:100%; padding:12px 8px; border:0; border-bottom:1px solid var(--v-line);
   background:transparent; text-align:left; font:inherit; color:inherit; cursor:pointer}
-body.adm .ch-row:hover{background:#f1f1ed}
+body.adm .ch-row:hover{background:#EEF2F7}
 body.adm .ch-row.on{background:var(--v-cobalt-bg)}
 body.adm .ch-main{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
 body.adm .ch-t{font-weight:500; display:flex; align-items:center; gap:8px}
@@ -573,7 +574,7 @@ body.adm .cw-cal button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--v-
 body.adm .cw-cal .dn{font-size:12px; line-height:18px}
 body.adm .cw-cal .sun .dn{color:var(--v-warn)}
 body.adm .cw-cal .past .dn{color:var(--v-mute)}
-body.adm .cw-cal .today .dn{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--v-ink); color:#fff}
+body.adm .cw-cal .today .dn{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--v-head); color:#fff}
 body.adm .cw-cal .lb{display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; border-radius:3px; padding:0 4px; font-size:12px; font-weight:600; line-height:18px}
 body.adm .cw-cal .lb.ev{background:var(--v-ink); color:#fff}
 body.adm .cw-cal .lb.iv{background:var(--v-mute); color:#fff}
