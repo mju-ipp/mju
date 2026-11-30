@@ -80,7 +80,7 @@
         <button class="adm-nav-item" data-tab="cocodes" data-group="company">기업</button>
         <button class="adm-nav-item" data-tab="chat" data-group="consult">상담</button>
         <!-- (파일럿) '기업 관리'·'센터' 탭 숨김 — 복원 시 nav 버튼과 TAB_KEYS의 'stages','centers'를 되살리면 됨 -->
-        <button class="adm-nav-item" data-tab="library" data-group="settings">설정</button>
+        <button class="adm-nav-item" data-tab="library" data-group="settings">자료·설문</button>
       </nav>
 
       <main class="adm-main">
@@ -120,9 +120,19 @@
           <div class="drow" id="d-chat-row" hidden><span class="dl" id="d-chat-txt"></span><button type="button" class="phone-btn" id="d-chat-go">대화방으로</button></div>
           <div class="drow" id="d-cl-row" hidden><span class="dl" id="d-cl-txt"></span><button type="button" class="phone-btn" id="d-consult-go">상담으로</button></div>
         </section>
+        <!-- (11/30 레드팀) 기업 평가지·면담일지 마감(field_tasks, 안 받음·오늘~3일 안)도 오늘 할 일에 — 전엔 큰 숫자에서 빠져 '0건'인데 마감이 남아 있었음 -->
+        <section class="dsec" id="d-field-sec" hidden>
+          <h3 class="dsec-h">내 기업 평가지·면담일지 (3일 안 마감) <span class="n" id="d-field-n"></span></h3>
+          <div id="d-field-list"></div>
+          <div class="drow"><span class="dl">받으면 기업 › 평가·면담 달력에서 [받음]</span><button type="button" class="phone-btn" id="d-field-go">평가·면담 달력</button></div>
+        </section>
+        <section class="dsec" id="d-uv-sec" hidden>
+          <h3 class="dsec-h">가입 도움 요청 <span class="n" id="d-uv-n"></span></h3>
+          <div class="drow"><span class="dl">명단과 맞지 않아 가입하지 못한 사람이에요.</span><button type="button" class="phone-btn" id="d-uv-go">명단에서 보기</button></div>
+        </section>
         <section class="dsec" id="d-due-sec" hidden>
-          <h3 class="dsec-h">3일 안에 끝나는 마감 <span class="n" id="d-due-n"></span></h3>
-          <div class="drow"><span class="dl">설정 › 일정에 등록된 '마감' 일정이에요.</span><button type="button" class="phone-btn" id="d-due-go">일정 보기</button></div>
+          <h3 class="dsec-h">일정 마감 (3일 안) <span class="n" id="d-due-n"></span></h3>
+          <div class="drow"><span class="dl">일정에 '마감'으로 등록한 것이에요.</span><button type="button" class="phone-btn" id="d-due-go">일정 보기</button></div>
         </section>
         <p class="dquiet" id="d-quiet" hidden></p>
         <div class="status" id="d-status"></div><!-- 요약 지표(admin_stats) 오류 안내 — 최근 활동 칸에서 옮김 -->
@@ -177,6 +187,12 @@
           <select id="cw-mgr" class="ph-select" aria-label="담당 선생님"><option value="">선생님별 보기</option></select>
         </div>
         <div class="status" id="cw-status"></div>
+        <!-- (11/30 레드팀) 첫 화면은 기업 목록·초대코드, 알림 보내기는 그 아래 -->
+        <section class="dsec" data-cw="codes">
+          <h3 class="dsec-h">기업 초대코드 <span class="n" id="cw-code-n"></span></h3>
+          <p class="dsec-lede">기업 담당자가 앱에서 '기업 담당자'로 가입할 때 넣는 코드예요. 가입하면 홈에 '우리 학생 OJT'가 생겨요.</p>
+          <div id="cw-code-list"></div>
+        </section>
         <!-- (10/23, sql/83) 기업에 알림 보내기 — 학습일지·출석 확인 요청 / 전담인력수당 신청. 기업 코드로 알림을 켠 기기에만 감 -->
         <section class="dsec" data-cw="codes" id="cn-sec">
           <h3 class="dsec-h">기업에 알림 보내기 <span class="n" id="cn-n"></span></h3>
@@ -191,11 +207,6 @@
           <textarea id="cn-body" class="ph-ta" rows="3" maxlength="1000" aria-label="알림 내용"></textarea>
           <div class="cn-actions"><span class="note" id="cn-sum"></span><button type="button" class="mju-btn" id="cn-send">보내기</button></div>
           <div class="status" id="cn-status"></div>
-        </section>
-        <section class="dsec" data-cw="codes">
-          <h3 class="dsec-h">기업 초대코드 <span class="n" id="cw-code-n"></span></h3>
-          <p class="dsec-lede">기업 담당자가 앱에서 '기업 담당자'로 가입할 때 넣는 코드예요. 가입하면 홈에 '우리 학생 OJT'가 생겨요.</p>
-          <div id="cw-code-list"></div>
         </section>
         <section class="dsec" data-cw="tasks">
           <h3 class="dsec-h">평가·면담 달력 <span class="n" id="cw-task-n"></span>
@@ -479,7 +490,7 @@
 
       <!-- 만족도 -->
       <div class="tabsec" id="sec-survey" style="display:none">
-        <h2 class="adm-h2">만족도·설문 <span class="hint">행사 설문 제작·발행과 세그먼트별 집계</span></h2>
+        <h2 class="adm-h2">만족도·설문 <span class="hint">설문 만들기·보내기와 대상별 결과</span></h2>
         <div class="card">
           <div class="filter-chips" id="sv-seg" role="group" aria-label="설문 구분" style="margin-bottom:10px"></div>
           <label id="sv-sem-label" for="sv-sem">학기</label>
@@ -553,7 +564,7 @@
       <div class="tabsec" id="sec-onboard" style="display:none">
         <div class="card">
           <p class="ph-card-title">명단 일괄등록 (CSV)</p>
-          <p class="ph-note" style="margin-bottom:6px">학생 명단을 CSV로 올려요. 첫 줄=머리글(예: 이름,학번,휴대폰…). center_id 는 서버가 자동으로 채워요.</p>
+          <p class="ph-note" style="margin-bottom:6px">학생 명단을 CSV로 올려요. 첫 줄은 머리글(예: 이름,학번,휴대폰…)이에요.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
             <!-- (학생 전용 전환) 기업 명단 옵션 제거 — 복원 시 <option value="company">기업 명단</option> 되살리기 -->
             <select id="bulk-type" aria-label="명단 종류">
@@ -567,7 +578,7 @@
           <div class="status" id="bulk-status"></div>
         </div>
         <div class="card">
-          <p class="ph-card-title">학생 1명 추가 (단발 합격)</p>
+          <p class="ph-card-title">학생 1명 추가</p>
           <p class="ph-note" style="margin-bottom:6px">합격자가 나올 때마다 한 명씩 명단에 추가하고 초대코드를 바로 발급해요.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <input id="as-name" placeholder="이름" aria-label="이름" style="flex:1;min-width:110px" />
@@ -888,7 +899,7 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.min.js"></script>
   <script type="module">
     import { supabase, configReady, setStatus, applyCenterVocab } from './app.js';
     const $ = id => document.getElementById(id);
@@ -3255,6 +3266,32 @@ document.getElementById('out').innerHTML = h;
         $('d-due3-cell').classList.toggle('warn', due3 > 0);   // 경고색은 마감 임박이 실제로 있을 때만
         setDashCnt('due', due3);
       } catch (_) { $('d-due3').textContent = '–'; }
+      // (11/30) 평가지·면담일지 — 안 받았고 마감이 오늘~3일 안(지난 건은 11/5 결정대로 뺌)
+      try {
+        const t0 = ymdLocal(0), t3 = ymdLocal(3);
+        const [{ data: ft0, error: fe }, me, { data: stm }] = await Promise.all([
+          supabase.from('field_tasks').select('company_key,kind,due_on,title').is('done_on', null).gte('due_on', t0).lte('due_on', t3).order('due_on'),
+          myAdminName(), supabase.from('students').select('company,manager')]);
+        // 내 담당 기업만(기업 탭 기본값과 같음) — 전체로 세면 다른 선생님 기업 일괄 마감까지 90건 가까이 됨
+        const myCos = new Set((stm || []).filter(s => me && (s.manager || '').trim() === me).map(s => normCo(s.company)));
+        const ft = me && myCos.size ? (ft0 || []).filter(t => myCos.has(normCo(t.company_key))) : (ft0 || []);
+        if (!fe) {
+          const md = s => `${Number(s.slice(5, 7))}/${Number(s.slice(8, 10))}`;
+          // 기업마다 한 줄로 묶음(과정이 여러 개면 같은 종류가 여러 건)
+          const byCo = new Map();
+          (ft || []).forEach(t => { const k = t.company_key || ''; if (!byCo.has(k)) byCo.set(k, []); byCo.get(k).push(t); });
+          $('d-field-list').innerHTML = [...byCo.entries()].map(([co, xs]) => {
+            const kinds = {}; xs.forEach(t => { kinds[t.kind] = (kinds[t.kind] || 0) + 1; });
+            const due = xs[0].due_on;
+            return `<div class="drow"><span class="dl"><b>${esc(co)}</b> · ${Object.entries(kinds).map(([k, n]) => esc(k) + (n > 1 ? ' ' + n + '건' : '')).join(', ')} · ${due === t0 ? '오늘 마감' : md(due) + ' 마감'}</span></div>`;
+          }).join('');
+          setDashCnt('field', (ft || []).length);
+        }
+      } catch (_) {}
+      try {
+        const { count: uvN, error: ue } = await supabase.from('unverified_signups').select('id', { count: 'exact', head: true });
+        if (!ue) setDashCnt('uv', uvN || 0);
+      } catch (_) {}
       // 오늘 발송 = push_logs 중 sent_at 이 오늘 0시 이후 (calendar.html 표준 Date 패턴)
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const { count } = await supabase.from('push_logs').select('id', { count: 'exact', head: true }).gte('sent_at', today.toISOString());
@@ -3293,7 +3330,7 @@ document.getElementById('out').innerHTML = h;
       if (error) ({ data: tasks, error } = await tq('id,title,kind,due_date,audience,published'));   // sql/60 적용 전
       if (error) { list.innerHTML = '<p class="note">할 일 목록을 불러오지 못했어요.</p>'; return; }
       if (!(tasks || []).length) {
-        list.innerHTML = '<p class="note">이번 달 확인할 할 일이 없어요 — 설정 › 일정·할 일에서 할 일을 등록하면 여기에 진행률이 표시됩니다.</p>';
+        list.innerHTML = '<p class="note">이번 달 확인할 할 일이 없어요 — 학생 › 일정·할 일에서 할 일을 등록하면 여기에 진행률이 표시됩니다.</p>';
         return;
       }
       list.innerHTML = '';
@@ -3911,8 +3948,8 @@ document.getElementById('out').innerHTML = h;
 
     // ===== [디자인 재정리] 오늘 머리 — '오늘 처리할 일 N건' = 모자란 학생 + 휴가·출장 + 미답변 상담 + 3일 안 마감 =====
     //   (10/23) '알림 못 받는 학생'은 오늘 할 일이 아니라 앱 세팅 과제라 큰 숫자에서 뺌(84명이 더해져 매일 90건대로 보이던 것)
-    const dashCnt = { short: null, absence: null, consult: null, chat: null, push: null, due: null };
-    const HERO_KEYS = ['short', 'absence', 'consult', 'chat', 'due'];   // (10/27) chat = 대화방 안 읽은 학생 글
+    const dashCnt = { short: null, absence: null, consult: null, chat: null, push: null, due: null, field: null, uv: null };
+    const HERO_KEYS = ['short', 'absence', 'consult', 'chat', 'due', 'field', 'uv'];   // (11/30) field = 평가·면담 3일 안 마감(안 받음), uv = 가입 도움 요청   // (10/27) chat = 대화방 안 읽은 학생 글
     // (10/23 사용자 '나만 쓰는 게 아니니') 오늘 탭 '내 학생/전체' 칩 없앰 — 모자란 학생·알림 못 받는 학생·휴가·출장 모두 전체
     const dashScope = 'all';
     function renderHero() {
@@ -3929,11 +3966,15 @@ document.getElementById('out').innerHTML = h;
       $('d-chat-row').hidden = !ch; $('d-chat-txt').textContent = ch ? `대화방에 학생이 쓴 새 글 ${ch}건` : '';
       sec('d-push-sec', dashCnt.push, null, '명');   // 명 수는 dashPushLoad 가 범위에 맞춰 씀
       sec('d-due-sec', dashCnt.due, 'd-due-n', '건');
+      sec('d-field-sec', dashCnt.field, 'd-field-n', '건');
+      sec('d-uv-sec', dashCnt.uv, 'd-uv-n', '건');
       const quiet = [];
       if (dashCnt.short === 0) quiet.push('모자란 학생 없음');
       if (dashCnt.absence === 0) quiet.push('휴가·출장 체크 없음');
       if (dashCnt.consult === 0 && dashCnt.chat === 0) quiet.push('답할 글 없음');
-      if (dashCnt.due === 0) quiet.push('3일 안 마감 없음');
+      if (dashCnt.due === 0) quiet.push('일정 마감 없음');
+      if (dashCnt.field === 0) quiet.push('평가·면담 마감 없음');
+      if (dashCnt.uv === 0) quiet.push('가입 도움 요청 없음');
       $('d-quiet').hidden = !quiet.length; $('d-quiet').textContent = quiet.join(' · ');
     }
     function setDashCnt(k, n) { dashCnt[k] = (n == null || isNaN(n)) ? null : Number(n); renderHero(); }
@@ -3990,6 +4031,8 @@ document.getElementById('out').innerHTML = h;
     $('d-consult-go').addEventListener('click', () => { location.hash = 'consult'; });
     $('d-chat-go').addEventListener('click', () => { location.hash = 'chat'; });
     $('d-due-go').addEventListener('click', () => { location.hash = 'calendar'; });
+    $('d-field-go').addEventListener('click', () => { location.hash = 'cotasks'; });
+    $('d-uv-go').addEventListener('click', () => { location.hash = 'members'; });
     renderHero();
 
     // ===== [개편 5단계] 일별 출결(attendance_daily, sql/55) — 진도 표·오늘 목록·학생 상세 공용 =====
@@ -4238,7 +4281,7 @@ document.getElementById('out').innerHTML = h;
           (els.length
             ? '<p class="note" style="margin:0 0 6px">학생 화면엔 "참고만 하고 자기 말로 바꿔 쓰세요(그대로 복사하면 공단 모니터링 대상)" 안내와 함께 보여요.</p>' +
               els.map((e, i) => `<div class="un-el"><b>${i + 1}. ${esc(e.name)}</b><ul>${(e.tasks || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')
-            : `<p class="note" style="margin:0">이 능력단위의 요소·수행과업이 아직 입력되지 않았어요 — 설정 › 일정·할 일 › OFF-JT 수업일정의 '능력단위 시간표'에서 학습안내서 문장을 붙여넣으면 여기와 학생 일정 화면에 나와요.</p>`) +
+            : `<p class="note" style="margin:0">이 능력단위의 요소·수행과업이 아직 입력되지 않았어요 — 학생 › 일정·할 일 › OFF-JT 수업일정의 '능력단위 시간표'에서 학습안내서 문장을 붙여넣으면 여기와 학생 일정 화면에 나와요.</p>`) +
           '</div>';
         $('stu-unit').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }));
