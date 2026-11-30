@@ -269,6 +269,19 @@
     .sheet .foot{display:flex; gap:8px; margin-top:20px; position:sticky; bottom:calc(-20px - env(safe-area-inset-bottom)); padding:10px 0 calc(12px + env(safe-area-inset-bottom)); background:var(--v-bg)}   /* 길어져도 닫기·알리기가 늘 보이게 */
     .sheet .foot .btn{flex:1}
     .sheet .sm{margin:12px 0 0; font-size:13px; color:var(--v-mute)}
+    /* (11/30 개편) 알림 켜기 배너 · 지난 변경 접기 · PC 2단 */
+    .noti-bar{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:12px 14px;border:1px dashed var(--v-line);border-radius:6px;color:inherit;text-decoration:none;font-size:14px}
+    .noti-bar span{color:var(--v-mute);font-size:13px;flex:1}
+    .noti-bar .go{flex:none;color:var(--v-cobalt);font-weight:600}
+    .abs-done{margin-top:8px}
+    .abs-done>summary{cursor:pointer;font-size:14px;color:var(--v-mute);padding:6px 0}
+    #m-empty{margin:10px 0 0}
+    @media (min-width:900px){
+      .app{max-width:1100px}
+      #t-month:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"todo cal" "abs cal" "more cal";column-gap:32px;align-items:start}
+      .b-todo{grid-area:todo}.b-cal{grid-area:cal}.b-abs{grid-area:abs}.b-more{grid-area:more}
+      #m-cal .lb{font-size:12px}
+    }
   </style>
 </head>
 <body class="is-home" data-tabbar><!-- 기업 담당자 첫 화면(index 가 넘김) — 아래 탭(홈·공지·자료·상담)은 app.js -->
@@ -281,22 +294,33 @@
     <!-- (10/22 사용자: 탭이 복잡) 한 화면 — 달력(칸마다 글자: 훈련·휴가·출장·확인·평가·면담) → 고른 날 → 이번 달 할 일 → 더보기 -->
     <!-- (10/22 사용자: 가시성) 블록마다 제목(.sec) + 흰 카드(.card) — 달력·고른 날 / 할 일 / 알린 휴가·출장 / 더보기 -->
     <section id="t-month" hidden>
+      <!-- (11/30 개편) 할 일을 맨 위로. PC(900px 이상)에서는 왼쪽 할 일·알린 것·더보기 / 오른쪽 달력 -->
+      <div class="blk b-todo">
+      <h2 class="sec">할 일</h2>
+      <div id="m-todo"></div>
+      <div id="m-noti"></div>
+      </div>
+      <div class="blk b-cal">
       <h2 class="sec">훈련 일정</h2>
       <div class="card calcard">
         <div class="mnav"><button type="button" id="m-prev" aria-label="이전 달">‹</button><b id="m-title"></b><button type="button" id="m-next" aria-label="다음 달">›</button></div>
+        <div class="legend" aria-hidden="true"><span><i class="tr"></i>훈련함</span><span><i class="pl"></i>예정</span><span><i class="chk"></i>시간 부족</span><span><i class="off"></i>휴가·출장</span><span><i class="ev"></i>마감</span></div>
         <div class="cal" id="m-cal"></div>
-        <div class="legend" aria-hidden="true"><span><i class="tr"></i>인정(지난 날)</span><span><i class="pl"></i>예정</span><span><i class="chk"></i>모자람</span><span><i class="off"></i>휴가·출장</span><span><i class="ev"></i>평가·면담 마감</span><span>이름 옆 숫자 = 시간</span></div>
+        <p class="lede" id="m-empty" hidden></p>
       </div>
       <div id="m-day"></div>
-      <h2 class="sec">할 일</h2>
-      <div id="m-todo"></div>
+      </div>
+      <div class="blk b-abs">
       <h2 class="sec">알린 휴가·출장</h2>
       <div id="m-abs"></div>
+      </div>
+      <div class="blk b-more">
       <h2 class="sec">더보기</h2>
       <div class="more card">
         <details id="stage-sec" hidden><summary>우리 회사 진행 현황 <span id="stage-now"></span></summary><div id="stage-view"></div></details>
         <details><summary>능력단위 <span>달마다 배우는 내용</span></summary><p class="lede">행정지원시스템 시간표의 달별 배정. 날짜별 능력단위는 위 달력에서 날짜를 누르면 보임</p><div id="u-list"></div></details>
         <details><summary>월별 출결 마감 <span>학습일지·출석확인</span></summary><div id="a-view"></div></details>
+      </div>
       </div>
     </section>
     <p class="msg" id="msg" hidden></p>
@@ -425,17 +449,19 @@
       // 머리 — (10/23) 독촉 한 줄 대신 중립 요약: '확인할 일 N건' + 아래 한 줄(가장 가까운 마감 · 모자란 날)
       //   건수 = '할 일' 목록과 같은 기준(내부평가·면담일지 마감 + 모자란 날 묶음 1). (10/23 사용자) 전담인력수당은 기업 앱에서 뺌
       const openT = (D.tasks || []).filter(t => !t.done_on && t.month <= thisYm && !(t.due_on && t.due_on < today)).sort((a, b) => ((a.due_on || a.month) < (b.due_on || b.month) ? -1 : 1));
-      const nTodo = openT.length + (sh.length ? 1 : 0);
+      const lk = lackLast();
+      const nTodo = openT.length + (sh.length ? 1 : 0) + (lk ? 1 : 0);   // (11/30 개편) 지난달 학습일지 미완료 학생도 할 일
       const title = nTodo ? `확인할 일 ${nTodo}건` : `${moName(thisYm)} 남은 훈련일 ${leftDays}일`;
       const subs = [];
       const nd = openT.find(t => t.due_on);
       if (nd) subs.push(`가장 가까운 마감 <b>${esc(md(nd.due_on))}</b> ${esc([...new Set(openT.filter(t => t.due_on === nd.due_on).map(t => t.kind))].join('·'))}`);
-      if (sh.length) subs.push(`인정 시간 모자란 날 <b>${sh.length}건</b>`);
+      if (sh.length) subs.push(`시간 부족한 날 <b>${sh.length}건</b>`);
+      if (lk) subs.push(`${esc(moName(lk.m))} 학습일지 미완료 <b>${lk.names.length}명</b>`);
       if (!nTodo && leftDays) subs.push('지금 처리할 일 없음');
       $('head').innerHTML = `<p class="co">${esc(D.company)} · 학생 ${studs().length}명</p><h1 class="ph-title">${esc(title)}</h1>` +
         (subs.length ? `<p class="hd-sub">${subs.join(' · ')}</p>` : '');
       $('t-month').hidden = false; $('links').hidden = false;
-      $('foot').textContent = `인정 시간 = 센터가 매일 아침 행정지원시스템에서 조회한 값(어제까지). 문의는 센터 담당 선생님께`;
+      $('foot').textContent = `훈련 시간은 센터가 매일 아침 확인한 값(어제까지)이에요. 문의는 센터 담당 선생님께`;
       drawMonth(); drawTodo(sh); drawAbs(); drawUnits(); drawAttn(); drawStage();
     }
 
@@ -496,6 +522,9 @@
         h += `<button type="button" class="${cls}" data-d="${ds}" aria-pressed="${ds === selDay}" aria-label="${esc(say)}"><span class="dn">${i + 1}</span>${shown.join('')}</button>`;
       });
       $('m-cal').innerHTML = h;
+      // (11/30 개편) 앞으로의 달에 훈련일이 아직 없으면 이유 한 줄
+      const noTr = ym > thisYm && !all.some(ds => dayInfo(ds).tr.length);
+      $('m-empty').hidden = !noTr; if (noTr) $('m-empty').textContent = `${Number(ym.slice(5))}월 훈련 일정은 아직 등록 전이에요. 바꿀 날이 있으면 센터 담당 선생님께 알려 주세요.`;
       $('m-cal').querySelectorAll('button[data-d]').forEach(b => b.addEventListener('click', () => { selDay = b.dataset.d; drawMonth(); }));
       drawDay();
       $('m-prev').onclick = () => { selDay = null; load(ymAdd(ym, -1)); };
@@ -611,12 +640,17 @@
       const tasks = (D.tasks || []).filter(t => !t.done_on && t.month <= thisYm && !(t.due_on && t.due_on < today)).sort((a, b) => ((a.due_on || a.month) < (b.due_on || b.month) ? -1 : 1));
       let h = '';
       h += tasks.map(taskRow).join('');
-      if (sh.length) h += `<div class="bi"><span class="k ev" style="background:var(--v-warn)">확인</span><span class="wh"><b>인정 시간이 모자란 날 ${sh.length}건</b>` +
+      const lk = lackLast();
+      if (lk) h += `<div class="bi"><span class="k ev" style="background:var(--v-warn)">학생</span><span class="wh"><b>${esc(moName(lk.m))} 학습일지·출석확인 안 한 학생 ${lk.names.length}명</b>` +
+        `<span>${esc(lk.names.join(', '))} · 학생에게 한 번 안내 부탁드려요</span></span></div>`;
+      if (sh.length) h += `<div class="bi"><span class="k ev" style="background:var(--v-warn)">확인</span><span class="wh"><b>시간이 부족한 날 ${sh.length}건</b>` +
         `<span>${sh.slice(0, 4).map(({ s, d }) => `${md(d.day)} ${esc(s.name)} ${d.status === 'none' ? '기록 없음' : (Number(d.recognized) || 0) + 'h/' + Number(d.hours) + 'h'}`).join(' · ')}${sh.length > 4 ? ` 외 ${sh.length - 4}건` : ''} — 휴가·출장이었다면 알리기</span></span></div>`;
       // (10/23) 마감 알림 — 이 기기에서 알림을 안 켰으면 켜기 안내(켜면 기업 코드로 등록돼 내부평가·면담일지 D-3 알림을 받음, sql/78)
       let noti = '';
-      try { if ('Notification' in window && Notification.permission !== 'granted') noti = `<div class="bi"><span class="k">알림</span><span class="wh"><b>마감 알림 받기</b><span>내부평가·면담일지 마감 3일 전부터 평일 아침 알림</span></span><a class="lnk" href="./install.html">켜기</a></div>`; } catch (_) {}
-      $('m-todo').innerHTML = `<div class="box">${h || '<p class="empty">지금 할 일 없음</p>'}${noti}</div>`;
+      // (11/30 개편) 알림 켜기는 할 일 목록 밖 한 줄 배너로(할 일 건수와 섞이지 않게)
+      try { if ('Notification' in window && Notification.permission !== 'granted') noti = `<a class="noti-bar" href="./install.html"><b>마감 알림 켜기</b><span>평가지·면담일지 마감 3일 전 아침에 알려 드려요</span><span class="go">켜기 ›</span></a>`; } catch (_) {}
+      $('m-todo').innerHTML = `<div class="box">${h || '<p class="empty">지금 할 일 없음</p>'}</div>`;
+      $('m-noti').innerHTML = noti;
       $('m-todo').querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
         e.preventDefault();
         const d = $(a.dataset.open); if (!d) return;
@@ -628,18 +662,22 @@
       const list = studs().flatMap(s => liveAbs(s).map(a => ({ s, a }))).filter(x => x.a.day >= ymAdd(thisYm, -1) + '-01');
       const g = new Map();   // 과정|날짜 → [{ s, a }]
       list.forEach(x => { const k = ckey(x.s) + '|' + x.a.day; if (!g.has(k)) g.set(k, []); g.get(k).push(x); });
-      const groups = [...g.entries()].sort((x, y) => (x[0].split('|')[1] < y[0].split('|')[1] ? -1 : 1));
-      $('m-abs').innerHTML = `<p class="sec-sub">과정 단위로 옮김 · 원래 날짜 전날까지 · 옮긴 날의 능력단위는 시간표 순서대로 자동</p><div class="box">` +
-        (groups.length ? groups.map(([k, xs]) => {
+      const groups0 = [...g.entries()].sort((x, y) => (x[0].split('|')[1] < y[0].split('|')[1] ? -1 : 1));
+      // (11/30 개편) 다 옮긴 건은 '지난 변경 n건'으로 접음 — 앞으로 할 것·처리 중인 것만 펼쳐 보임
+      const doneG = groups0.filter(([, xs]) => xs.every(x => x.a.state === 'applied')), groups = groups0.filter(([, xs]) => !xs.every(x => x.a.state === 'applied'));
+      const absRow = ([k, xs]) => {
           const [ck, day] = k.split('|'), a = xs[0].a;
           const who = a.by_role === 'company' || a.by_role === 'teacher' ? (a.by_name || '기업 담당자') : a.by_role === 'admin' ? '센터' : '학생 본인';
           const mv = xs.map(x => x.a.moved_to).find(Boolean), wd = xs.map(x => x.a.want_day).find(Boolean);
           const to = mv ? ` → ${md(mv)}` : wd ? ` → 희망 ${md(wd)}` : '';
           const allApplied = xs.every(x => x.a.state === 'applied'), mine = xs.filter(x => x.a.state === 'open' && x.a.by_role === 'company');
           return `<div class="bi"><span class="k${a.kind === 'trip' ? ' trip' : ''}">${AK[a.kind] || '휴가'}</span><span class="wh"><b>${md(day)}${esc(to)}${multiCourse() ? ' ' + esc(ck) : ''}</b>` +
-            `<span>${esc(xs.map(x => x.s.name).join('·'))} · ${esc(who)}${a.note ? ' · ' + esc(a.note) : ''}</span></span>` +
+            `<span>${esc(xs.map(x => x.s.name).join('·'))} · ${esc(who)}${a.note && (a.by_role === 'company' || a.by_role === 'teacher') ? ' · ' + esc(a.note) : ''}</span></span>` +
             (allApplied ? `<span class="r">옮김</span>` : mv ? `<span class="r">옮길 예정</span>` : mine.length && day > today ? `<button type="button" class="lnk" data-cancels="${esc(mine.map(x => x.a.id).join(','))}">취소</button>` : `<span class="r">센터에 문의</span>`) + `</div>`;
-        }).join('') : `<p class="empty">아직 없음. 달력에서 날짜를 누르고 [다른 날로] 누르기 (원래 날짜 전날까지)</p>`) + `</div>`;
+      };
+      $('m-abs').innerHTML = `<div class="box">` +
+        (groups.length ? groups.map(absRow).join('') : `<p class="empty">없음. 훈련 못 하는 날은 달력에서 날짜를 누르고 [다른 날로] (전날까지)</p>`) + `</div>` +
+        (doneG.length ? `<details class="abs-done"><summary>지난 변경 ${doneG.length}건</summary><div class="box">${doneG.map(absRow).join('')}</div></details>` : '');
       $('m-abs').querySelectorAll('[data-cancels]').forEach(b => b.addEventListener('click', () => cancel(b)));
     }
 
@@ -797,6 +835,12 @@
     // 머리 숫자용: 지난달까지 중 가장 최근 달, 그 달 앱 체크 안 한 학생 수
     function latestStatusMonth() { const ms = ojtMonths().filter(m => m < thisYm); return ms.length ? ms[ms.length - 1] : null; }
     const statusRows = m => studs().filter(s => monthRow(s, m)).map(s => ({ s, st: checked(s, m) ? { center_confirmed_on: centerOn(s, m) || 'checked' } : null, mr: monthRow(s, m) }));
+    // (11/30 개편) 가장 최근 지난달에 학습일지·출석확인을 안 한 학생 — 기업 할 일에 올림(전엔 '더보기' 안에만 있었음)
+    function lackLast() {
+      const m = latestStatusMonth(); if (!m) return null;
+      const names = studs().filter(s => monthRow(s, m) && !checked(s, m)).map(s => s.name);
+      return names.length ? { m, names } : null;
+    }
     let attnYm = null;
     function drawAttn() {
       const ms = ojtMonths();
