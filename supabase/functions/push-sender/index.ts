@@ -98,7 +98,7 @@ Deno.serve(async (req) => {
     if (!saRaw) return json({ error: 'no_service_account' }, 500)
     const sa = JSON.parse(saRaw)
 
-    const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } })
+    const db = createClient(Deno.env.get('SUPABASE_URL')!, ((Object.values(JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}'))[0] as string | undefined) ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!), { auth: { persistSession: false } })
 
     const { data: notices, error: ne } = await db.from('notices')
       .select('id,title,body,target_scope,target_value,center_id')

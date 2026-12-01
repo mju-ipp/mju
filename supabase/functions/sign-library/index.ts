@@ -11,7 +11,7 @@
 // ⚠️ 배포 전 로컬 테스트: `supabase functions serve sign-library --env-file .env.local`
 //   환경변수 SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY 필요(서비스 키는 서버 전용 — 절대 클라/레포 금지).
 //   library 행에 객체 경로가 필요하다. admin.html 신규 업로드는 `<center>/lib/...` 경로를
-//   저장 url 에 포함하므로 아래에서 추출한다(향후 `path` 컬럼을 두면 더 깔끔).
+//   저장 url 에 포함하므로 아래에서 추출한다(향후 `path` 컴럼을 두면 더 깔끔).
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -42,7 +42,7 @@ Deno.serve(async (req) => {
 
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,        // 서버 전용 키
+    ((Object.values(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"))[0] as string | undefined) ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!),        // 서버 전용 키
     { auth: { persistSession: false } },
   );
 
@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
 
   // 2) 요청자의 센터 자격 검증 — 토큰/코드의 center_id 가 자료의 center_id 와 일치해야 함.
   //   ⚠️ 클라(library.html)가 보내는 token = profile.token = 가입 시 발급된 타게팅 토큰이고,
-  //      이 값은 push_tokens 의 'device_key' 컬럼에 저장된다('token' 컬럼은 FCM 토큰 = 다른 값).
+  //      이 값은 push_tokens 의 'device_key' 컴럼에 저장된다('token' 컴럼은 FCM 토큰 = 다른 값).
   //      그래서 device_key 로 조회해야 행이 잡힌다(예전엔 'token' 으로 조회 → 항상 미스 → 403).
   let entitledCenter: string | null = null;
   if (token) {
