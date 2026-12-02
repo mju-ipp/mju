@@ -4053,12 +4053,16 @@ document.getElementById('out').innerHTML = h;
       return dailyCache;
     }
     // 한 학생의 이번 달 요약 — reg=조회 범위 안 정규시간 합, rec=그 인정 합, total=등록된 정규시간 전체
+    // (12/2 사용자) 조회한 날·그 뒤는 아직 판정 전 — 오늘 낮에 조회해도 '오늘까지 정규'는 어제(전날)까지만 센다.
+    //  퇴근 전이라 '퇴실 누락·0h'로 들어온 오늘 행을 모자람으로 세던 것(12/2 13:43 조회분, 17명 전원 모자람) 막음
+    const fDay = f => { const d = new Date(f); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    const judgedRow = r => !!r.status && r.status !== 'planned' && !(r.fetched_at && r.day >= fDay(r.fetched_at));
     function dailyStats(rows) {
       let reg = 0, rec = 0, total = 0, fetched = null; const bad = [];
       rows.forEach(r => {
         const p = Number(r.planned_hours) || 0; total += p;
         if (r.fetched_at && (!fetched || r.fetched_at > fetched)) fetched = r.fetched_at;
-        if (!r.status || r.status === 'planned') return;
+        if (!judgedRow(r)) return;
         reg += p; rec += Number(r.recognized_hours) || 0;
         if (r.status === 'short' || r.status === 'none') bad.push(r);
       });
@@ -4247,7 +4251,7 @@ document.getElementById('out').innerHTML = h;
           }
           if (rs.length > 1) inner += `<span class="t" style="color:var(--v-mute)">${TRACK_LABEL[trk(r)]}</span>`;
           if (r.start_time) inner += `<span class="t">${hm(r.start_time)}–${hm(r.end_time)}</span>`;
-          if (r.status && r.status !== 'planned') {
+          if (judgedRow(r)) {
             const cl = r.status === 'ok' ? '' : r.status === 'short' ? ' st-short' : ' st-none';
             inner += `<span class="st-dot${cl}">${r.status === 'none' ? '없음' : (Number(r.recognized_hours) || 0) + 'h'}</span>`;
           }
@@ -4257,7 +4261,7 @@ document.getElementById('out').innerHTML = h;
       const tail = (first + dim) % 7; if (tail) for (let i = tail; i < 7; i++) h += '<div class="d off"></div>';
       $('stu-cal').innerHTML = h; $('stu-cal').classList.add('sched');
       $('stu-legend').hidden = !attRows.length;
-      const bad = attRows.filter(r => r.status === 'short' || r.status === 'none');
+      const bad = attRows.filter(r => judgedRow(r) && (r.status === 'short' || r.status === 'none'));
       $('stu-days').innerHTML = (bad.length
         ? '<p class="ph-card-title" style="margin:20px 0 4px;font-size:15px">모자란 날</p>' + bad.map(r =>
             `<div class="act-row"><span class="ak">${esc(mdOf(r.day))}</span><span class="av" style="color:var(--danger-500)">${esc(badWhy(r))}</span><span class="at">${r.start_time ? '정규 ' + esc(hm(r.start_time)) + '–' + esc(hm(r.end_time)) + ' · ' : ''}${Number(r.planned_hours)}h</span></div>`).join('')
