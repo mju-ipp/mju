@@ -14,9 +14,9 @@
 
 ## 길 1. Supabase SQL Editor 에서 처리 (지금 쓸 길)
 관리자 콘솔 탭은 Aside Vault 자동입력 때문에 page.evaluate 가 막혀서, Aside 가 대신할 때는 SQL Editor 를 쓴다.
-SQL Editor 는 postgres 로 돌아서 `auth.uid()` 가 비어 있으므로 위 함수를 그냥 부르면 `not_admin` 이 난다 (미확인: 실제로 실행해 보지는 않음, 함수 본문으로 판단).
+SQL Editor 는 postgres 로 돌아서 `auth.uid()` 가 비어 있으므로 위 함수를 그냥 부르면 `not_admin` 이 난다 (함수 본문 기준).
 
-### 1-a. 관리자 신원을 붙여 함수 부르기 (권장, 미확인)
+### 1-a. 관리자 신원을 붙여 함수 부르기 (권장, 12/7 확인)
 같은 트랜잭션 안에서 JWT 클레임을 관리자 것으로 두면 `auth.uid()` 가 그 값을 돌려준다(Supabase 의 auth.uid() 는 `request.jwt.claims` 의 sub 를 읽음).
 ```sql
 begin;
@@ -28,7 +28,7 @@ select public.issue_student_code('<이름>', '<휴대폰 숫자만>');   -- 한 
 -- 졸업: select public.graduate_cohort('2026', '졸업·2026', true);
 commit;
 ```
-- 먼저 `begin; set_config…; select public.current_admin_center(); rollback;` 으로 센터 id 가 나오는지 확인하고 쓴다 (미확인).
+- 먼저 `begin; set_config…; select public.current_admin_center(); rollback;` 으로 센터 id 가 나오는지 확인하고 쓴다. 12/7 SQL Editor 에서 admin_users 의 user_id 로 claims·role 을 붙이면 current_admin_center() 가 값을 돌려주는 것을 확인함(rollback, 쓰기 없음).
 - 함수가 건너뛴 행은 `count` 에 안 잡힌다. 넣은 뒤 `select name, cohort, company from students where cohort='2027'` 로 확인.
 
 ### 1-b. 직접 SQL (1-a 가 안 될 때)

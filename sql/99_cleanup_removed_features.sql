@@ -46,3 +46,5 @@ drop table if exists public.job_postings cascade;
 drop table if exists public.success_cases cascade;
 drop table if exists public.company_stages cascade;
 commit;
+-- 12/7 추가 적용(교차검증 뒤, 사용자 '어 해줘'): 옛 설문 응답 표(0건, RLS 켜짐, 참조 함수 없음)
+drop table if exists public.survey_responses cascade;
