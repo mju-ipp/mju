@@ -18,7 +18,7 @@
       <img class="wm" src="./assets/logo-mono-white.png" alt="" />
       <div class="ph-lockup"><img src="./assets/logo-mono-white.png" alt="" /><span>일학습병행 공동훈련센터</span></div>
       <div class="ph-title-row"><a class="ph-back" href="./index.html" aria-label="뒤로"><i data-lucide="chevron-left"></i></a><h1 class="ph-title">자주 묻는 질문</h1></div>
-      <p class="ph-sub">막힐 때 먼저 확인 — 실제 들어온 질문과 답변 모음</p>
+      
     </header>
 
     <main class="ph-body">
@@ -120,7 +120,7 @@
         const d = document.createElement('details');
         d.className = 'faq-item';
         d.innerHTML =
-          `<summary><i aria-hidden="true" data-lucide="${p.icon || 'message-circle-question'}"></i><span style="flex:1;min-width:0">${esc(p.question)}</span>` +
+          `<summary><span style="flex:1;min-width:0">${esc(p.question)}</span>` +
           `<i aria-hidden="true" data-lucide="chevron-down" class="fq-arrow"></i></summary>` +
           `<div class="fq-a">${p.answerHtml}` +
           (p.category && p.category !== '앱 사용법' ? `<div style="margin-top:8px"><span class="mju-badge mju-badge--neutral">${esc(p.category)}</span></div>` : '') + `</div>`;

@@ -837,6 +837,8 @@
       };
       // 그 달 일정 전체 목록 + 종류 거르기(옛 일정 화면 기능). 지난 일정은 '종료', 놓친 마감 할 일은 7일까지 '지남 D+n'(Q2)
       const badgeOf = r => {
+        // (12/7 검수) 끝낸 할 일에 빨간 '지남'이 붙어 경고처럼 보였음 → 끝낸 것은 회색 '완료'
+        if (r.task_id && myChecks.has(r.task_id)) return `<span class="dday" style="color:var(--v-mute)">완료</span>`;
         if (r.task_id && r.event_date < todayStr && r.event_date >= weekAgoStr) {
           const n = Math.round((new Date(todayStr + 'T00:00:00') - new Date(r.event_date + 'T00:00:00')) / 86400000);
           return `<span class="dday urgent">지남 D+${n}</span>`;

@@ -17,7 +17,7 @@
       <img class="wm" src="./assets/logo-mono-white.png" alt="" />
       <div class="ph-lockup"><img src="./assets/logo-mono-white.png" alt="" /><span>일학습병행 공동훈련센터</span></div>
       <div class="ph-title-row"><a class="ph-back" href="./index.html" aria-label="뒤로"><i data-lucide="chevron-left"></i></a><h1 class="ph-title">자료실</h1></div>
-      <p class="ph-sub">학습안내서·서식·일정표 모음</p>
+      
     </header>
     <main class="ph-body">
       <div class="searchbar" id="sb" style="display:none">
@@ -81,14 +81,14 @@
     }
     function cardFor(r) {
       const card = document.createElement('div');
-      card.className = 'card';
-      const badgeCls = KIND_BADGE[r.kind] || 'mju-badge--neutral';
+      // (12/7 검수) 자료마다 카드+배지+큰 남색 버튼 → 한 화면에 2~3건뿐이던 것을 줄 전체가 링크인 목록 한 줄로.
+      //   종류는 제목에 이미 '[내부평가]'처럼 들어 있으면 따로 안 씀
+      card.className = 'lib-row';
       const needsSign = isLibraryObject(r.url);
+      const kindTxt = r.kind && !(r.title || '').includes(r.kind) ? `<span class="lib-k">${esc(r.kind)}</span>` : '';
       card.innerHTML =
-        `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">` +
-        `<span class="mju-badge ${badgeCls}">${esc(r.kind)}</span>` +
-        `<p class="ph-card-title" style="margin:0">${esc(r.title)}</p></div>` +
-        `<a href="${needsSign ? '#' : encodeURI(r.url)}" target="_blank" rel="noopener" class="mju-btn mju-btn--sm mju-btn--full" style="text-decoration:none"><i data-lucide="external-link"></i>열기 / 다운로드</a>`;
+        `<a href="${needsSign ? '#' : encodeURI(r.url)}" target="_blank" rel="noopener">` +
+        `<span class="lib-t">${esc(r.title)}${kindTxt}</span><i data-lucide="download" aria-hidden="true"></i></a>`;
       if (needsSign) {
         const a = card.querySelector('a');
         a.addEventListener('click', async (e) => {

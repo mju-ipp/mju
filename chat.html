@@ -58,7 +58,7 @@
       <img class="wm" src="./assets/logo-mono-white.png" alt="" />
       <div class="ph-lockup"><img src="./assets/logo-mono-white.png" alt="" /><span>일학습병행 공동훈련센터</span></div>
       <div class="ph-title-row"><a class="ph-back" href="./index.html" aria-label="뒤로"><i data-lucide="chevron-left"></i></a><h1 class="ph-title">대화방</h1></div>
-      <p class="ph-sub" id="sub">우리 회사 방과 선생님 1:1</p>
+      <p class="ph-sub" id="sub"></p>
       <hr class="ph-gold" />
     </header>
 
@@ -104,7 +104,7 @@
     function drawList() {
       $('room').hidden = true; $('list').hidden = false; cur = null;
       history.replaceState(null, '', './chat.html');
-      $('sub').textContent = '우리 회사 방과 선생님 1:1';
+      $('sub').textContent = '';   // (12/7 검수) 목록에선 부제 없음 — 방 안에서만 누가 보는지 안내
       $('list').innerHTML = `<div class="cr-list">` + rooms.map(r => {
         const co = r.kind === 'company';
         const last = r.last ? `${r.last.sender === 'teacher' ? '선생님' : r.last.name === me.name ? '나' : esc(r.last.name)}: ${esc(r.last.body)}` : (co ? '같은 회사 학생들과 선생님이 함께 보는 방' : '선생님과 나만 보는 대화');

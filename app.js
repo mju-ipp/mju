@@ -541,6 +541,8 @@ function showPushToast(title, body, link) {
       `<a href="./${href}"${page === href ? ' class="on" aria-current="page"' : ''}><i data-lucide="${ic}"></i>${label}</a>`).join('');
     document.body.appendChild(nav);
     document.body.classList.add('has-tabbar');
+    // (12/7 검수) 탭으로 들어오는 화면(공지·자료·대화방)은 뒤로(‹)가 탭바와 같은 일을 두 번 함 → 숨김(student.css)
+    if (page !== 'index.html' && items.some(([h]) => h === page)) document.body.classList.add('tab-page');
     if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
     // 가입된 기기면 '공지'·'대화방' 탭에 미확인 배지 (공지·대화방 페이지 자신은 읽음 처리 후 직접 갱신)
     if (page !== 'notice.html' && page !== 'chat.html') updateUnreadBadges();

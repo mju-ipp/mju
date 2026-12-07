@@ -121,7 +121,7 @@ body.adm .role-card .rc-t{font-weight:500}
 /* ── 9. 입력칸 ── */
 body.adm input[type=text],body.adm input[type=tel],body.adm input[type=email],body.adm input[type=password],
 body.adm input[type=number],body.adm input[type=date],body.adm input[type=search],body.adm input[type=datetime-local],
-body.adm select,body.adm textarea{border:1px solid var(--v-line); border-radius:6px; background:var(--v-paper); font-size:14px; padding:10px 12px}
+body.adm input:not([type]),body.adm select,body.adm textarea{border:1px solid var(--v-line); border-radius:6px; background:var(--v-paper); font-size:14px; padding:10px 12px}
 body.adm select.ph-select{height:42px}
 body.adm input:focus,body.adm select:focus,body.adm textarea:focus{border-color:var(--v-cobalt); box-shadow:0 0 0 3px var(--v-cobalt-bg)}
 body.adm .mtbl-bar input,body.adm .mtbl-bar select{border-radius:6px; min-height:36px; padding:0 10px}
@@ -207,8 +207,10 @@ body.adm .attn-row{all:unset; box-sizing:border-box; display:grid; grid-template
 body.adm button.attn-row{cursor:pointer}
 body.adm button.attn-row:hover{background:var(--v-paper)}
 body.adm button.attn-row:focus-visible{outline:2px solid var(--v-cobalt); outline-offset:-2px}
-body.adm .attn-row .bar{display:block; height:4px; border-radius:2px; background:var(--v-line); overflow:hidden}
-body.adm .attn-row .bar i{display:block; height:100%}
+body.adm .attn-row .bar{display:block; position:relative; height:4px; border-radius:2px; background:var(--v-line)}
+body.adm .attn-row .bar i{display:block; height:100%; border-radius:2px}
+/* (12/7) 오늘까지 정규 지점 — 막대는 월 계획 기준, 이 눈금까지 차 있으면 제때 */
+body.adm .attn-row .bar b{position:absolute; top:-3px; width:2px; height:10px; margin-left:-1px; background:var(--text-primary); border-radius:1px}
 body.adm .attn-row .val{text-align:right; font-weight:500; white-space:nowrap}
 body.adm .attn-row .sub{margin:0; font-size:12px}
 body.adm .attn-row .note{margin:0}
@@ -303,12 +305,14 @@ body.adm .adm-nav-item{padding-left:24px}
 body.adm .adm-nav-item.act::before{left:12px}
 body.adm .adm-main{padding:32px 40px 72px; max-width:1200px}
 body.adm .adm-h2{font-size:24px; margin:0 0 4px}
+/* (12/7 검수) 하위 탭 아래 큰 제목은 바로 위 탭 이름을 되풀이 → 작게(설명 hint는 남김) */
+body.adm .tabsec > .adm-h2, body.adm .tabsec .hq-head > .adm-h2{font-size:16px; font-weight:600; margin:0 0 10px}
 
 /* 오늘 — 먹색 결론 띠: 메뉴 선부터 오른쪽 끝까지 */
-body.adm .dash-hero{background:var(--v-head); color:#fff; margin:-32px -40px 8px; padding:28px 40px 24px}
+body.adm .dash-hero{background:var(--v-head); color:#fff; margin:-32px -40px 8px; padding:20px 40px 18px}
 body.adm .dash-hero .when{font-size:13px; color:var(--v-mute-on-ink)}
 body.adm .dash-hero .hero-h{margin:6px 0 0; font-size:24px; font-weight:700; letter-spacing:-.01em; display:flex; align-items:baseline; gap:12px; color:#fff}
-body.adm .dash-hero .big{font-size:56px; font-weight:300; line-height:1; color:var(--v-on-head)}
+body.adm .dash-hero .big{font-size:32px; font-weight:400; line-height:1; color:var(--v-on-head)}   /* (12/7 검수) 56px 숫자 타일 → 1~2건에 띠 170px는 과함 */
 body.adm .dash-hero .unit{font-size:17px; font-weight:400; color:var(--v-mute-on-ink)}
 body.adm .dash-hero .meta{margin-top:14px; display:flex; flex-wrap:wrap; gap:4px 20px; font-size:13px; color:var(--v-mute-on-ink); white-space:pre}
 

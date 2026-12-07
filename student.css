@@ -80,6 +80,9 @@ body{background:var(--v-bg); color:var(--v-ink); font-variant-numeric:tabular-nu
 .tabbar{border-top:1px solid var(--v-line); box-shadow:none}
 .tabbar a{font-size:12px; font-weight:500}
 
+/* (12/7 검수) gold 바탕이 남색으로 바뀐 뒤 글자(--blue-700=남색 진한색)가 남색 위 남색이 됨 — 알림 켜기 등 */
+body:not(.adm) .mju-btn--gold, body:not(.adm) .btn.gold{--_fg:#fff}
+
 /* ── 6. 다크 모드 — styles.css 다크 블록이 박아 둔 옛 파랑·남색을 새 값으로(같은 선택자, 뒤에 로드돼 이김) ── */
 @media (prefers-color-scheme: dark){
   body:not(.adm) ::selection{background:var(--v-cobalt-bg)}
@@ -95,6 +98,7 @@ body{background:var(--v-bg); color:var(--v-ink); font-variant-numeric:tabular-nu
   body:not(.adm) .app{box-shadow:0 0 0 1px var(--v-line)}
   body:not(.adm) .mju-btn:not(.mju-btn--secondary):not(.mju-btn--ghost):not(.mju-btn--gold):not(.mju-btn--coral):not(.mju-btn--onNavy),
   body:not(.adm) .btn:not(.ghost):not(.gold):not(.coral){--_bg:var(--v-cobalt); --_bgh:var(--v-cobalt-d); --_fg:#121318}
+  body:not(.adm) .mju-btn--gold, body:not(.adm) .btn.gold{--_fg:#121318}
 }
 
 /* ── 8. 홈(2단계) — 먹색 머리에 결론 한 문장 + 큰 숫자, 아래는 면 없이 1px 선으로 나눈 묶음과 목록 ── */
@@ -245,3 +249,25 @@ body{background:var(--v-bg); color:var(--v-ink); font-variant-numeric:tabular-nu
 body:not(.adm){font-size:15px}
 .ph-note,.note,.todo-item .td,.hc-sub{font-size:13px}
 .dday{font-family:var(--font-sans)}
+
+/* ── 12/7 검수 (스레드 '요소마다 이유를 설명할 수 있나' 기준 1회 점검) ── */
+/* 하위 화면: 브랜드 줄·센터 칩은 홈에만 — 하위 화면마다 약 90px를 먹고 새 정보가 없음 */
+body:not(.is-home) .ph-header .ph-lockup{display:none}
+body:not(.is-home) .ph-header{padding-top:max(20px, calc(env(safe-area-inset-top, 0px) + 14px)); padding-bottom:14px}
+/* 탭바가 있으면 맨 아래 [홈으로]는 탭바 '홈'과 같은 일 + 탭바에 반쯤 가려짐 */
+body.has-tabbar .ph-body > a.mju-btn--full[href="./index.html"]{display:none}
+/* 탭으로 들어온 화면(공지·자료·대화방)의 뒤로(‹)는 탭바와 중복 */
+body.tab-page .ph-header .ph-back{display:none}
+.ph-sub:empty{display:none}
+/* 자료실: 카드+큰 버튼 → 줄 전체가 링크인 목록 */
+.lib-row{border-bottom:1px solid var(--v-line)}
+.lib-row a{display:flex; align-items:center; gap:12px; padding:14px 2px; min-height:52px; color:var(--v-ink); text-decoration:none}
+.lib-row a:active{background:var(--v-sunken)}
+.lib-row .lib-t{flex:1; min-width:0; font-size:15px; font-weight:600; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere}
+.lib-row .lib-k{display:block; font-size:12.5px; font-weight:400; color:var(--v-mute); margin-top:2px}
+.lib-row svg{flex-shrink:0; width:18px; height:18px; color:var(--v-mute)}
+.lib-row a[aria-busy="true"]{opacity:.5}
+/* FAQ: 질문마다 상자 → 구분선 목록 (한 화면에 더 많이) */
+.faq-item{border:0; border-bottom:1px solid var(--v-line); border-radius:0; background:transparent; margin:0}
+.faq-item summary{padding:14px 2px; font-weight:600}
+.faq-item .fq-a{padding:0 2px 16px}

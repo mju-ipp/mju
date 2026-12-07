@@ -150,7 +150,7 @@
             <label for="n-body">내용 <span class="req">*</span></label>
             <textarea id="n-body" class="ph-ta" rows="4"></textarea>
             <!-- [개편 7단계] 첨부 — 자료·일정·설문을 공지 한 건으로 같이 보냄(각 화면의 '공지로도 알림' 체크 대체) -->
-            <label for="n-att-add">첨부 <span class="note" style="font-weight:400;margin:0">학생 공지에서 바로 열려요</span></label>
+            <label for="n-att-add">첨부 <span class="note" id="n-att-hint" style="font-weight:400;margin:0">학생 공지에서 바로 열려요</span></label>
             <div class="att-row"><div class="att-chips" id="n-att"></div>
               <select id="n-att-add" class="ph-select" aria-label="첨부 추가"><option value="">＋ 자료·일정·설문 붙이기</option></select></div>
             <label>받는 대상 <span class="req">*</span></label>
@@ -161,7 +161,7 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:18px">
             <div class="card"><p class="ph-card-title">발송한 공지</p>
-              <p class="note" style="margin:-4px 0 8px">학생 읽음은 10/15부터 기록 — 공지 화면을 연 학생 기준</p>
+              <p class="note" id="n-read-hint" style="margin:-4px 0 8px">학생 읽음은 10/15부터 기록 — 공지 화면을 연 학생 기준</p>
               <input type="text" id="n-q" placeholder="제목 검색 — 오래된 공지도 찾아요" aria-label="공지 제목 검색" style="margin:0 0 6px;padding:8px 11px;font-size:13px;border-radius:8px" />
               <div id="n-list"></div></div>
             <div class="card">
@@ -170,7 +170,7 @@
                 <button class="mju-btn mju-btn--secondary mju-btn--sm" id="pl-csv"><i data-lucide="download"></i> CSV</button>
               </div>
               <p class="note">실제 푸시 발송 결과(대상·성공 인원).</p>
-              <div class="pl-miss" id="pl-miss"></div><div id="pl-list"></div>
+              <div class="pl-miss" id="pl-miss"></div><div id="pl-list"></div><div id="pl-more"></div>
             </div>
           </div>
         </div>
@@ -841,18 +841,18 @@
       </div>
     </div>
     <!-- 기업별 공지(공지방 글쓰기) 모달 -->
-    <div class="modal-veil" id="cn-veil" style="display:none" role="dialog" aria-modal="true" aria-labelledby="cn-title">
+    <div class="modal-veil" id="cn-veil" style="display:none" role="dialog" aria-modal="true" aria-labelledby="cnm-title">
       <div class="modal" style="width:480px">
-        <h3 id="cn-title">기업 공지</h3>
+        <h3 id="cnm-title">기업 공지</h3>
         <p style="margin:0 0 12px" class="note">이 기업의 학생·담당자에게만 보이는 공지예요('내 학습기업 > 우리 회사 소식'과 공지 페이지에 표시 + 푸시 발송).</p>
         <label style="font-size:13px;font-weight:700" for="cn-ntitle">제목</label>
         <input type="text" id="cn-ntitle" placeholder="공지 제목" style="width:100%;margin:4px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px" />
-        <label style="font-size:13px;font-weight:700" for="cn-body">내용</label>
-        <textarea id="cn-body" class="ph-ta" rows="4" style="width:100%"></textarea>
-        <div class="status" id="cn-status"></div>
+        <label style="font-size:13px;font-weight:700" for="cnm-body">내용</label>
+        <textarea id="cnm-body" class="ph-ta" rows="4" style="width:100%"></textarea>
+        <div class="status" id="cnm-status"></div>
         <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
           <button class="mju-btn mju-btn--secondary" id="cn-cancel">취소</button>
-          <button class="mju-btn mju-btn--gold" id="cn-send">발행</button>
+          <button class="mju-btn mju-btn--gold" id="cnm-send">발행</button>
         </div>
       </div>
     </div>
@@ -1434,6 +1434,9 @@
       nAud = a;
       if ($('n-h')) $('n-h').textContent = a === 'company' ? '기업 공지' : '학생 공지';
       if ($('n-hint')) $('n-hint').textContent = a === 'company' ? '가입한 기업 담당자에게만 가요 · 발송 기록' : '학생에게만 가요 · 발송 기록';
+      // (12/7 검수) 기업 공지에 학생 공지 문구가 그대로 보이던 것
+      if ($('n-att-hint')) $('n-att-hint').textContent = a === 'company' ? '기업 담당자 공지에서 바로 열려요' : '학생 공지에서 바로 열려요';
+      if ($('n-read-hint')) $('n-read-hint').textContent = a === 'company' ? '읽음 기록은 학생 공지만 남아요' : '학생 읽음은 10/15부터 기록 — 공지 화면을 연 학생 기준';
       if (nPicker) nPicker.setAud(a);
     }
     // 기업 묶음 칸 — sec-cowork 의 [data-cw] 섹션 중 하나만
@@ -1655,6 +1658,7 @@
     // [개편 7단계] 알림을 못 받는 학생(명단에 있는데 알림 켠 기기 0) — 이름만 복사해 문자로 따로 안내
     async function plMissLoad() {
       const el = $('pl-miss'); if (!el) return;
+      if (nAud === 'company') { el.innerHTML = ''; return; }   // (12/7) 기업 공지 화면에는 학생 알림 현황을 안 보임
       try {
         const [st, ps] = await Promise.all([supabase.from('students').select('name'), supabase.rpc('admin_push_status')]);
         if (st.error || ps.error) { el.innerHTML = ''; return; }
@@ -1667,13 +1671,26 @@
         el.appendChild(b);
       } catch (_) { el.innerHTML = ''; }
     }
+    let plShowAuto = false;
     async function plLoad() {
       plMissLoad();
-      const { data, error } = await supabase.from('push_logs').select('id,title,scope,target,recipient_count,success_count,sent_at').order('sent_at', { ascending: false }).limit(15);
-      const el = $('pl-list');
+      const { data: raw, error } = await supabase.from('push_logs').select('id,title,scope,target,recipient_count,success_count,sent_at').order('sent_at', { ascending: false }).limit(150);
+      const el = $('pl-list'), more = $('pl-more'); if (more) more.innerHTML = '';
       if (error) { el.innerHTML = '<p class="note">발송 기록을 볼 권한이 아직 없어요 — 시스템 담당자에게 서버 설정(R8) 적용을 요청해주세요.</p>'; return; }
-      el.innerHTML = (data && data.length) ? '' : '<p class="note">아직 발송 기록이 없습니다.</p>';
-      (data || []).forEach(p => {
+      // (12/7 검수) 학생·기업 공지 화면이 같은 기록을 보여 비콘 자동 알림에 직접 쓴 공지가 묻혔음 → 받는 쪽으로 나누고 자동 비콘 알림은 접음
+      const isCo = p => { if (p.scope !== 'custom') return false; try { return JSON.parse(p.target || '{}').aud === 'company'; } catch (_) { return false; } };
+      const isAuto = p => /비콘 알림$/.test(p.title || '');
+      const mine = (raw || []).filter(p => nAud === 'company' ? isCo(p) : !isCo(p));
+      const autoN = mine.filter(isAuto).length;
+      const data = (plShowAuto ? mine : mine.filter(p => !isAuto(p))).slice(0, 15);
+      el.innerHTML = data.length ? '' : '<p class="note">아직 발송 기록이 없습니다.</p>';
+      if (more && autoN) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ch-link';
+        b.textContent = plShowAuto ? '자동 비콘 알림 숨기기' : `자동 비콘 알림 ${autoN}건도 보기`;
+        b.addEventListener('click', () => { plShowAuto = !plShowAuto; plLoad(); });
+        more.appendChild(b);
+      }
+      data.forEach(p => {
         const e = document.createElement('div'); e.textContent = p.title;
         const tgt = fmtTarget(p.scope, p.target);
         const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;gap:8px;align-items:center';
@@ -3626,21 +3643,21 @@ document.getElementById('out').innerHTML = h;
     }
     $('cn-cancel').addEventListener('click', () => { closeModal('cn-veil'); });
     $('cn-veil').addEventListener('click', e => { if (e.target === $('cn-veil')) closeModal('cn-veil'); });
-    $('cn-send').addEventListener('click', async () => {
+    $('cnm-send').addEventListener('click', async () => {
       if (!cnCompany) return;
-      const title = $('cn-ntitle').value.trim(), body = $('cn-body').value.trim();
-      if (!title || !body) { setStatus($('cn-status'), '제목·내용을 입력하세요.', 'error'); return; }
-      $('cn-send').disabled = true; setStatus($('cn-status'), '발행 중...', 'info');
+      const title = $('cn-ntitle').value.trim(), body = $('cnm-body').value.trim();
+      if (!title || !body) { setStatus($('cnm-status'), '제목·내용을 입력하세요.', 'error'); return; }
+      $('cnm-send').disabled = true; setStatus($('cnm-status'), '발행 중...', 'info');
       const { error, cancelled } = await insertNotice({
         title, body, target_scope: 'custom',
         target_value: JSON.stringify({ targets: [], jobs: [], companies: [cnCompany], types: [], managers: [] }),
         published: true, created_by: null
       });
-      $('cn-send').disabled = false;
-      if (cancelled) { setStatus($('cn-status'), '발행하지 않았어요 — 같은 공지가 이미 나갔습니다.', 'info'); return; }
-      if (error) { setStatus($('cn-status'), '오류: ' + (error.message || error), 'error'); return; }
+      $('cnm-send').disabled = false;
+      if (cancelled) { setStatus($('cnm-status'), '발행하지 않았어요 — 같은 공지가 이미 나갔습니다.', 'info'); return; }
+      if (error) { setStatus($('cnm-status'), '오류: ' + (error.message || error), 'error'); return; }
       kickPush(); logAction('기업공지', cnCompany + ' · ' + title); nLoad();
-      setStatus($('cn-status'), '발행했습니다 — 해당 기업 구성원에게 푸시가 나갑니다.', 'ok');
+      setStatus($('cnm-status'), '발행했습니다 — 해당 기업 구성원에게 푸시가 나갑니다.', 'ok');
     });
     async function issueCoCode(company) {
       // [2단계] center 서버 주입 발급 — issue_company_code RPC. 미적용/오류면 기존 upsert 폴백.
@@ -5107,6 +5124,8 @@ document.getElementById('out').innerHTML = h;
       mrows.forEach(r => {
         const [label, col] = ATTN_STATE[r.state];
         const pct = r.planned ? Math.min(100, Math.round(r.done / r.planned * 100)) : 0;
+        // (12/7 검수) 숫자는 '오늘까지' 기준인데 막대는 월 기준이라 다 채운 학생이 모자라 보였음 → 막대에 오늘까지 정규 눈금을 같이 표시
+        const regPct = r.d && r.planned ? Math.min(100, Math.round(r.d.reg / r.planned * 100)) : null;
         const row = document.createElement('div');
         row.className = 'attn-row';
         const val = r.d ? `${r.d.act} / ${r.d.reg}h` : (r.actual == null ? '-' : `${r.actual} / ${r.planned}h`);
@@ -5119,7 +5138,7 @@ document.getElementById('out').innerHTML = h;
         const meta = [r.company, (si.jobs || []).join('·'), si.type, si.manager && '담당 ' + si.manager].filter(x => x && x !== '-').join(' · ');
         row.innerHTML = `<span class="nm"><b>${esc(r.name)}</b> <span class="note">${esc(meta || r.company)}</span>`
           + (r.units ? `<br/><span class="note" style="font-size:12px">${esc(r.units)}</span>` : '') + `</span>`
-          + `<span class="bar"><i style="width:${pct}%;background:${r.state === 'short' ? 'var(--danger-500)' : 'var(--accent)'}"></i></span>`
+          + `<span class="bar" title="${regPct != null ? `월 ${r.planned}h 중 ${r.done}h · 눈금 = 오늘까지 정규 ${r.d.reg}h` : `월 ${r.planned}h 중 ${r.done}h`}"><i style="width:${pct}%;background:${r.state === 'short' ? 'var(--danger-500)' : 'var(--accent)'}"></i>${regPct != null && regPct < 100 ? `<b style="left:${regPct}%"></b>` : ''}</span>`
           + `<span class="val" style="color:${r.state === 'short' ? 'var(--danger-500)' : 'inherit'}">${val}</span>`
           + `<span class="note sub">${esc(sub)}</span>`
           + `<span class="st-dot" style="color:${col}">${label}</span>`;
