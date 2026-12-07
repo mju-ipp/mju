@@ -166,7 +166,7 @@
 
     async function runDiag() {
       const line = (k, v, ok) =>
-        `<div><b>${k}</b> — <span style="color:${ok === null ? 'inherit' : (ok ? 'var(--v-cobalt)' : 'var(--v-warn)')};font-weight:700">${v}</span></div>`;
+        `<div><b>${k}</b> — <span style="color:${ok === null ? 'inherit' : (ok ? 'var(--v-primary)' : 'var(--v-warn)')};font-weight:700">${v}</span></div>`;
       const rows = [];
       const standalone = isStandalone();
       rows.push(line('설치 상태', standalone ? '홈 화면 앱' : '브라우저 탭(← iOS는 이러면 알림 불가)', standalone));

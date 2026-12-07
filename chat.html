@@ -16,7 +16,7 @@
     .cr-row{display:flex; align-items:center; gap:12px; width:100%; min-height:64px; padding:12px 4px; border:0; border-bottom:1px solid var(--v-line);
       background:transparent; text-align:left; cursor:pointer; color:inherit; font:inherit}
     .cr-row:hover{background:var(--v-sunken)}
-    .cr-ic{flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--v-cobalt-bg); color:var(--v-cobalt)}
+    .cr-ic{flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--v-primary-bg); color:var(--v-primary)}
     .cr-ic svg{width:18px; height:18px}
     .cr-main{flex:1; min-width:0}
     .cr-t{display:flex; align-items:baseline; gap:6px; font-size:15px; font-weight:600; color:var(--v-ink)}
@@ -27,7 +27,7 @@
     .cr-row::after{content:"›"; font-size:20px; line-height:1; color:var(--v-mute)}
     /* 대화 화면 */
     .cv-head{display:flex; align-items:center; gap:8px; margin-bottom:4px}
-    .cv-back{border:0; background:transparent; color:var(--v-cobalt); font:inherit; font-size:14px; font-weight:600; padding:8px 4px; cursor:pointer}
+    .cv-back{border:0; background:transparent; color:var(--v-primary); font:inherit; font-size:14px; font-weight:600; padding:8px 4px; cursor:pointer}
     .cv-title{font-size:16px; font-weight:700; color:var(--v-ink)}
     .cv-who{margin:0 4px 8px; font-size:12px; color:var(--v-mute)}
     .cv-msgs{display:flex; flex-direction:column; gap:2px; padding:4px 0 12px}
@@ -38,9 +38,9 @@
       background:var(--v-paper); border:1px solid var(--v-line); color:var(--v-ink)}
     .cv-m .t{margin:0 6px; font-size:11.5px; color:var(--v-mute); white-space:nowrap}
     .cv-m.mine{align-self:flex-end; text-align:right}
-    .cv-m.mine .b{background:var(--v-cobalt); border-color:var(--v-cobalt); color:#fff; border-bottom-right-radius:4px; text-align:left}
-    .cv-m.teacher .n{color:var(--v-cobalt)}
-    .cv-m.teacher .b{background:var(--v-cobalt-bg); border-color:transparent; border-bottom-left-radius:4px}
+    .cv-m.mine .b{background:var(--v-primary); border-color:var(--v-primary); color:#fff; border-bottom-right-radius:4px; text-align:left}
+    .cv-m.teacher .n{color:var(--v-primary)}
+    .cv-m.teacher .b{background:var(--v-primary-bg); border-color:transparent; border-bottom-left-radius:4px}
     .cv-m:not(.mine):not(.teacher) .b{border-bottom-left-radius:4px}
     .cv-empty{margin:24px 0; text-align:center; font-size:14px; color:var(--v-mute)}
     .cv-compose{position:sticky; bottom:calc(64px + env(safe-area-inset-bottom)); display:flex; gap:8px; align-items:flex-end;
@@ -49,7 +49,7 @@
       font:inherit; font-size:15px; background:var(--v-paper); color:var(--v-ink)}
     .cv-compose button{flex:none; min-height:44px; padding:0 16px}
     .cv-tools{display:flex; justify-content:space-between; align-items:center; margin-top:4px; font-size:12px; color:var(--v-mute)}
-    .cv-tools button{border:0; background:transparent; color:var(--v-cobalt); font:inherit; font-size:13px; font-weight:600; padding:8px 4px; cursor:pointer}
+    .cv-tools button{border:0; background:transparent; color:var(--v-primary); font:inherit; font-size:13px; font-weight:600; padding:8px 4px; cursor:pointer}
   </style>
 </head>
 <body>
