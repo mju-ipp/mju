@@ -527,3 +527,11 @@ body.adm #d-push-names .pm-grp{margin:2px 0 2px 12px; font-size:13px; line-heigh
 body.adm #d-push-names .pm-grp span{display:inline-block; min-width:72px; margin-right:6px; font-weight:500; color:var(--v-ink)}
 body.adm .le-del{white-space:nowrap}
 @media (max-width: 760px){ body.adm .short-row{grid-template-columns:1fr auto}}
+/* (12/7 사용자) 등록 폼 접기 — 자료·일정·할 일·공지·FAQ: 매일 보는 건 목록이라 폼은 '+ ○○ 등록' 한 줄로 접고, 목록은 전체 폭(1단) */
+body.adm .adm-2col:has(> details.reg-fold), body.adm .adm-2col:has(> div > details.reg-fold){grid-template-columns:minmax(0,1fr); gap:16px}
+body.adm details.reg-fold > summary{display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; list-style:none; color:var(--v-primary)}
+body.adm details.reg-fold > summary::-webkit-details-marker{display:none}
+body.adm details.reg-fold > summary::before{content:"+"; width:16px; font-weight:400; text-align:center}
+body.adm details.reg-fold[open] > summary{margin-bottom:12px; color:var(--v-ink)}
+body.adm details.reg-fold[open] > summary::before{content:"\2212"}
+body.adm .adm-2col > details.reg-fold:not([open]), body.adm .adm-2col > div > details.reg-fold:not([open]){padding-top:14px; padding-bottom:14px}

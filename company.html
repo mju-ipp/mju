@@ -279,6 +279,13 @@
       .b-todo{grid-area:todo}.b-cal{grid-area:cal}.b-abs{grid-area:abs}.b-more{grid-area:more}
       #m-cal .lb{font-size:12px}
     }
+    /* (12/7 사용자) 할 일 — 종류별 소제목 한 줄(배지 대신), 더 보기 목록 안 FAQ 줄 */
+    #m-todo .tg{margin:0; padding:12px 16px 2px; font-size:13px; font-weight:600; color:var(--v-mute)}
+    #m-todo .tg span{margin-left:2px; color:var(--v-ink)}
+    #m-todo .tg ~ .tg{border-top:1px solid var(--v-line)}
+    .more > a.more-a{display:flex; align-items:center; min-height:56px; padding:14px 2px; box-sizing:border-box; font-size:16px; font-weight:700; color:var(--v-ink); text-decoration:none}
+    .more > a.more-a::after{content:"›"; margin-left:auto; color:var(--v-mute)}
+    .b-more > .more{margin-top:24px}   /* 제목(h2)이 빠져 위 카드와 붙던 것 */
   </style>
 </head>
 <body class="is-home" data-tabbar><!-- 기업 담당자 첫 화면(index 가 넘김) — 아래 탭(홈·공지·자료·상담)은 app.js -->
@@ -293,8 +300,8 @@
     <section id="t-month" hidden>
       <!-- (11/30 개편) 할 일을 맨 위로. PC(900px 이상)에서는 왼쪽 할 일·알린 것·더보기 / 오른쪽 달력 -->
       <div class="blk b-todo">
-      <h2 class="sec">할 일</h2>
-      <div id="m-todo"></div>
+      <!-- (12/7 사용자) '할 일' 제목 삭제 — 위 남색 요약 '확인할 일 N건'이 제목 -->
+      <div id="m-todo" role="region" aria-label="할 일"></div>
       </div>
       <div class="blk b-cal">
       <h2 class="sec">훈련 일정</h2>
@@ -311,18 +318,17 @@
       <div id="m-abs"></div>
       </div>
       <div class="blk b-more">
-      <h2 class="sec">더보기</h2>
-      <div class="more card">
+      <!-- (12/7 사용자) '더보기' 제목 삭제, 능력단위·월별 출결 마감·FAQ를 한 목록으로 -->
+      <div class="more card" role="region" aria-label="더 보기">
         <details><summary>능력단위 <span>달마다 배우는 내용</span></summary><p class="lede">행정지원시스템 시간표의 달별 배정. 날짜별 능력단위는 위 달력에서 날짜를 누르면 보임</p><div id="u-list"></div></details>
         <details><summary>월별 출결 마감 <span>학습일지·출석확인</span></summary><div id="a-view"></div></details>
+        <a class="more-a" href="./faq.html">자주 묻는 질문</a>
       </div>
       </div>
     </section>
     <p class="msg" id="msg" hidden></p>
     <!-- (10/22 사용자) '내 학습기업' 칸 뺌. (12/7 사용자 정리) 만족도 조사·알림 설정 링크, 마감 알림 켜기 줄, 우리 회사 진행 현황 뺌 -->
-    <nav class="links card" id="links" hidden aria-label="다른 메뉴">
-      <a href="./faq.html">자주 묻는 질문</a>
-    </nav>
+    <!-- (12/7 사용자) FAQ 링크는 위 '더 보기' 목록 안으로 옮김 -->
     <p class="fnote" id="foot"></p>
     <p class="fnote" style="margin-top:8px"><a href="./privacy.html" style="color:inherit">개인정보 처리방침</a> · <a href="#" class="resignup" style="color:inherit">다시 가입</a></p>
   </main>
@@ -455,18 +461,18 @@
       if (!nTodo && leftDays) subs.push('지금 처리할 일 없음');
       $('head').innerHTML = `<p class="co">${esc(D.company)} · 학생 ${studs().length}명</p><h1 class="ph-title">${esc(title)}</h1>` +
         (subs.length ? `<p class="hd-sub">${subs.join(' · ')}</p>` : '');
-      $('t-month').hidden = false; $('links').hidden = false;
+      $('t-month').hidden = false;
       $('foot').textContent = `훈련 시간은 센터가 매일 아침 확인한 값(어제까지)이에요. 문의는 센터 담당 선생님께`;
       drawMonth(); drawTodo(sh); drawAbs(); drawUnits(); drawAttn();
     }
 
-    function taskRow(t) {
-      const cls = t.done_on ? 'done' : t.kind === '내부평가' ? 'ev' : 'iv';
+    // (12/7 사용자) 항목마다 붙던 '내부평가'·'면담일지' 배지 삭제 — 종류는 묶음 소제목 한 줄(drawTodo). hideDue = 모든 항목 마감이 같아 요약에만 둘 때
+    function taskRow(t, hideDue) {
       const due = t.done_on ? `받음 ${md(t.done_on)}` : t.due_on ? `${md(t.due_on)}까지` : moName(t.month);
       const late = !t.done_on && t.due_on && t.due_on < today;
-      return `<div class="bi"><span class="k ${cls}">${esc(t.kind)}</span><span class="wh"><b>${esc(t.title)}</b>` +
+      return `<div class="bi tk"><span class="wh"><b>${esc(t.title)}</b>` +
         `<span>${t.course && multiCourse() ? esc(t.course) + ' · ' : ''}${t.note ? esc(t.note) : moName(t.month) + '분'}</span></span>` +
-        `<span class="r${late ? ' w' : ''}">${late ? '지남 · ' : ''}${esc(due)}</span></div>`;
+        (hideDue && !late ? '' : `<span class="r${late ? ' w' : ''}">${late ? '지남 · ' : ''}${esc(due)}</span>`) + `</div>`;
     }
 
     // ---------- 달력 — 칸마다 글자: 훈련 / 휴가·출장 / 확인(인정 모자람) / 평가(내부평가) / 면담(면담일지) ----------
@@ -557,7 +563,7 @@
             (g.free.length ? `<span class="ab2"><button type="button" data-abc="${esc(k)}">다른 날로</button></span>` : '') +
             (g.mine.length ? `<button type="button" class="ab-x" data-cancels="${esc(g.mine.map(a => a.id).join(','))}">알린 것 취소</button>` : '') + `</div>`;
         });
-      } else if (rows.length) h += `<p class="lede" style="margin:6px 0 0">오늘·지난 날 변경은 센터 담당 선생님께 연락</p>`;
+      } else if (rows.length) h += `<p class="lede" style="margin:6px 0 0">오늘·지난 날은 앱에서 옮길 수 없어요</p>`;   // (12/7) '선생님께 연락'은 맨 아래 문의 안내와 중복이라 삭제
       h += inf.evs.map(e => `<div class="sr tk"><span class="n"><b>${esc(e.kind)}</b><span>${esc(e.title)}${e.memo ? ' · ' + esc(e.memo) : ''}</span></span></div>`).join('');
       if (!rows.length && !inf.tasks.length && !inf.evs.length) h += `<p class="lede" style="margin:0">이 날은 OJT 훈련 없음</p>`;
       $('m-day').innerHTML = h + `</div>`;
@@ -634,12 +640,19 @@
       // (11/5 사용자) 마감이 지난 건은 앱에서 뺌 — 메일로도 안내함
       const tasks = (D.tasks || []).filter(t => !t.done_on && t.month <= thisYm && !(t.due_on && t.due_on < today)).sort((a, b) => ((a.due_on || a.month) < (b.due_on || b.month) ? -1 : 1));
       let h = '';
-      h += tasks.map(taskRow).join('');
+      // 종류별로 묶어 소제목 한 줄('내부평가 3'), 모든 마감이 같으면 항목별 날짜는 숨김(위 요약 '가장 가까운 마감'에 있음)
+      const sameDue = tasks.length > 1 && tasks.every(t => t.due_on && t.due_on === tasks[0].due_on);
+      [...new Set(tasks.map(t => t.kind))].forEach(k => {
+        const ts = tasks.filter(t => t.kind === k);
+        h += `<p class="tg">${esc(k)} <span>${ts.length}</span></p>` + ts.map(t => taskRow(t, sameDue)).join('');
+      });
       const lk = lackLast();
       if (lk) h += `<div class="bi"><span class="k ev" style="background:var(--v-warn)">학생</span><span class="wh"><b>${esc(moName(lk.m))} 학습일지·출석확인 안 한 학생 ${lk.names.length}명</b>` +
         `<span>${esc(lk.names.join(', '))} · 학생에게 한 번 안내 부탁드려요</span></span></div>`;
       if (sh.length) h += `<div class="bi"><span class="k ev" style="background:var(--v-warn)">확인</span><span class="wh"><b>시간이 부족한 날 ${sh.length}건</b>` +
         `<span>${sh.slice(0, 4).map(({ s, d }) => `${md(d.day)} ${esc(s.name)} ${d.status === 'none' ? '기록 없음' : (Number(d.recognized) || 0) + 'h/' + Number(d.hours) + 'h'}`).join(' · ')}${sh.length > 4 ? ` 외 ${sh.length - 4}건` : ''} — 휴가·출장이었다면 알리기</span></span></div>`;
+      // (12/7) af3cf39 에서 '마감 알림 켜기' 줄과 함께 이 줄이 지워져 할 일 목록이 비어 보이던 것 복구
+      $('m-todo').innerHTML = `<div class="box">${h || '<p class="empty">지금 할 일 없음</p>'}</div>`;
       $('m-todo').querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
         e.preventDefault();
         const d = $(a.dataset.open); if (!d) return;
