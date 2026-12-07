@@ -1,5 +1,7 @@
 # docs/VERIFICATION.md — 멀티테넌트 RLS 검증 결과
 
+> 12/7: 상담·설문·투표 관련 점검 항목은 기능 삭제로 해당 없음. 배포 전 확인 절차는 CLAUDE.md "배포 전 확인".
+
 > 2026-06-14, **로컬 WASM Postgres(pglite, PostgreSQL 18.3)**에서 실제 마이그레이션을 적용·검증.
 > 자격증명·운영 DB·시크릿 키 사용 0. Supabase 호환 스텁(auth 스키마·`auth.uid()`·anon/authenticated 역할·storage 스키마)을
 > 만든 뒤 레포의 `sql/19·20·21`을 그대로 적용하고, 2개 센터·3명 관리자·데이터를 시드해 역할별 가시성을 측정.

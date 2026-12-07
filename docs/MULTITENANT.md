@@ -1,5 +1,7 @@
 # docs/MULTITENANT.md — 멀티테넌트 전환 실행 로드맵 (sql/22~)
 
+> 12/7: 센터 개설·관리자 발급 UI(sec-centers), 지원자 가입(register_applicant), 진행단계(company_stages), 상담·설문·투표 표는 삭제됨. create_center·grant_admin 함수와 명단 등록 함수는 서버에 남음.
+
 > 출처: 2026-06-14 구조분석(다중에이전트) + 결정. 절대규칙은 `CLAUDE.md`, 배경 스펙은 `docs/PLAN.md` §1~§7.
 > 핵심 진단: 토대(`sql/19`·`21`)는 운영 적용됨. **비어있는 핵심 = 'center_id 서버 도출 경로'가 통째로 없음** —
 > 가입·관리자 쓰기·코드발급이 center_id 를 안 채워 신규행이 전부 center_id=NULL(고아)로 들어간다. 이걸 채운다.
