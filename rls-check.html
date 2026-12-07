@@ -55,7 +55,7 @@
     const results = document.getElementById('results');
 
     // 익명이 절대 읽으면 안 되는 테이블들 (개인정보 포함)
-    const MUST_BE_BLOCKED = ['students', 'registrations', 'push_logs', 'push_tokens', 'survey_responses', 'deletion_log', 'sync_log', 'notice_recipients', 'company_contacts', 'survey_answers', 'poll_votes', 'company_info', 'admin_users', 'student_codes', 'company_codes', 'unverified_signups', 'task_checks', 'attendance_monthly', 'attendance_daily', 'notice_reads', 'offjt_schedule', 'offjt_units', 'chat_rooms', 'chat_messages', 'chat_reads', 'chat_student_reads', 'attendance_absences', 'company_links', 'attendance_month_status', 'allowance_status', 'field_tasks', 'beacon_reminder_log', 'ojt_unit_month', 'ojt_unit_daily', 'ojt_unit_state'];
+    const MUST_BE_BLOCKED = ['students', 'registrations', 'push_logs', 'push_tokens', 'survey_responses', 'deletion_log', 'sync_log', 'notice_recipients', 'company_contacts', 'company_info', 'admin_users', 'student_codes', 'company_codes', 'unverified_signups', 'task_checks', 'attendance_monthly', 'attendance_daily', 'notice_reads', 'offjt_schedule', 'offjt_units', 'chat_rooms', 'chat_messages', 'chat_reads', 'chat_student_reads', 'attendance_absences', 'company_links', 'attendance_month_status', 'allowance_status', 'field_tasks', 'beacon_reminder_log', 'ojt_unit_month', 'ojt_unit_daily', 'ojt_unit_state'];
     // 익명이 "공개분만" 읽어야 하는 테이블 (의도된 공개 — 읽히는 게 정상)
     const PUBLIC_OK = ['notices', 'library', 'calendar_events', 'jobs', 'companies', 'tasks', 'centers'];
     // 익명이 콘텐츠를 '삭제'할 수 없어야 하는 테이블 (삭제 경로 점검).
@@ -76,10 +76,11 @@
       for (const t of MUST_BE_BLOCKED) {
         const { data, error } = await supabase.from(t).select('*').limit(5);
         const leaked = !error && Array.isArray(data) && data.length > 0;
+        const gone = !!error && /PGRST205|42P01|does not exist|Could not find the table/i.test((error.code || '') + ' ' + (error.message || ''));   // (12/7) 지운 표를 '차단됨 PASS'로 보이던 것
         html += `<div class="sec-check-row"><i data-lucide="${leaked ? 'unlock' : 'lock'}"></i><span class="tn">${t}</span><span style="margin-left:auto">` +
           (leaked
             ? `<span class="mju-badge mju-badge--danger">읽힘 FAIL · ${data.length}줄 노출</span>`
-            : `<span class="mju-badge mju-badge--success">차단됨 PASS</span>`) + `</span></div>`;
+            : gone ? `<span class="mju-badge mju-badge--neutral">표 없음</span>` : `<span class="mju-badge mju-badge--success">차단됨 PASS</span>`) + `</span></div>`;
       }
       for (const t of PUBLIC_OK) {
         const { error } = await supabase.from(t).select('*').limit(1);

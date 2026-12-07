@@ -220,7 +220,7 @@ select.ph-select{height:46px; padding:0 12px}
 .mju-btn--full,.btn{width:100%}
 .mju-btn--secondary{--_bg:var(--v-paper); --_fg:var(--v-primary); --_bd:var(--v-primary); --_bgh:var(--v-primary-bg)}
 
-.mju-btn--emph,.btn.emph{--_bg:var(--v-primary); --_fg:var(--v-primary-d); --_bd:transparent; --_bgh:var(--v-primary-d)}
+.mju-btn--emph,.btn.emph{--_bg:var(--v-primary); --_fg:#fff; --_bd:transparent; --_bgh:var(--v-primary-d)}
 .mju-btn--danger,.btn.danger{--_bg:var(--v-warn); --_fg:#fff; --_bd:transparent; --_bgh:var(--v-warn)}
 /* 보조적 파괴 액션(정리·기록 비우기·행 삭제) — 채움 코랄(즉시 파괴)보다 한 단계 낮은 위험 신호 */
 .mju-btn--danger-outline{--_bg:var(--v-paper); --_fg:var(--v-warn); --_bd:var(--v-warn); --_bgh:var(--v-warn-bg)}
@@ -407,7 +407,7 @@ select.ph-select{height:46px; padding:0 12px}
 .pv-sec p,.pv-sec li{font-size:13px}
 .pv-table th,.pv-table td{font-size:12px}
 /* 골드 배지 대비 개선(연골드 위 연골드 → 진골드 위 네이비) */
-.mju-badge--emph{background:var(--v-primary); color:var(--v-primary-d)}
+.mju-badge--emph{background:var(--v-primary-bg); color:var(--v-primary)}
 
 /* iOS 노치/다이나믹아일랜드 안전영역 */
 .ph-header{padding-top:max(54px, calc(env(safe-area-inset-top, 0px) + 14px))}

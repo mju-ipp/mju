@@ -6,7 +6,7 @@
   <title>관리자 · 일학습병행 앱</title>
   <meta name="theme-color" content="#002968" />
   <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./admin.css?v=20261130-1" /><!-- 배포 때 v 를 올려 캐시된 옛 스타일과 새 HTML 이 섞이지 않게 -->
+  <link rel="stylesheet" href="./admin.css?v=20261207-1" /><!-- 배포 때 v 를 올려 캐시된 옛 스타일과 새 HTML 이 섞이지 않게 -->
   <script src="./config.js"></script>
   <style>
     .msg{max-width:80%;padding:9px 12px;border-radius:12px;margin:5px 0;font-size:14px;white-space:pre-wrap}
@@ -282,7 +282,7 @@
             <p class="note">※ 링크 방식: 구글드라이브 등에 올린 뒤 '링크가 있는 모든 사용자' 공유 링크를 붙여넣으세요.</p>
             <label for="l-file">또는 파일 직접 업로드</label>
             <input type="file" id="l-file" accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.png,.jpg,.jpeg" />
-            <p class="note">※ 20MB 이하, 링크와 파일 중 하나만. <b>공개 저장소</b>이므로 개인정보·강사 연락처·정답 포함 파일은 올리지 마세요.</p>
+            <p class="note">※ 20MB 이하, 링크와 파일 중 하나만. 가입한 학생·기업만 열 수 있지만, 개인정보·강사 연락처·정답 포함 파일은 올리지 마세요.</p>
             <label>대상</label>
             <div id="l-tgt"></div>
             <label style="display:flex;align-items:center;gap:8px;font-weight:500;margin-top:14px"><input type="checkbox" id="l-shared" style="width:18px;height:18px"> 구글드라이브 공유를 '링크 있는 모든 사용자'로 설정했습니다</label>
@@ -534,25 +534,6 @@
     </div>
 
     <!-- 상담 → QnA 사례 공개 모달 -->
-    <div class="modal-veil" id="qv-veil" style="display:none" role="dialog" aria-modal="true" aria-labelledby="qv-h">
-      <div class="modal" style="width:520px">
-        <h3 id="qv-h">FAQ 사례로 공개</h3>
-        <p style="margin:0 0 10px">이름·기업명 등 <b>식별 정보를 지우고(익명화)</b> 공개하세요. 공개 후에도 모집 탭에서 내릴 수 있어요.</p>
-        <label style="font-size:13px;font-weight:700" for="qv-aud">대상</label>
-        <select id="qv-aud" class="ph-select" style="margin:4px 0 10px"><option value="all">전체</option><option value="student">학생</option></select>
-        <label style="font-size:13px;font-weight:700" for="qv-cat">카테고리</label>
-        <input type="text" id="qv-cat" placeholder="예: 지원·면접 / 수당 / 서류·마감" style="width:100%;margin:4px 0 10px;padding:10px 12px;border:1px solid var(--v-line);border-radius:9px" />
-        <label style="font-size:13px;font-weight:700" for="qv-q">질문 (익명화)</label>
-        <textarea id="qv-q" class="ph-ta" rows="2" style="width:100%;margin:4px 0 10px"></textarea>
-        <label style="font-size:13px;font-weight:700" for="qv-a">답변</label>
-        <textarea id="qv-a" class="ph-ta" rows="4" style="width:100%"></textarea>
-        <div class="status" id="qv-status"></div>
-        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
-          <button class="mju-btn mju-btn--secondary" id="qv-cancel">취소</button>
-          <button class="mju-btn mju-btn--emph" id="qv-save">공개하기</button>
-        </div>
-      </div>
-    </div>
 
     <!-- FAQ 수정 모달 -->
     <div class="modal-veil" id="qe-veil" style="display:none" role="dialog" aria-modal="true" aria-labelledby="qe-h">
@@ -629,7 +610,7 @@
 
   <script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.min.js"></script>
   <script type="module">
-    import { supabase, configReady, setStatus, applyCenterVocab } from './app.js';
+    import { supabase, configReady, setStatus, applyCenterVocab, friendlyError } from './app.js';
     const $ = id => document.getElementById(id);
     const esc = s => { const e = document.createElement('div'); e.textContent = s || ''; return e.innerHTML; };
     // (10/23 점검) 서버는 한 번에 1000행까지만 줌 → 1000행씩 끝까지 읽기. mk() 는 매번 새 쿼리(정렬 끝에 id 를 붙여 페이지가 겹치지 않게)
@@ -780,7 +761,7 @@
       
       'qa-cat', 'qa-q', 'qa-a', 'ch-text'];
     const MODAL_DRAFTS = {
-      'qv-veil': ['qv-q', 'qv-a', 'qv-cat'],
+      
       'qe-veil': ['qe-q', 'qe-a', 'qe-cat'],
       'pv-veil': ['pv-title', 'pv-body'],
       'ci-veil': ['ci-schedule', 'ci-beacon', 'ci-commute', 'ci-extra'],
@@ -2800,29 +2781,6 @@ document.getElementById('out').innerHTML = h;
     }
 
     // ===== 인증 =====
-    // [5단계] 명단 일괄등록(CSV) — center_id 는 서버(bulk RPC)가 주입. 머리글(한글) → 컬럼 매핑.
-    const BULK_MAP = {
-      student: { '이름':'name','성명':'name','학번':'student_no','휴대폰':'phone','전화':'phone','연락처':'phone','학과':'dept_key','전공':'dept_key','소속기업':'company','기업':'company','회사':'company','직무':'job_keys','유형':'type1','학기':'semester','담당':'manager','담당직원':'manager','기수':'cohort','년도':'cohort','연도':'cohort' },
-      company: { '회사명':'name','기업명':'name','이름':'name','사업자번호':'biz_no','사업자등록번호':'biz_no','상태':'status','담당자명':'contact_name','담당자':'contact_name','담당자연락처':'contact_phone','담당자휴대폰':'contact_phone','담당자이메일':'contact_email','이메일':'contact_email' }
-    };
-    const BULK_TPL = {
-      student: '이름,학번,휴대폰,학과,소속기업,직무,기수\n홍길동,202012345,010-1234-5678,컴퓨터공학과,ABC전자,SW개발,2026\n',
-      company: '회사명,사업자번호,상태,담당자명,담당자연락처,담당자이메일\nABC전자,1234567890,진행,홍길동,010-1234-5678,hong@abc.co.kr\n'
-    };
-    function parseCSV(text) {
-      const rows = []; let row = [], cell = '', q = false;
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i];
-        if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
-        else if (c === '"' && cell === '') q = true;   // 인용은 '필드 시작'에서만 연다(RFC4180). 필드 중간의 떠돌이 " 는 리터럴로(아래 else)
-        else if (c === ',') { row.push(cell); cell = ''; }
-        else if (c === '\r') { /* skip */ }
-        else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
-        else cell += c;
-      }
-      if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
-      return rows.filter(r => r.some(x => (x || '').trim() !== ''));
-    }
     // ===== [디자인 재정리] 오늘 머리 — '오늘 처리할 일 N건' = 모자란 학생 + 휴가·출장 + 미답변 상담 + 3일 안 마감 =====
     //   (10/23) '알림 못 받는 학생'은 오늘 할 일이 아니라 앱 세팅 과제라 큰 숫자에서 뺌(84명이 더해져 매일 90건대로 보이던 것)
     const dashCnt = { short: null, absence: null, chat: null, push: null, due: null, field: null, uv: null };
@@ -2881,35 +2839,6 @@ document.getElementById('out').innerHTML = h;
       });
       return out;
     }
-    async function dashPushLoad() {
-      try {
-        const [all, me] = await Promise.all([pushMissInfo(), myAdminName()]);
-        if (!all) return;
-        const list = dashScope === 'all' || !me ? all : all.filter(x => x.mgr === me);
-        _pushMiss = list.map(x => x.name);
-        const byKo = (a, b) => a.name.localeCompare(b.name, 'ko');
-        const line = (label, arr) => {
-          if (!arr.length) return '';
-          if (dashScope !== 'all') return `<p class="pm-line"><b>${label} ${arr.length}명</b> · ${arr.sort(byKo).map(x => esc(x.name)).join(', ')}</p>`;
-          const g = {}; arr.forEach(x => { (g[x.mgr || '담당 미지정'] = g[x.mgr || '담당 미지정'] || []).push(x); });
-          return `<p class="pm-line"><b>${label} ${arr.length}명</b></p>` + Object.keys(g).sort((a, b) => a.localeCompare(b, 'ko')).map(m =>
-            `<p class="pm-grp"><span>${esc(m)} ${g[m].length}</span>${g[m].sort(byKo).map(x => esc(x.name)).join(', ')}</p>`).join('');
-        };
-        const off = list.filter(x => x.joined === true), nj = list.filter(x => x.joined !== true);
-        const others = all.length - list.length;
-        $('d-push-names').innerHTML = (list.length ? line('가입했지만 알림 꺼짐', off) + line(off.length || nj.some(x => x.joined === false) ? '앱 미가입' : '알림 안 켬', nj) : `<p class="pm-line">${me ? esc(me) + ' 담당 학생은' : '내 학생은'} 모두 알림을 받아요.</p>`) +
-          (dashScope !== 'all' && others > 0 ? `<p class="pm-grp">다른 선생님 담당 ${others}명은 [전체]에서 보여요.</p>` : '');
-        $('d-push-copy').hidden = !list.length;
-        setDashCnt('push', all.length);   // 섹션 표시용(큰 숫자에는 안 더함)
-        $('d-push-n').textContent = list.length + '명';
-      } catch (_) {}
-    }
-    $('d-chat-go').addEventListener('click', () => { location.hash = 'chat'; });
-    $('d-due-go').addEventListener('click', () => { location.hash = 'calendar'; });
-    $('d-field-go').addEventListener('click', () => { location.hash = 'cotasks'; });
-    $('d-uv-go').addEventListener('click', () => { location.hash = 'members'; });
-    renderHero();
-
     // ===== [개편 5단계] 일별 출결(attendance_daily, sql/55) — 진도 표·오늘 목록·학생 상세 공용 =====
     // 판정 기준 = 오늘까지(조회 범위 안) 등록된 정규시간 대비 인정 출석시간. 달력 경과율('월 경과 %')은 쓰지 않는다.
     const normNm = s => (s || '').replace(/\s+/g, '');
