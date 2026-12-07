@@ -87,37 +87,9 @@
           <a href="./company.html" id="m-coojt" class="menu-tile" style="display:none"><span class="mi"><i data-lucide="calendar-check"></i></span><span class="ml">우리 학생 OJT (출결·일정)</span></a>
           <a href="./faq.html" class="menu-tile"><span class="mi"><i data-lucide="circle-help"></i></span><span class="ml">자주 묻는 질문</span></a>
           <a href="./install.html"  class="menu-tile"><span class="mi"><i data-lucide="bell"></i></span><span class="ml">알림 받기</span></a>
-          <a href="./survey.html" id="m-survey" class="menu-tile"><span class="mi"><i data-lucide="clipboard-list"></i></span><span class="ml">만족도 조사</span></a>
         </div>
         <div class="ph-foot-links" style="margin-top:16px">
           <a href="./privacy.html">개인정보 처리방침</a><span>·</span><a href="#" id="resignup">다른 정보로 다시 가입</a>
-        </div>
-      </div>
-
-      <!-- 지원자(매칭 전) 홈 메뉴 -->
-      <div id="home-applicant" style="display:none">
-        <div class="greet-row"><span class="greet" id="ha-name"></span></div>
-        <div class="mju-alert mju-alert--info" style="margin-top:12px">
-          <span class="mju-alert__icon"><i data-lucide="party-popper"></i></span>
-          <div class="mju-alert__body">
-            <div class="mju-alert__title">합격 통보를 받은 경우</div>
-            <div class="mju-alert__text">안내에 적힌 초대코드로 학습근로자 정보 전환. <a href="./index.html?convert=1">코드 입력하기</a></div>
-          </div>
-        </div>
-        <p class="menu-group-label" style="margin-top:14px">모집</p>
-        <div class="menu-grid">
-          <a href="./companies.html" class="menu-tile"><span class="mi"><i data-lucide="building"></i></span><span class="ml">모집 기업</span></a>
-          <a href="./cases.html"     class="menu-tile"><span class="mi"><i data-lucide="sparkles"></i></span><span class="ml">선배 사례</span></a>
-          <a href="./intro.html"     class="menu-tile"><span class="mi"><i data-lucide="book-open"></i></span><span class="ml">제도 소개</span></a>
-          <a href="./faq.html"       class="menu-tile"><span class="mi"><i data-lucide="circle-help"></i></span><span class="ml">자주 묻는 질문</span></a>
-        </div>
-        <p class="menu-group-label">설정</p>
-        <div class="menu-grid">
-          <a href="./notice.html" class="menu-tile"><span class="mi"><i data-lucide="megaphone"></i></span><span class="ml">공지·소식</span></a>
-          <a href="./install.html" class="menu-tile"><span class="mi"><i data-lucide="bell"></i></span><span class="ml">알림 설정</span></a>
-        </div>
-        <div class="ph-foot-links" style="margin-top:16px">
-          <a href="./privacy.html">개인정보 처리방침</a><span>·</span><a href="#" id="resignup-a">다른 정보로 다시 가입</a>
         </div>
       </div>
 
@@ -193,14 +165,6 @@
             <label>기업 초대코드 <span class="req">*</span></label>
             <input type="text" id="co-code" class="code-input" placeholder="지정완료 안내 메일의 코드" autocomplete="off" maxlength="12" />
             <p class="note" style="margin-top:6px">코드 입력 시 소속 기업·담당자 정보(HRD) 자동 확인. 코드가 없으면 센터 안내 메일 확인 또는 담당자 문의</p>
-          </div>
-
-          <!-- 조건부: 지원자 관심직무·학과 -->
-          <div class="cond" id="grp-interest" hidden>
-            <label>관심 직무 <span class="req">*</span> <span style="font-weight:500;color:var(--text-muted)">여러 개 선택 가능</span></label>
-            <div class="chips-wrap" id="interest-chips" role="group" aria-label="관심 직무 선택"></div>
-            <label>학과 (선택)</label>
-            <input type="text" id="dept" placeholder="예: 컴퓨터공학과" />
           </div>
 
           <!-- 개인정보 동의 — 안내는 접힘(법정 고지 유지), 필수 동의 2건은 항상 노출 -->
@@ -290,7 +254,7 @@
         } else {
         _centerBlocked = true;
         document.getElementById('center-invalid').style.display = 'flex';
-        ['signupCard', 'restoreCard', 'home', 'home-applicant'].forEach(id => {
+        ['signupCard', 'restoreCard', 'home'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.style.display = 'none';
         });
@@ -330,14 +294,11 @@
         document.getElementById('t-sub').hidden = true;
         // 소속 기업이 있으면 '내 학습기업' 타일 표시
         // (10/22) '내 학습기업' 타일 뺌
-        // 만족도 설문: 학생=survey.html, 기업담당자=company-survey.html, 그 외(지원자 등)는 숨김
-        if (_prof.target_type && _prof.target_type !== 'student' && _prof.target_type !== 'company') { const s = document.getElementById('m-survey'); if (s) s.style.display = 'none'; }
-        // 기업 담당자: 이름 옆 역할 표기 + 진행단계 카드 + 기업용 만족도
+        // (12/7 사용자 정리) 만족도 조사 타일·기업 '우리 회사 진행 현황' 카드 뺌
+        // 기업 담당자: 이름 옆 역할 표기
         if (_prof.target_type === 'company') {
-          const s = document.getElementById('m-survey'); if (s) s.href = './company-survey.html';
           const hn = document.getElementById('home-name'); if (hn) hn.textContent += ' (기업 담당자)';
           if (_prof.code) document.getElementById('m-coojt').style.display = '';   // [sql/70] 우리 학생 OJT — 기업 코드로 본인 확인
-          renderCompanyStage(_prof);
         }
         // 학생: 내 출석 진도 카드 (sql/42·44 — 코드 또는 토큰, RPC·데이터 없으면 조용히 미표시)
         if (_prof.target_type === 'student') document.getElementById('w24').style.display = '';
@@ -346,34 +307,6 @@
         renderSchedule(_prof);
         document.getElementById('resignup').addEventListener('click', _resignup);
       }
-    }
-
-    // 기업담당자 홈 — 우리 회사 진행단계 카드 (RPC·데이터 없으면 조용히 미표시)
-    async function renderCompanyStage(prof) {
-      if (!configReady() || !prof.company) return;
-      let cs = null;
-      try {
-        const res = await supabase.rpc('my_company_stage', { p_company: prof.company });
-        if (res.error || !res.data) return;
-        cs = res.data;
-      } catch (_) { return; }
-      const STAGES = window.COMPANY_STAGES || [];
-      const idx = STAGES.findIndex(s => s.key === cs.stage_key);
-      if (idx < 0) return;
-      const rows = STAGES.map((s, i) => {
-        const cls = i < idx ? 'done' : i === idx ? 'now' : 'todo';
-        const dot = i < idx ? '<i data-lucide="check"></i>' : i === idx ? '<i data-lucide="play"></i>' : '';
-        const memo = (i === idx && cs.memo) ? `<div class="stage-s">${(() => { const e = document.createElement('div'); e.textContent = cs.memo; return e.innerHTML; })()}</div>` : '';
-        const line = i < STAGES.length - 1 ? '<span class="stage-line"></span>' : '';
-        return `<div class="stage-item ${cls}"><span class="stage-col"><span class="stage-dot">${dot}</span>${line}</span>` +
-               `<div class="stage-body"><div class="stage-t">${s.label}${i === idx ? ' <span class="mju-badge">진행 중</span>' : ''}</div>${memo}</div></div>`;
-      }).join('');
-      const card = document.createElement('div');
-      card.className = 'card accent';
-      card.innerHTML = `<p class="ph-card-title"><i data-lucide="route"></i> 우리 회사 진행 현황</p><div class="stage-list">${rows}</div>`;
-      const anchor = document.getElementById('home-cal');
-      anchor.parentNode.insertBefore(card, anchor.nextSibling);
-      window.lucide?.createIcons();
     }
 
     // [sql/63] 학생 자료 — 월 행(my_attendance)·전 기간 날짜별(my_attendance_days 'all')·OFF-JT 능력단위 요소(my_offjt_units).
@@ -1143,7 +1076,6 @@
     const SIGNUP_NOTE = {
       student: '합격 안내에 동봉된 초대코드 입력만으로 가입',
       company: '센터에서 받은 기업 초대코드 입력만으로 가입',
-      applicant: '이름·휴대폰·관심 직무 입력 시 모집 알림 수신',
     };
     function resetCoConfirm() {
       if (!pendingCoConfirm) return;
@@ -1151,28 +1083,23 @@
       setStatus(document.getElementById('status'), '', 'info');
     }
 
-    // 대상별 필드: 학생=초대코드만, 기업=기업 초대코드만, 지원자=이름·휴대폰+관심직무·학과
+    // 대상별 필드: 학생=초대코드만, 기업=기업 초대코드만. (12/7 사용자 정리) 지원자(모집) 가입 코드 뺌 — 8/20 폐지
     const VISIBLE = {
       student: ['grp-code'],
       company: ['grp-cocode'],
-      applicant: ['grp-id', 'grp-interest'],
     };
     function applyTarget(val) {
-      ['grp-id', 'grp-code', 'grp-company', 'grp-cocode', 'grp-interest'].forEach(id => {
+      ['grp-id', 'grp-code', 'grp-company', 'grp-cocode'].forEach(id => {
         document.getElementById(id).hidden = !(VISIBLE[val] || []).includes(id);
       });
       document.getElementById('grp-job').hidden = true;   // 학생 직무 picker는 명단 확인 후에만
       pendingStudent = null; pendingCompany = null; pendingCoConfirm = null;
-      btn.textContent = val === 'applicant' ? '알림 받기 등록' : '가입하기';
+      btn.textContent = '가입하기';
       const sn = document.getElementById('signup-note'); if (sn && SIGNUP_NOTE[val]) sn.textContent = SIGNUP_NOTE[val];
       phoneEl.readOnly = false; nameEl.readOnly = false;   // 2단계 잠금 해제
-      // 동의 문구 — 지원자는 수집항목·목적·보유기간이 다름
+      // 동의 문구 — 기업은 수집항목·목적이 다름
       const items = document.getElementById('c-items'), purpose = document.getElementById('c-purpose'), ret = document.getElementById('c-retention');
-      if (val === 'applicant') {
-        items.textContent = '수집 항목: 이름, 휴대폰 번호, 관심 직무, 학과(선택)';
-        purpose.textContent = '이용 목적: 채용공고·일학습병행 모집 안내 알림 발송';
-        ret.textContent = cfg.PRIVACY_RETENTION_APPLICANT || '해당 학년도 모집 종료 후 6개월';
-      } else if (val === 'company') {
+      if (val === 'company') {
         // (10/23) 기업은 사람이 아니라 기업으로만 가입(이름 = 기업명, 휴대폰 없음) — 실제 받는 것만 적음
         items.textContent = '수집 항목: 소속 기업명 (기업 초대코드로 명단에서 자동 확인)';
         purpose.textContent = '이용 목적: 학습근로자 OJT 일정·출결·마감 안내';
@@ -1195,32 +1122,7 @@
       const tl = document.getElementById('targets-label'); if (tl) tl.style.display = 'none';
     }
 
-    // 관심직무 칩(지원자) — jobs 테이블(원장). 미해석/없음이면 빈 칩(관심직무는 선택사항).
-    const interestSel = new Set();
-    (async () => {
-      let names = [];
-      if (configReady()) {
-        try {
-          const cid = await requireCenterId();
-          const { data } = await supabase.from('jobs').select('name').eq('active', true).eq('center_id', cid).order('name');
-          names = (data || []).map(r => r.name);     // [원장] jobs 테이블만 — config.js 정적값 폐기
-        } catch (_) { /* 센터 미해석/차단 → 빈 칩 */ }
-      }
-      const box = document.getElementById('interest-chips');
-      names.forEach(n => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'chip'; b.textContent = n;
-        b.setAttribute('aria-pressed', 'false');
-        b.addEventListener('click', () => {
-          if (interestSel.has(n)) interestSel.delete(n); else interestSel.add(n);
-          const on = interestSel.has(n);
-          b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        box.appendChild(b);
-      });
-    })();
-
-    // QR 출처별 대상 미리선택 (?as=student|company|applicant), 전환 모드는 학생 고정
+    // QR 출처별 대상 미리선택 (?as=student|company), 전환 모드는 학생 고정
     const presetTarget = _convert ? 'student' : getQueryParam('as');
     if (presetTarget && (window.TARGET_TYPES || []).some(t => t.key === presetTarget)) {
       const r = document.querySelector('input[name=target][value="' + presetTarget + '"]');
@@ -1315,39 +1217,10 @@
       if (!target) { setStatus(statusEl, '대상 구분을 선택해주세요.', 'error'); return; }
       if (target === 'student' && !joinCode) { setStatus(statusEl, '초대코드를 입력해주세요(합격 안내에 동봉). 잃어버렸다면 담당자에게 문의하세요.', 'error'); return; }
       if (target === 'company' && !coCode && !pendingCompany) { setStatus(statusEl, '기업 초대코드를 입력해주세요(지정완료 안내 메일). 없으면 센터로 문의해주세요.', 'error'); return; }
-      if (target === 'applicant' && (!name || !phone)) { setStatus(statusEl, '이름·휴대폰을 입력해주세요.', 'error'); return; }
       if (!c1 || !c2) { setStatus(statusEl, '필수 동의 두 가지에 모두 체크해주세요.', 'error'); return; }
       if (!configReady()) { setStatus(statusEl, 'Supabase 연결 설정이 필요합니다(config.js).', 'error'); return; }
       document.getElementById('help').style.display = 'none';
       if (phone && phone.replace(/\D/g, '').length < 10) { setStatus(statusEl, '휴대폰 번호를 정확히 입력해주세요(숫자 10~11자리).', 'error'); return; }
-
-      // ── 지원자: 명단·코드 없이 관심직무만으로 등록 (공개 영역 + 채용 알림) ──
-      if (target === 'applicant') {
-        const interests = [...interestSel];
-        if (!interests.length) { setStatus(statusEl, '관심 직무를 1개 이상 선택해주세요.', 'error'); return; }
-        const dept = document.getElementById('dept').value.trim() || null;
-        btn.disabled = true; setStatus(statusEl, '등록 중...', 'info');
-        const row = {
-          name, phone, target_type: 'applicant', job_key: null, company: null, type1: null, manager: null,
-          interest_jobs: interests, dept, src: getQueryParam('src'),
-          consent_collect: true, consent_transfer: true, consent_at: new Date().toISOString(),
-          user_agent: navigator.userAgent
-        };
-        // 지원자도 center_id 를 서버가 도출한다. RPC 실패 시 직접 insert 로 우회하지 않는다.
-        try {
-          const { data: ad, error: ae } = await supabase.rpc('register_applicant', { p_slug: getCenter(), p_row: row });
-          if ((!ae && ad && ad.ok) || (ae && ae.code === '23505')) {   // 성공 또는 이미 등록(23505)=정상
-            btn.disabled = false;
-            try { localStorage.setItem('ilhak_profile', JSON.stringify({ name, target_type: 'applicant', job_key: null, company: null, type1: null, manager: null, token: null, interest_jobs: interests })); } catch (_) {}
-            location.href = './install.html?joined=1'; return;
-          }
-          if (ad && ad.reason === 'center') { setStatus(statusEl, '센터 정보를 확인할 수 없어요. 올바른 센터 링크로 다시 접속해주세요.', 'error'); btn.disabled = false; return; }
-          if (ae) { setStatus(statusEl, friendlyError(ae), 'error'); btn.disabled = false; return; }
-        } catch (err) { setStatus(statusEl, friendlyError(err), 'error'); btn.disabled = false; return; }
-        btn.disabled = false;
-        setStatus(statusEl, '지원자 등록을 완료하지 못했어요. 잠시 후 다시 시도해주세요.', 'error');
-        return;
-      }
 
       // ── 기업 담당자: 기업 초대코드만으로 가입 — 코드가 기업·HRD담당자(노션 명단) 정보를 채움 ──
       if (target === 'company') {

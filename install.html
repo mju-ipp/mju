@@ -91,12 +91,6 @@
     import { supabase, configReady, getPlatform, isInAppBrowser, isStandalone, getQueryParam, setStatus, getCenter, getProfile, isPreview } from './app.js';
 
     if (getQueryParam('joined') === '1') document.getElementById('joined').style.display = 'block';
-    // 지원자에게는 안내 문구를 모집 중심으로
-    const _ip = getProfile();
-    if (_ip.target_type === 'applicant') {
-      const jt = document.querySelector('#joined .mju-alert__text');
-      if (jt) jt.innerHTML = '이제 <b>홈 화면에 추가</b>하면 앱처럼 사용, <b>새 채용공고</b> 알림 수신 가능';
-    }
     if (isInAppBrowser()) document.getElementById('inapp').style.display = 'block';
     document.getElementById('copyUrl')?.addEventListener('click', () => {
       navigator.clipboard?.writeText(location.href)
@@ -139,7 +133,7 @@
         const prof = getProfile();
         // 프로필이 없으면(특히 iOS 표준앱 첫 진입) 메타가 전부 null로 저장돼 맞춤 푸시가 누락됨 → 먼저 복원 유도
         if (!prof || !prof.name) {
-          setStatus(statusEl, '먼저 "홈으로" 가서 내 정보를 불러온 뒤 알림을 켜주세요. (학생·기업담당자=내 정보 불러오기, 지원자=새로 가입하기에서 지원자로 다시 등록 — 중복돼도 괜찮아요)', 'error');
+          setStatus(statusEl, '먼저 "홈으로" 가서 내 정보를 불러온 뒤 알림을 켜주세요. (첫 화면의 내 정보 불러오기)', 'error');
           return;
         }
         const row = {

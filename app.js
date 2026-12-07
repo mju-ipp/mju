@@ -534,6 +534,8 @@ function showPushToast(title, body, link) {
     ];
     // (10/23 사용자) 대화방 탭 — 학생은 항상 표시(기업 담당자 제외). 안 읽은 글 수는 updateUnreadBadges 가 붙임
     if (prof.target_type !== 'company') items.push(['chat.html', 'messages-square', '대화방']);
+    // (12/7 사용자 정리) 기업 공지 기능을 없앰 — 기업 담당자 탭은 홈·자료만
+    if (prof.target_type === 'company') items.splice(items.findIndex(([h]) => h === 'notice.html'), 1);
     const nav = document.createElement('nav');
     nav.className = 'tabbar';
     nav.setAttribute('aria-label', '주요 메뉴');

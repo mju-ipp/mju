@@ -37,11 +37,11 @@
 
       <div class="card accent" style="margin-top:6px">
         <p class="ph-card-title"><i data-lucide="message-circle"></i> 해결이 안 되는 경우</p>
-        <p class="ph-note" style="margin-bottom:12px">담당자와 1:1 상담으로 직접 문의 가능</p>
-        <a href="./consult.html" id="faq-ask" class="mju-btn mju-btn--full" style="text-decoration:none">1:1 상담하기</a>
+        <p class="ph-note" id="faq-ask-note" style="margin-bottom:12px">센터 담당 선생님께 대화방에서 물어보세요</p>
+        <a href="./chat.html?to=teacher" id="faq-ask" class="mju-btn mju-btn--full" style="text-decoration:none">대화방에서 물어보기</a>
         <script>
-          // (10/23 점검) 코드로 가입한 학생은 대화방(1:1)으로 — 홈의 상담 타일을 대화방으로 바꾼 것과 맞춤(10/22). 그 밖엔 옛 상담
-          try { const p = JSON.parse(sessionStorage.getItem('ilhak_preview') || localStorage.getItem('ilhak_profile') || '{}'); if (p.target_type === 'student' && (p.code || p.token)) { const a = document.getElementById('faq-ask'); a.href = './chat.html?to=teacher'; a.textContent = '대화방에서 선생님께 묻기'; } } catch (_) {}
+          // (12/7 사용자 정리) 1:1 상담 화면을 없앰 — 학생은 대화방(1:1)으로. 기업 담당자는 대화방이 없어 안내 문구만
+          try { const p = JSON.parse(sessionStorage.getItem('ilhak_preview') || localStorage.getItem('ilhak_profile') || '{}'); if (p.target_type !== 'student') { document.getElementById('faq-ask').hidden = true; document.getElementById('faq-ask-note').textContent = '센터 담당 선생님께 메일이나 전화로 문의해 주세요'; } } catch (_) {}
         </script>
       </div>
 

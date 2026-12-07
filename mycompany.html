@@ -45,13 +45,11 @@
         <a href="./index.html" class="mju-btn mju-btn--secondary mju-btn--full" style="margin-top:14px">홈에서 정보 입력하기</a>
       </div>
       <div id="body" style="display:none">
-        <!-- 1. 진행 현황 (my_company_stage, 데이터 없으면 미표시) -->
-        <div id="stage-mount"></div>
         <!-- 2. 담당자 -->
         <div class="card" id="card-contacts">
           <p class="ph-card-title"><i data-lucide="users"></i> 우리 회사 담당자</p>
           <div id="contacts"><p class="note">담당자 명단을 불러오는 중...</p></div>
-          <p class="note" style="margin-top:8px">연락이 필요하면 운영팀 <a href="./consult.html">1:1 상담</a> 이용</p>
+          <p class="note" style="margin-top:8px">연락이 필요하면 <a href="./chat.html?to=teacher">대화방</a>에서 센터 선생님께</p>
         </div>
         <!-- 3. 회사·학습 안내 — 항목은 항상 표시, 입력 전엔 자리만 -->
         <div class="card" id="card-info">
@@ -104,33 +102,7 @@
     } else {
       $('body').style.display = 'block';
       $('co-name').textContent = profile.company;
-      loadStage(); loadInfo(); loadLib(); loadNews();
-    }
-
-    // 1. 진행 현황 — index.html renderCompanyStage와 동일 렌더
-    async function loadStage() {
-      let cs = null;
-      try {
-        const res = await supabase.rpc('my_company_stage', { p_company: profile.company });
-        if (res.error || !res.data) return;
-        cs = res.data;
-      } catch (_) { return; }
-      const STAGES = window.COMPANY_STAGES || [];
-      const idx = STAGES.findIndex(s => s.key === cs.stage_key);
-      if (idx < 0) return;
-      const rows = STAGES.map((s, i) => {
-        const cls = i < idx ? 'done' : i === idx ? 'now' : 'todo';
-        const dot = i < idx ? '<i data-lucide="check"></i>' : i === idx ? '<i data-lucide="play"></i>' : '';
-        const memo = (i === idx && cs.memo) ? `<div class="stage-s">${esc(cs.memo)}</div>` : '';
-        const line = i < STAGES.length - 1 ? '<span class="stage-line"></span>' : '';
-        return `<div class="stage-item ${cls}"><span class="stage-col"><span class="stage-dot">${dot}</span>${line}</span>` +
-               `<div class="stage-body"><div class="stage-t">${s.label}${i === idx ? ' <span class="mju-badge">진행 중</span>' : ''}</div>${memo}</div></div>`;
-      }).join('');
-      const card = document.createElement('div');
-      card.className = 'card accent';
-      card.innerHTML = `<p class="ph-card-title"><i data-lucide="route"></i> 진행 현황</p><div class="stage-list">${rows}</div>`;
-      $('stage-mount').appendChild(card);
-      window.lucide?.createIcons();
+      loadInfo(); loadLib(); loadNews();
     }
 
     // 2+3. 담당자 이름·직책 + 회사·학습 안내 (my_company_info RPC — 연락처는 서버에서 반환하지 않음)

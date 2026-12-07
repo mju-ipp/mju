@@ -78,9 +78,8 @@
         <button class="adm-nav-item" data-tab="members" data-group="students">학생</button>
         <!-- (10/22) 학생/기업 묶음 분리 — 공지는 묶음마다(학생 › 공지 / 기업 › 공지), '보내기'·'현황' 메뉴는 없앰 -->
         <button class="adm-nav-item" data-tab="cocodes" data-group="company">기업</button>
-        <button class="adm-nav-item" data-tab="chat" data-group="consult">상담</button>
-        <!-- (파일럿) '기업 관리'·'센터' 탭 숨김 — 복원 시 nav 버튼과 TAB_KEYS의 'stages','centers'를 되살리면 됨 -->
-        <button class="adm-nav-item" data-tab="library" data-group="settings">자료·설문</button>
+        <button class="adm-nav-item" data-tab="chat" data-group="consult">대화방</button>
+        <button class="adm-nav-item" data-tab="library" data-group="settings">자료·FAQ</button>
       </nav>
 
       <main class="adm-main">
@@ -96,7 +95,6 @@
         <!-- 옛 숫자 줄 — 값은 JS가 계속 채움(다른 곳 참조용), 화면에는 숨김 -->
         <div class="stat-row" hidden>
           <button type="button" class="stat-cell" data-go="members"><div class="sk">학생 매칭</div><div class="sv" id="d-matched">–</div></button>
-          <button type="button" class="stat-cell" data-go="consult"><div class="sk">미답변 상담</div><div class="sv" id="d-consult">–</div></button>
           <button type="button" class="stat-cell" id="d-due3-cell" data-go="calendar"><div class="sk">마감 임박 일정 (D-3 이내)</div><div class="sv" id="d-due3">–</div></button>
           <button type="button" class="stat-cell" data-go="notice"><div class="sk">오늘 발송</div><div class="sv" id="d-sent">–</div></button>
         </div>
@@ -114,11 +112,10 @@
           <div class="status" id="d-abs-status"></div>
           <div id="d-abs-list"><p class="note">불러오는 중…</p></div>
         </section>
-        <!-- (10/27) 답할 글 = 미답변 상담 + 대화방 안 읽은 학생 글(admin_chat_rooms unread) -->
+        <!-- (10/27) 답할 글 = 대화방 안 읽은 학생 글(admin_chat_rooms unread). (12/7 사용자 정리) 1:1 상담 기능 뺌 -->
         <section class="dsec" id="d-consult-sec" hidden>
           <h3 class="dsec-h">답할 글 <span class="n" id="d-consult-n"></span></h3>
           <div class="drow" id="d-chat-row" hidden><span class="dl" id="d-chat-txt"></span><button type="button" class="phone-btn" id="d-chat-go">대화방으로</button></div>
-          <div class="drow" id="d-cl-row" hidden><span class="dl" id="d-cl-txt"></span><button type="button" class="phone-btn" id="d-consult-go">상담으로</button></div>
         </section>
         <!-- (11/30 레드팀) 기업 평가지·면담일지 마감(field_tasks, 안 받음·오늘~3일 안)도 오늘 할 일에 — 전엔 큰 숫자에서 빠져 '0건'인데 마감이 남아 있었음 -->
         <section class="dsec" id="d-field-sec" hidden>
@@ -149,10 +146,10 @@
             <input type="text" id="n-title" placeholder="공지 제목" />
             <label for="n-body">내용 <span class="req">*</span></label>
             <textarea id="n-body" class="ph-ta" rows="4"></textarea>
-            <!-- [개편 7단계] 첨부 — 자료·일정·설문을 공지 한 건으로 같이 보냄(각 화면의 '공지로도 알림' 체크 대체) -->
+            <!-- [개편 7단계] 첨부 — 자료·일정을 공지 한 건으로 같이 보냄(각 화면의 '공지로도 알림' 체크 대체) -->
             <label for="n-att-add">첨부 <span class="note" id="n-att-hint" style="font-weight:400;margin:0">학생 공지에서 바로 열려요</span></label>
             <div class="att-row"><div class="att-chips" id="n-att"></div>
-              <select id="n-att-add" class="ph-select" aria-label="첨부 추가"><option value="">＋ 자료·일정·설문 붙이기</option></select></div>
+              <select id="n-att-add" class="ph-select" aria-label="첨부 추가"><option value="">＋ 자료·일정 붙이기</option></select></div>
             <label>받는 대상 <span class="req">*</span></label>
             <div id="n-tgt"></div>
             <button class="mju-btn mju-btn--full" id="n-publish" style="margin-top:12px">발행하기</button>
@@ -191,21 +188,6 @@
           <h3 class="dsec-h">기업 초대코드 <span class="n" id="cw-code-n"></span></h3>
           <p class="dsec-lede">기업 담당자가 앱에서 '기업 담당자'로 가입할 때 넣는 코드예요. 가입하면 홈에 '우리 학생 OJT'가 생겨요.</p>
           <div id="cw-code-list"></div>
-        </section>
-        <!-- (10/23, sql/83) 기업에 알림 보내기 — 학습일지·출석 확인 요청 / 전담인력수당 신청. 기업 코드로 알림을 켠 기기에만 감 -->
-        <section class="dsec" data-cw="codes" id="cn-sec">
-          <h3 class="dsec-h">기업에 알림 보내기 <span class="n" id="cn-n"></span></h3>
-          <p class="dsec-lede">기업 담당자가 앱에서 기업 코드로 가입하고 알림을 켠 기기에만 가요. 문구는 고쳐서 보낼 수 있어요.</p>
-          <div class="cn-bar">
-            <span class="ch-seg" id="cn-kind" role="group" aria-label="알림 종류"><button type="button" class="chip" data-v="diary">학습일지·출석 확인</button><button type="button" class="chip" data-v="allowance">전담인력수당 신청</button></span>
-            <input type="month" id="cn-month" class="ph-select" aria-label="대상 달" />
-            <button type="button" class="ch-link" id="cn-all">모두 고르기</button><button type="button" class="ch-link" id="cn-none">모두 빼기</button>
-          </div>
-          <div id="cn-list" class="cn-list"></div>
-          <input type="text" id="cn-title" class="ph-select cn-title" maxlength="80" aria-label="알림 제목" />
-          <textarea id="cn-body" class="ph-ta" rows="3" maxlength="1000" aria-label="알림 내용"></textarea>
-          <div class="cn-actions"><span class="note" id="cn-sum"></span><button type="button" class="mju-btn" id="cn-send">보내기</button></div>
-          <div class="status" id="cn-status"></div>
         </section>
         <section class="dsec" data-cw="tasks">
           <h3 class="dsec-h">평가·면담 달력 <span class="n" id="cw-task-n"></span>
@@ -419,22 +401,6 @@
         </div>
       </div>
 
-      <!-- 상담 -->
-      <div class="tabsec" id="sec-consult" style="display:none">
-        <h2 class="adm-h2">상담</h2>
-        <div class="card"><p class="ph-card-title">상담 목록</p><div id="cl-list"></div></div>
-        <div class="card" id="cl-thread" style="display:none">
-          <p class="ph-card-title" id="cl-title">상담</p>
-          <div id="cl-msgs" style="display:flex;flex-direction:column"></div>
-          <textarea id="cl-reply" class="ph-ta" rows="2" style="min-height:64px" aria-label="답변 내용"></textarea>
-          <button class="mju-btn mju-btn--full" id="cl-send" style="margin-top:12px">답변 보내기</button>
-          <button class="mju-btn mju-btn--secondary mju-btn--full" id="cl-toqna" style="margin-top:8px"><i data-lucide="share-2"></i> 이 상담을 FAQ 사례로 공개 (익명화)</button>
-          <button class="mju-btn mju-btn--secondary mju-btn--full" id="cl-close" style="margin-top:8px"><i data-lucide="check-circle"></i> 상담 종료 (해결됨으로 표시)</button>
-          <button class="mju-btn mju-btn--coral-outline mju-btn--full" id="cl-del" style="margin-top:8px"><i data-lucide="trash-2"></i> 이 상담 삭제 (완료된 상담 정리)</button>
-          <div class="status" id="cl-status"></div>
-        </div>
-      </div>
-
 
       <!-- [sql/65·66] 대화방 — 기업방(그 기업 학생 + 센터 선생님, 서로 다 봄) · 1:1. 선생님 글만 푸시(4단계). docs/CHAT.md -->
       <div class="tabsec" id="sec-chat" style="display:none">
@@ -447,40 +413,6 @@
           </div>
           <div id="ch-list"></div>
         </div>
-      </div>
-
-      <!-- 만족도 -->
-      <div class="tabsec" id="sec-survey" style="display:none">
-        <h2 class="adm-h2">만족도·설문 <span class="hint">설문 만들기·보내기와 대상별 결과</span></h2>
-        <div class="card">
-          <div class="filter-chips" id="sv-seg" role="group" aria-label="설문 구분" style="margin-bottom:10px"></div>
-          <label id="sv-sem-label" for="sv-sem">학기</label>
-          <select id="sv-sem" class="ph-select"></select>
-          <div style="display:flex;gap:8px;margin-top:14px">
-            <button class="mju-btn mju-btn--secondary mju-btn--full" id="sv-refresh">새로고침</button>
-            <button class="mju-btn mju-btn--secondary mju-btn--full" id="sv-csv" style="margin-top:8px"><i data-lucide="download"></i> 응답 CSV 내보내기</button>
-            <button class="mju-btn mju-btn--secondary mju-btn--full" id="sv-print"><i data-lucide="file-text"></i> PDF로 저장(인쇄)</button>
-          </div>
-        </div>
-        <!-- 행사 설문 만들기 (행사 설문 세그먼트에서만 표시) -->
-        <div class="card" id="sv-ev-build" style="display:none">
-          <p class="ph-card-title">행사 설문 만들기</p>
-          <label for="ev-title">설문 제목 <span class="req">*</span></label>
-          <input type="text" id="ev-title" placeholder="예: 2026 하계 기업탐방 만족도" />
-          <label for="ev-desc">안내문 (선택)</label>
-          <input type="text" id="ev-desc" placeholder="설문 목록에 함께 표시됩니다" />
-          <div id="ev-qs" style="margin-top:6px"></div>
-          <button type="button" class="mju-btn mju-btn--secondary mju-btn--sm" id="ev-addq" style="margin-top:10px"><i data-lucide="plus"></i> 문항 추가</button>
-          <label style="margin-top:14px">받는 대상</label>
-          <div id="ev-tgt"></div>
-          <label style="display:none"><input type="checkbox" id="ev-push" /> 공지로도 알림(개편 7단계: 보내기 첨부로 대체)</label>
-          <p class="note" style="margin:10px 0 0">※ 발행하면 문항을 수정할 수 없어요 — 마감·삭제만 가능합니다.</p>
-          <button class="mju-btn mju-btn--full" id="ev-pub" style="margin-top:12px">설문 발행</button>
-          <div class="status" id="ev-status"></div>
-        </div>
-        <div class="card" id="sv-ev-list" style="display:none"></div>
-        <div class="card" id="sv-report"><p class="note">집계를 불러오는 중...</p></div>
-        <div class="card" id="sv-raw" style="display:none"></div>
       </div>
 
       <!-- 가입자 관리 (현황 + 명단 등록 통합 — 세그먼트 전환) -->
@@ -607,15 +539,6 @@
         </div>
       </div>
 
-      <!-- 학습기업 진행단계 + 기업 코드 -->
-      <div class="tabsec" id="sec-stages" style="display:none">
-        <h2 class="adm-h2">기업 관리 <span class="hint">진행단계·초대코드·기업 정보·기업 공지 — 단계를 바꾸면 기업담당자 홈에 바로 반영</span></h2>
-        <div class="card">
-          <div class="status" id="st-status"></div>
-          <div class="mtbl-bar"><input type="text" id="st-search" placeholder="기업·담당자·진행단계 검색" aria-label="기업 검색" style="flex:1;min-width:200px" /></div>
-          <div id="st-list"><p class="note">로그인 후 표시됩니다.</p></div>
-        </div>
-      </div>
       </main>
       <!-- (10/23 사용자) 대화방 — 목록 아래 카드 대신 학생 상세 달력처럼 오른쪽에서 여는 창. 위 머리·가운데 글·아래 입력칸 -->
       <aside class="stu-sheet ch-sheet" id="ch-room" aria-label="대화방" aria-hidden="true">
@@ -736,22 +659,6 @@
         </div>
       </div>
     </div>
-    <!-- 기업별 공지(공지방 글쓰기) 모달 -->
-    <div class="modal-veil" id="cn-veil" style="display:none" role="dialog" aria-modal="true" aria-labelledby="cnm-title">
-      <div class="modal" style="width:480px">
-        <h3 id="cnm-title">기업 공지</h3>
-        <p style="margin:0 0 12px" class="note">이 기업의 학생·담당자에게만 보이는 공지예요('내 학습기업 > 우리 회사 소식'과 공지 페이지에 표시 + 푸시 발송).</p>
-        <label style="font-size:13px;font-weight:700" for="cn-ntitle">제목</label>
-        <input type="text" id="cn-ntitle" placeholder="공지 제목" style="width:100%;margin:4px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px" />
-        <label style="font-size:13px;font-weight:700" for="cnm-body">내용</label>
-        <textarea id="cnm-body" class="ph-ta" rows="4" style="width:100%"></textarea>
-        <div class="status" id="cnm-status"></div>
-        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
-          <button class="mju-btn mju-btn--secondary" id="cn-cancel">취소</button>
-          <button class="mju-btn mju-btn--gold" id="cnm-send">발행</button>
-        </div>
-      </div>
-    </div>
     <div class="modal-veil" id="bst-veil" style="display:none" role="dialog" aria-modal="true" aria-labelledby="bst-h">
       <div class="modal">
         <h3 id="bst-h">상태 일괄 변경</h3>
@@ -780,19 +687,6 @@
       </div>
     </div>
 
-    <!-- 투표·설문 발행 확인 모달 — 발행 후 수정 불가라 공지처럼 미리보기 + 확인 단계를 거침 -->
-    <div class="modal-veil" id="pub-veil" style="display:none" role="dialog" aria-modal="true" aria-labelledby="pub-title">
-      <div class="modal" style="width:480px">
-        <h3 id="pub-title">이대로 발행할까요?</h3>
-        <div id="pub-preview" style="background:var(--surface-sunken);border-radius:14px;padding:14px 16px;margin-bottom:12px;max-height:300px;overflow:auto;font-size:13.5px;line-height:1.65"></div>
-        <p id="pub-count" style="margin:0 0 4px;font-size:13.5px;color:var(--text-secondary)"></p>
-        <p id="pub-warn" style="margin:0 0 16px;font-size:13.5px;font-weight:700;color:var(--coral-600)"></p>
-        <div style="display:flex;gap:10px;justify-content:flex-end">
-          <button class="mju-btn mju-btn--secondary" id="pub-cancel">취소</button>
-          <button class="mju-btn mju-btn--gold" id="pub-confirm">발행하기</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.min.js"></script>
@@ -860,33 +754,29 @@
 
     // 탭 전환 — location.hash 기록·복원(새로고침·뒤로가기·링크 공유에도 탭 유지) + 활성화 시 해당 탭 재조회
     // ⚠️ 'onboard'는 단독 탭이 아니지만 제거 금지 — #onboard 해시 호환(showTab 재매핑)과 sec-onboard 끄기(display 루프)가 이 항목에 의존
-    const TAB_KEYS = ['dash', 'notice', 'conotice', 'cocodes', 'cotasks', 'library', 'calendar', 'consult', 'chat', 'survey', 'members', 'attn', 'cowork', 'onboard', 'recruit']; // (파일럿) 'stages','centers','vote' 탭 제거 — 섹션·로직은 보존, 키만 빼서 진입 차단
+    const TAB_KEYS = ['dash', 'notice', 'cocodes', 'cotasks', 'library', 'calendar', 'chat', 'members', 'attn', 'cowork', 'onboard', 'recruit']; // (파일럿) 'stages','centers','vote' 탭 제거 — 섹션·로직은 보존, 키만 빼서 진입 차단
     // 탭별 로더 — 아침에 켜둔 콘솔이 로그인 시점 스냅샷에 고정되지 않게, 탭을 열 때마다 새로 조회
     const TAB_LOAD = {
       dash: () => dashLoad(),
       notice: () => { nLoad(); plLoad(); loadAttOptions().catch(() => {}); },
       library: () => lLoad(),
       calendar: () => { cLoad(); tkLoad(); ojLoad().then(ouLoad).catch(() => {}); },
-      consult: () => clLoad(),
       chat: () => chLoad(),
-      survey: () => { svEvLoadList(); svDispatch(); },   // [UX] 첫 진입도 빈 화면 없이 마지막 세그·학기 기준 자동 집계(세그 전환과 동일 동작)
       // 인라인 편집기(.le-save)가 열려 있으면 표 재조회를 건너뜀 — 탭 전환만으로 입력이 날아가지 않게
       members: () => { if (!document.querySelector('#rg-table .le-save')) regLoad(); uvLoad(); },
       attn: () => attnLoad(),
       cowork: () => cwLoad(),
-      conotice: () => { nLoad(); plLoad(); loadAttOptions().catch(() => {}); },
       recruit: () => rcLoad(),
-      stages: () => stLoad(),
     };
     // [개편 2단계] 메뉴 묶음 — 화면 키 → 묶음, 묶음별 하위 탭(순서 = 표시 순서). 새 메뉴 해시(#today 등)는 첫 화면 별칭.
     const TAB_GROUP = { dash: 'today', members: 'students', onboard: 'students', attn: 'students', notice: 'students', calendar: 'students',
-      cowork: 'company', cocodes: 'company', cotasks: 'company', coallow: 'company', coclose: 'company', conotice: 'company',
-      consult: 'consult', chat: 'consult', library: 'settings', recruit: 'settings', survey: 'settings' };
+      cowork: 'company', cocodes: 'company', cotasks: 'company', coallow: 'company', coclose: 'company',
+      chat: 'consult', library: 'settings', recruit: 'settings' };
     const GROUP_SUBS = {
       students: [['members', '명단'], ['onboard', '명단 등록·추가'], ['attn', '출석 진도'], ['notice', '공지'], ['calendar', '일정·할 일']],
-      company: [['cocodes', '기업·초대코드'], ['cotasks', '평가·면담 달력'], ['conotice', '공지']],   // (10/23 사용자) 전담인력수당·월 마감 탭 뺌(섹션·로직은 보존)
-      consult: [['chat', '대화방 (기업방·1:1)'], ['consult', '1:1 상담']],
-      settings: [['library', '자료'], ['recruit', 'FAQ'], ['survey', '만족도·설문']],
+      company: [['cocodes', '기업·초대코드'], ['cotasks', '평가·면담 달력']],   // (12/7 사용자 정리) 기업 공지 뺌 — 보낸 공지 0건, 알림 켠 기업 0곳   // (10/23 사용자) 전담인력수당·월 마감 탭 뺌(섹션·로직은 보존)
+      consult: [['chat', '대화방 (기업방·1:1)']],   // (12/7 사용자 정리) '1:1 상담' 뺌 — 상담 0건, 대화방 1:1이 같은 일
+      settings: [['library', '자료'], ['recruit', 'FAQ']],   // (12/7 사용자 정리) 만족도·설문 뺌 — 만든 설문 0개, 응답 0건
     };
     const TAB_ALIAS = { coallow: 'cotasks', coclose: 'cotasks', today: 'dash', students: 'members', company: 'cocodes', cowork: 'cocodes', send: 'notice', settings: 'library' };
     function resolveTab(t) { return TAB_ALIAS[t] || t; }
@@ -910,7 +800,7 @@
       // (10/22) 기업 묶음 — 기업 담당자 자료(sec-cowork) 한 화면을 칸별로 나눠 보여 줌 / 공지는 같은 화면을 학생·기업 대상으로
       const CW_VIEW = { cocodes: 'codes', cotasks: 'tasks', coallow: 'al', coclose: 'ms' };
       if (CW_VIEW[tab]) { cwView(CW_VIEW[tab]); tab = 'cowork'; }
-      if (tab === 'notice' || tab === 'conotice') { noticeAud(tab === 'conotice' ? 'company' : 'student'); tab = 'notice'; }
+      if (tab === 'notice') noticeAud('student');   // (12/7) 기업 공지 탭 뺌 — 공지는 학생만
       if (tab === 'calendar' && cPicker) cPicker.setAud('student');
       const grp = TAB_GROUP[key];
       document.querySelectorAll('.tabs button').forEach(x => {
@@ -950,20 +840,19 @@
     // 작성 중 이탈 가드 — 폼에 내용이 남아 있으면 새로고침·창 닫기 전에 확인(통째 유실 방지)
     // 페이지 폼은 값만, 모달 폼은 '모달이 열려 있는 동안'만 검사 — 제출·취소 후 잔존 값이 상시 오탐하지 않게
     const DRAFT_IDS = ['n-title', 'n-body', 'l-title', 'l-url', 'c-title', 'c-memo',
-      'ev-title', 'ev-desc',
-      'qa-cat', 'qa-q', 'qa-a', 'cl-reply', 'ch-text', 'as-name', 'ac-name', 'gr-to'];
+      
+      'qa-cat', 'qa-q', 'qa-a', 'ch-text', 'as-name', 'ac-name', 'gr-to'];
     const MODAL_DRAFTS = {
       'qv-veil': ['qv-q', 'qv-a', 'qv-cat'],
       'qe-veil': ['qe-q', 'qe-a', 'qe-cat'],
       'pv-veil': ['pv-title', 'pv-body'],
-      'cn-veil': ['cn-ntitle', 'cn-body'],
       'ci-veil': ['ci-schedule', 'ci-beacon', 'ci-commute', 'ci-extra'],
     };
     window.addEventListener('beforeunload', e => {
       const has = id => { const el = $(id); return el && (el.value || '').trim(); };
       const dirty = DRAFT_IDS.some(has)
         || Object.entries(MODAL_DRAFTS).some(([veil, ids]) => $(veil).style.display === 'flex' && ids.some(has))
-        || (typeof evQs !== 'undefined' && evQs.some(q => (q.label || '').trim()));
+       ;
       if (dirty) { e.preventDefault(); e.returnValue = ''; }
     });
 
@@ -986,7 +875,6 @@
       const v = [...document.querySelectorAll('.modal-veil')].find(x => x.style.display === 'flex');
       if (!v) return;
       if (e.key === 'Escape') {
-        if (v.id === 'pub-veil') { $('pub-cancel').click(); return; }   // 발행 중 잠금·_pubGo 정리를 취소 버튼 경로로 일원화
         closeModal(v.id); return;
       }
       const f = [...v.querySelectorAll('input,select,textarea,button')].filter(x => !x.disabled && x.offsetParent !== null);
@@ -1025,27 +913,6 @@
       b.addEventListener('click', retry);
       p.appendChild(b); el.appendChild(p);
     }
-
-    // 발행 확인 공통(투표·설문) — 발행 후 수정 불가라 응답자 화면 형태로 미리보고 확인 후 실행
-    // 반환값 = 세대 번호: 호출부의 비동기 count 표시가 다른(다음) 모달을 덮어쓰지 않게 가드
-    let _pubGo = null, _pubBusy = false, _pubGen = 0;
-    function pubConfirm(previewHtml, warn, onGo) {
-      $('pub-preview').innerHTML = previewHtml;
-      $('pub-warn').textContent = warn;
-      $('pub-count').textContent = '예상 인원 계산 중…';
-      _pubGo = onGo;
-      openModal('pub-veil');
-      return ++_pubGen;
-    }
-    $('pub-cancel').addEventListener('click', () => { if (_pubBusy) return; _pubGo = null; closeModal('pub-veil'); });
-    $('pub-veil').addEventListener('click', e => { if (_pubBusy) return; if (e.target === $('pub-veil')) { _pubGo = null; closeModal('pub-veil'); } });
-    $('pub-confirm').addEventListener('click', async () => {
-      const go = _pubGo; _pubGo = null;
-      if (!go) { closeModal('pub-veil'); return; }
-      // 발행이 시작되면 취소·ESC·백드롭을 잠금 — '취소했는데 발행됨' 방지
-      _pubBusy = true; $('pub-confirm').disabled = true; $('pub-cancel').disabled = true;
-      try { await go(); } finally { _pubBusy = false; $('pub-confirm').disabled = false; $('pub-cancel').disabled = false; closeModal('pub-veil'); }
-    });
 
     // 토글류(내리기·마감·결과공개) 공통 — RLS가 0행 처리해도 성공으로 위장하지 않게 반영 행을 확인
     async function updRow(table, patch, id, statusEl) {
@@ -1632,8 +1499,8 @@
     }
     // ===== [개편 7단계] 보내기 통합 — 공지 첨부(자료·일정·설문), 등록 화면의 [이걸로 공지 쓰기], 같은 제목 재발송 경고 =====
     // 첨부는 공지 본문 끝의 '첨부 · 종류: 이름' 줄로 저장한다(스키마 변경 없음). 학생 notice.html 이 이 줄을 해당 화면 링크로 바꿔 보여준다.
-    let nAttach = [];   // [{ type:'자료'|'일정'|'설문', label }]
-    const ATT_TYPES = ['자료', '일정', '설문'];
+    let nAttach = [];   // [{ type:'자료'|'일정', label }]
+    const ATT_TYPES = ['자료', '일정'];   // (12/7 사용자 정리) 설문 첨부 뺌
     function noticeBody(body) {
       const lines = nAttach.map(a => `첨부 · ${a.type}: ${a.label}`);
       return lines.length ? (body ? body + '\n\n' : '') + lines.join('\n') : body;
@@ -1657,17 +1524,15 @@
     async function loadAttOptions() {
       const sel = $('n-att-add'); if (!sel) return;
       const today = ymdLocal(0);
-      const [lib, cal, sv] = await Promise.all([
+      const [lib, cal] = await Promise.all([
         supabase.from('library').select('title').order('created_at', { ascending: false }).limit(30),
         supabase.from('calendar_events').select('title,event_date').gte('event_date', today).order('event_date').limit(30),
-        supabase.from('surveys').select('title,open').order('created_at', { ascending: false }).limit(15),
       ]);
       const groups = [
         ['자료', (lib.data || []).map(r => r.title)],
         ['일정', (cal.data || []).map(r => mdShort(r.event_date) + ' ' + r.title)],
-        ['설문', (sv.data || []).filter(r => r.open !== false).map(r => r.title)],
       ];
-      sel.innerHTML = '<option value="">＋ 자료·일정·설문 붙이기</option>' + groups.filter(g => g[1].length).map(([t, arr]) =>
+      sel.innerHTML = '<option value="">＋ 자료·일정 붙이기</option>' + groups.filter(g => g[1].length).map(([t, arr]) =>
         `<optgroup label="${t}">` + arr.map(l => `<option value="${esc(t)}|${esc(l)}">${esc(l)}</option>`).join('') + '</optgroup>').join('');
     }
     $('n-att-add')?.addEventListener('change', e => {
@@ -1902,8 +1767,6 @@
       setStatus($('c-status'), `지난 일정 ${n}건을 정리했어요.`, 'ok'); cLoad();
     });
 
-    // ===== 상담 (관리자) =====
-    let curConsult = null, curLabel = '';
     // ===== 대화방(sql/65·66) — 기업방·1:1 목록 → 대화. 목록·명단·알림 여부는 admin_chat_rooms 한 번, 글은 표 직접(센터 RLS) =====
     // 보는 범위: (10/23 사용자 '나만 쓰는 게 아니니') 내 담당/전체 칩 없앰 — 항상 전체, 선생님별 보기로 좁힘. 선택은 이 기기에 기억.
     let chRooms = [], chMe = {}, chCur = null;
@@ -1929,7 +1792,8 @@
       if (chMgr && !mgrs.includes(chMgr)) chMgr = '';
       $('ch-mgr').innerHTML = `<option value="">선생님별 보기</option>` + mgrs.map(m => `<option${m === chMgr ? ' selected' : ''}>${esc(m)}</option>`).join('');
       const mine = r => !myName || mgrOf(r) === myName || (!mgrOf(r) && r.members.some(m => (m.manager || '').trim() === myName));
-      const all = chRooms.filter(r => r.kind === chKind), rows = all.filter(r => chMgr ? mgrOf(r) === chMgr : (chScope === 'all' || mine(r)));
+      // (12/7 사용자 정리) 학생 0명·글 없는 기업방(30여 개)은 목록에서 숨김 — 방 자체는 그대로
+      const all = chRooms.filter(r => r.kind === chKind && !(r.kind === 'company' && !r.members.length && !r.last)), rows = all.filter(r => chMgr ? mgrOf(r) === chMgr : (chScope === 'all' || mine(r)));
       const hidden = all.length - rows.length;
       el.innerHTML = (rows.length ? `<div class="ch-list">` + rows.map(r => {
         const n = r.members.length, on = r.members.filter(m => m.push).length, co = r.kind === 'company';
@@ -2018,108 +1882,9 @@
     document.querySelectorAll('#ch-kind .chip').forEach(b => b.addEventListener('click', () => { chKind = b.dataset.v; chSave('kind', chKind); chDraw(); }));
     $('ch-mgr').addEventListener('change', e => { chMgr = e.target.value; chSave('mgr', chMgr); chDraw(); });
 
-    // '상담' 묶음 배지 = 미답변 상담 + 대화방 안 읽은 학생 글
-    let _clOpen = 0, _chUnread = 0;
-    function consultBadge() { setTabCnt('consult', _clOpen + _chUnread); setDashCnt('chat', _chUnread); }   // (10/27) 오늘 '답할 글'에도
-    async function clLoad() {
-      const el = $('cl-list');
-      // 열림(미답변)은 전량 조회 — 최근순 50건 컷에 오래된 미답변이 조용히 사라지지 않게. 나머지는 최근 50건.
-      const [opens, rest] = await Promise.all([
-        supabase.from('consultations').select('id,name,job_key,status,last_at').eq('status', '열림').order('last_at', { ascending: false }),
-        supabase.from('consultations').select('id,name,job_key,status,last_at').or('status.neq.열림,status.is.null').order('last_at', { ascending: false }).limit(50),   // NULL status(레거시 행)도 누락 없이
-      ]);
-      if (opens.error || rest.error) { loadFail(el, '상담 목록을 불러오지 못했어요.', clLoad); return; }
-      const clRank = s => s === '열림' ? 0 : s === '종료' ? 2 : 1;
-      const rows = [...(opens.data || []), ...(rest.data || [])].sort((a, b) => clRank(a.status) - clRank(b.status)); // 미답변(열림) 먼저, 종료는 맨 아래
-      const open = (opens.data || []).length;
-      _clOpen = open; consultBadge();   // 탭 배지 — 다른 탭에서도 미답변이 보이게(대화방 안 읽은 글과 합침)
-      el.innerHTML = rows.length ? `<p class="note" style="margin:0 0 10px">미답변 <b style="color:var(--err)">${open}건</b> · 표시 ${rows.length}건 (미답변이 위에${(rest.data || []).length >= 50 ? ' · 종료는 최근 50건만' : ''})</p>` : '<p class="note">아직 들어온 상담이 없어요.</p>';
-      rows.forEach(c => {
-        const nm = document.createElement('span'); nm.textContent = (c.name || '익명') + (c.job_key ? ' · ' + c.job_key : '');
-        const isOpen = c.status === '열림';
-        const row = document.createElement('button'); row.type = 'button';   // 키보드로도 열 수 있게 실제 버튼으로
-        row.style.cssText = 'display:block;width:100%;text-align:left;border:0;font:inherit;color:inherit;padding:10px 8px;border-bottom:1px solid var(--gray-100);cursor:pointer;border-radius:8px;background:' + (isOpen ? 'var(--warning-50)' : 'transparent');
-        row.innerHTML = `<b>${nm.innerHTML}</b> <span style="font-size:12px;font-weight:700;color:${isOpen ? 'var(--err)' : 'var(--muted)'}">[${c.status}]</span><br/><span class="note">${new Date(c.last_at).toLocaleString('ko-KR')}</span>`;
-        row.addEventListener('click', () => openConsult(c.id, c.name || '익명'));
-        el.appendChild(row);
-      });
-    }
-    let curMsgs = [];
-    async function openConsult(id, label) {
-      curConsult = id; curLabel = label;
-      $('cl-title').textContent = '상담 · ' + label;
-      const { data } = await supabase.from('consultation_messages').select('sender,text,created_at').eq('consultation_id', id).order('created_at', { ascending: true });
-      curMsgs = data || [];
-      const box = $('cl-msgs'); box.innerHTML = '';
-      curMsgs.forEach(m => { const e = document.createElement('div'); e.textContent = m.text; const div = document.createElement('div'); div.className = 'msg ' + (m.sender === 'admin' ? 'admin' : 'student'); div.innerHTML = e.innerHTML; box.appendChild(div); });
-      $('cl-thread').style.display = 'block'; $('cl-thread').scrollIntoView({ behavior: 'smooth' });
-    }
-    // 상담 → QnA 사례로 공개 (첫 질문·마지막 답변을 미리 채움, 익명화는 사람이 확인)
-    $('cl-toqna').addEventListener('click', () => {
-      if (!curConsult) return;
-      const firstQ = curMsgs.find(m => m.sender !== 'admin');
-      const lastA = [...curMsgs].reverse().find(m => m.sender === 'admin');
-      $('qv-q').value = firstQ ? firstQ.text : '';
-      $('qv-a').value = lastA ? lastA.text : '';
-      $('qv-cat').value = ''; $('qv-aud').value = 'all';
-      setStatus($('qv-status'), '', 'info');
-      openModal('qv-veil');
-    });
-    $('qv-cancel').addEventListener('click', () => { closeModal('qv-veil'); });
-    $('qv-veil').addEventListener('click', e => { if (e.target === $('qv-veil')) closeModal('qv-veil'); });
-    $('qv-save').addEventListener('click', async () => {
-      const q = $('qv-q').value.trim(), a = $('qv-a').value.trim();
-      if (!q || !a) { setStatus($('qv-status'), '질문·답변을 입력하세요.', 'error'); return; }
-      $('qv-save').disabled = true;
-      const { error } = await supabase.from('qna_posts').insert({
-        audience: $('qv-aud').value, category: $('qv-cat').value.trim() || null,
-        question: q, answer: a, source: 'consult', published: true
-      });
-      $('qv-save').disabled = false;
-      if (error) { setStatus($('qv-status'), /relation|does not exist|schema cache/i.test(error.message || '') ? 'FAQ 기능이 아직 준비되지 않았어요 — 시스템 담당자에게 서버 설정(05 qna) 적용을 요청해주세요.' : '오류: ' + error.message, 'error'); return; }
-      logAction('FAQ공개', q.slice(0, 30));
-      setStatus($('qv-status'), '자주 묻는 질문에 공개됐어요.', 'ok');
-      rcLoad();
-      setTimeout(() => { closeModal('qv-veil'); }, 1000);
-    });
-    // 완료된 상담 삭제 (메시지 → 스레드 순, FK 대비)
-    $('cl-del').addEventListener('click', async () => {
-      if (!curConsult) return;
-      if (!confirm(`'${curLabel}' 상담을 삭제할까요? 대화 내용까지 모두 지워지며 복구할 수 없습니다.`)) return;
-      $('cl-del').disabled = true;
-      try {
-        const { error: e1 } = await supabase.from('consultation_messages').delete().eq('consultation_id', curConsult);
-        if (e1) throw e1;
-        const { data: d2, error: e2 } = await supabase.from('consultations').delete().eq('id', curConsult).select('id');
-        if (e2) throw e2;
-        if (!d2 || !d2.length) throw new Error('row-level security');
-        logAction('상담삭제', curLabel);
-        curConsult = null; curMsgs = [];
-        $('cl-thread').style.display = 'none';
-        clLoad();
-      } catch (e) { setStatus($('cl-status'), delErr(e), 'error'); }
-      $('cl-del').disabled = false;
-    });
-    $('cl-send').addEventListener('click', async () => {
-      const text = $('cl-reply').value.trim(); if (!text || !curConsult) return;
-      $('cl-send').disabled = true;
-      const { error } = await supabase.from('consultation_messages').insert({ consultation_id: curConsult, sender: 'admin', text });
-      if (!error) await supabase.from('consultations').update({ status: '답변완료', last_at: new Date().toISOString() }).eq('id', curConsult);
-      $('cl-send').disabled = false;
-      if (error) { setStatus($('cl-status'), '오류: ' + error.message, 'error'); return; }
-      $('cl-reply').value = ''; setStatus($('cl-status'), '답변 전송', 'ok'); logAction('상담답변', curLabel); openConsult(curConsult, curLabel); clLoad();
-    });
-    // [정합성] 상담 종료 — consultations.status 를 '종료'로(이미 존재하는 컬럼·센터 스코프 RLS). 학생측은 상태 텍스트로 표시.
-    $('cl-close')?.addEventListener('click', async () => {
-      if (!curConsult) return;
-      $('cl-close').disabled = true;
-      const { data, error } = await supabase.from('consultations').update({ status: '종료', last_at: new Date().toISOString() }).eq('id', curConsult).select('id');
-      $('cl-close').disabled = false;
-      if (error) { setStatus($('cl-status'), '오류: ' + error.message, 'error'); return; }
-      if (!data || !data.length) { setStatus($('cl-status'), '권한이 없어요 — 센터 범위를 확인하세요.', 'error'); return; }
-      setStatus($('cl-status'), '상담을 종료했어요.', 'ok'); logAction('상담종료', curLabel); clLoad();
-    });
-
+    // '대화방' 묶음 배지 = 대화방 안 읽은 학생 글 (12/7 사용자 정리: 1:1 상담 뺌)
+    let _chUnread = 0;
+    function consultBadge() { setTabCnt('consult', _chUnread); setDashCnt('chat', _chUnread); }   // (10/27) 오늘 '답할 글'에도
     // ===== 가입자 관리 =====
     let regCache = [];
     const regSel = new Set();                       // 선택된 학생 id(synthetic)
@@ -2163,14 +1928,14 @@
             rows.forEach(r => { const m = mmap[mk(r.name, r.phone)]; if (m) { r.dbId = m.id; r.status = m.status || r.status || null; r.cohort = m.cohort || r.cohort || null; if ('phase' in m) { r.phase = m.phase; r.phaseOv = m.phase_override || ''; } } });
           }
         } catch (_) {}
-        // 지원자(매칭 전)·기업담당자는 명단이 아닌 registrations 기준 — 표에 병합
+        // 기업담당자는 명단이 아닌 registrations 기준 — 표에 병합. (12/7 사용자 정리) 지원자(모집 폐지) 행은 안 읽음
         try {
           let { data: extra, error: xerr } = await supabase.from('registrations')
             .select('id,name,phone,target_type,job_key,company,type1,role,interest_jobs,created_at')
-            .in('target_type', ['applicant', 'company']).order('created_at', { ascending: false }).limit(1000);
+            .eq('target_type', 'company').order('created_at', { ascending: false }).limit(1000);
           if (xerr) ({ data: extra } = await supabase.from('registrations')
             .select('id,name,phone,target_type,job_key,company,type1,created_at')
-            .in('target_type', ['applicant', 'company']).order('created_at', { ascending: false }).limit(1000));
+            .eq('target_type', 'company').order('created_at', { ascending: false }).limit(1000));
           (extra || []).forEach(a => rows.push({ ...a, manager: null, signed: true, interest: regInterest(a) }));
         } catch (_) {}
       } else {
@@ -2217,7 +1982,7 @@
           rows = rows.filter(r => r.target_type !== 'company' || !matched.has(r.id)).concat(ccRows);
         }
       } catch (_) {}
-      // 기업 초대코드 맵 — 코드 열(발급/복사/메일)용, 기업 탭(stLoad)과 공유
+      // 기업 초대코드 맵 — 코드 열(발급/복사/메일)용, coInfoLoad 와 공유
       try {
         const { data: codes, error: cerr } = await supabase.from('company_codes').select('company,code,active');
         if (!cerr) { coCodesReady = true; coCodeMap = {}; (codes || []).forEach(x => { if (x.active) coCodeMap[x.company] = x.code; }); }
@@ -2469,19 +2234,6 @@
             tdc.appendChild(db2);
           }
           tr.appendChild(tdc);
-        }
-        if (regSeg === 'applicant') {
-          const tdd = document.createElement('td');
-          const db = document.createElement('button'); db.type = 'button'; db.className = 'phone-btn phone-btn--danger'; db.title = '지원자 기록 삭제'; db.setAttribute('aria-label', '지원자 기록 삭제'); db.innerHTML = '<i data-lucide="trash-2"></i>';
-          db.addEventListener('click', async () => {
-            if (!confirm(`'${r.name || '(이름 없음)'}' 지원자 기록을 삭제할까요? 되돌릴 수 없어요.`)) return;
-            db.disabled = true;
-            const { data: del, error } = await supabase.from('registrations').delete().eq('id', r.id).select('id');
-            if (error) { setStatus($('rg-status'), delErr(error), 'error'); db.disabled = false; return; }
-            if (!del || !del.length) { setStatus($('rg-status'), '삭제된 행이 없어요 — 권한을 확인하세요(담당자에게 설정 14 확인 요청). 새로고침합니다.', 'error'); regLoad(); return; }
-            logAction('지원자삭제', r.name || ''); setStatus($('rg-status'), '삭제했습니다.', 'ok'); regLoad();
-          });
-          tdd.appendChild(db); tr.appendChild(tdd);
         }
         if (!isStu) { tb.appendChild(tr); return; }
         // 관리 셀 — 코드 발급/회수 제거(명단등록·기업 탭에서 발급). 편집만(삭제는 편집 창 안).
@@ -2781,309 +2533,6 @@ document.getElementById('out').innerHTML = h;
       });
     }
 
-    // ===== 만족도 집계 + PDF (학생 / 기업현장교사 / HRD담당자 세그먼트) =====
-    let svSeg = 'event';
-    const SV_SEMS = ['2026 1학기', '2026 2학기'];
-    let evSurveys = [];                       // 행사 설문 목록 캐시 (sv-sem 선택지 공유)
-    function svSegRender() {
-      const seg = $('sv-seg'); seg.innerHTML = ''; seg.style.display = 'flex';
-      // (10/22) 기업 설문 세그먼트 복원 — 기업 담당자 가입이 다시 열려 company-survey.html 되살림
-      [['event', '행사 설문'], ['student', '학생 학기설문'], ['teacher', '기업현장교사'], ['hrd', 'HRD담당자']].forEach(([k, label]) => {
-        const b = document.createElement('button'); b.type = 'button';
-        b.className = 'chip' + (svSeg === k ? ' on' : '');
-        b.setAttribute('aria-pressed', svSeg === k ? 'true' : 'false');
-        b.textContent = label;
-        b.addEventListener('click', () => { if (svSeg !== k) { svSeg = k; svSegRender(); if (k === 'event') { svEvLoadList().then(svDispatch); } else { svFillSem(); svDispatch(); } } });
-        seg.appendChild(b);
-      });
-      const ev = svSeg === 'event';
-      $('sv-ev-build').style.display = ev ? 'block' : 'none';
-      $('sv-ev-list').style.display = ev ? 'block' : 'none';
-    }
-    function svFillSem() {
-      const sel = $('sv-sem');
-      if (svSeg === 'event') {
-        $('sv-sem-label').textContent = '설문 선택';
-        sel.innerHTML = '';
-        if (!evSurveys.length) sel.innerHTML = '<option value="">아직 설문 없음</option>';
-        evSurveys.forEach(s => { const o = document.createElement('option'); o.value = s.id; o.textContent = (s.open ? '' : '[마감] ') + s.title; sel.appendChild(o); });
-        return;
-      }
-      sel.innerHTML = '<option value="">전체</option>';
-      (svSeg === 'student' ? SV_SEMS : (window.COMPANY_SURVEY_ROUNDS || [])).forEach(v => { const o = document.createElement('option'); o.textContent = v; sel.appendChild(o); });
-      $('sv-sem-label').textContent = svSeg === 'student' ? '학기' : '회차';
-    }
-    let svLastRows = [], svLastKind = '';   // [UX] CSV 내보내기용 — 마지막 집계 원자료
-    function svDispatch() { return svSeg === 'student' ? svLoad() : svSeg === 'event' ? svEventLoad() : svCoLoad(); }
-    svSegRender(); svFillSem();
-    // 보기 점수 환산 (config의 score 매핑, '해당없음' 등은 null=평균 제외)
-    function svScoreOf(qd, v) {
-      if (!qd.score || v == null || v === 'etc') return null;
-      const i = parseInt(v, 10); if (isNaN(i)) return null;
-      const s = qd.score[i]; return (s == null) ? null : s;
-    }
-    // 문항별 분포 집계 HTML — 기업 설문(svCoLoad)·행사 설문(svEventLoad) 공용
-    // numberOffset: 문항 번호 시작값, groupOf(r): 기타·의견 옆에 붙일 출처 라벨
-    function svRenderAgg(questions, rows, numberOffset, groupOf) {
-      let html = '';
-      (questions || []).forEach((qd, qi) => {
-        const counts = (qd.options || []).map(() => 0); let etcCount = 0; const etcTexts = [];
-        let sSum = 0, sN = 0;
-        rows.forEach(r => {
-          const a = (r.answers || {})[qd.key]; if (a == null) return;
-          (Array.isArray(a) ? a : [a]).forEach(v => {
-            if (v === 'etc') { etcCount++; const t = (r.answers || {})[qd.key + '_etc']; if (t) etcTexts.push({ t, c: groupOf(r) }); return; }
-            const i = parseInt(v, 10); if (!isNaN(i) && counts[i] != null) counts[i]++;
-            const s = svScoreOf(qd, v); if (s != null) { sSum += s; sN++; }
-          });
-        });
-        const max = Math.max(1, ...counts, etcCount);
-        html += `<h2 style="margin:18px 0 4px;font-size:14px">${qi + numberOffset}. ${esc(qd.label)}${qd.score && sN ? ` <span class="note">· 평균 ${(sSum / sN).toFixed(2)}/5</span>` : ''}</h2>` +
-          `<table class="rep">` +
-          (qd.options || []).map((opt, i) => `<tr><td style="text-align:left">${esc(opt)}</td><td style="width:44px">${counts[i]}</td><td style="width:38%"><div class="agg-bar"><i style="width:${Math.round(counts[i] / max * 100)}%"></i></div></td></tr>`).join('') +
-          (qd.etc ? `<tr><td style="text-align:left">기타 (직접입력)</td><td>${etcCount}</td><td><div class="agg-bar"><i style="width:${Math.round(etcCount / max * 100)}%"></i></div></td></tr>` : '') +
-          `</table>` +
-          (etcTexts.length ? `<ul style="padding-left:18px;margin:6px 0 0">${etcTexts.map(e => `<li style="margin:3px 0;font-size:13px">${esc(e.t)} <span class="note">(${esc(e.c || '-')})</span></li>`).join('')}</ul>` : '');
-      });
-      return html;
-    }
-    async function svCoLoad() {
-      const def = (window.COMPANY_SURVEYS || {})[svSeg];
-      const rep = $('sv-report'); const raw = $('sv-raw');
-      if (!def) { rep.innerHTML = '<p class="note">설문 정의가 없습니다 — config.js의 COMPANY_SURVEYS 확인.</p>'; return; }
-      const round = $('sv-sem').value;
-      let q = supabase.from('company_survey_responses').select('id,round,company,answers,comment,created_at').eq('survey_key', svSeg);
-      if (round) q = q.eq('round', round);
-      const { data, error } = await q.order('created_at', { ascending: false });
-      if (error) { rep.innerHTML = tblMissing(error.message) ? featureOff('기업 설문(서버 설정 10 company_survey) · ' + (error.message || '')) : '<p class="note">오류: ' + esc(error.message) + '</p>'; raw.style.display = 'none'; return; }
-      const rows = data || [];
-      svLastRows = rows; svLastKind = 'co';
-      if (!rows.length) { rep.innerHTML = '<p class="note">응답이 없습니다.</p>'; raw.style.display = 'none'; return; }
-      let html = `<h2 style="margin-bottom:4px">${esc(def.title)} 집계</h2>` +
-        `<p class="note">${esc(round || '전체 회차')} · 응답 ${rows.length}건 · 출력 ${new Date().toLocaleDateString('ko-KR')}</p>`;
-      // 기업별 전반 만족도
-      const ovq = def.questions.find(x => x.overall);
-      if (ovq) {
-        const byCo = {};
-        rows.forEach(r => { const c = r.company || '(미지정)'; (byCo[c] = byCo[c] || []).push(r); });
-        const coRows = Object.entries(byCo).map(([c, arr]) => {
-          const scores = arr.map(r => svScoreOf(ovq, (r.answers || {})[ovq.key])).filter(x => x != null);
-          return `<tr><td style="text-align:left">${esc(c)}</td><td>${arr.length}</td><td>${scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : '-'}</td></tr>`;
-        }).join('');
-        html += `<h2 style="margin:14px 0 0;font-size:15px">기업별 전반 만족도</h2>` +
-          `<table class="rep"><tr><th>기업</th><th>응답</th><th>전반 평균(5점)</th></tr>${coRows}</table>`;
-      }
-      // 문항별 분포 (행사 설문과 공용 렌더러)
-      html += svRenderAgg(def.questions, rows, 2, r => r.company);
-      const comments = rows.filter(r => r.comment).map(r => `<li style="margin:4px 0">${esc(r.comment)} <span class="note">(${esc(r.company || '-')})</span></li>`).join('');
-      if (comments) html += `<h2 style="margin:18px 0 6px;font-size:15px">바라는 점·건의</h2><ul style="padding-left:18px;margin:0">${comments}</ul>`;
-      rep.innerHTML = html;
-      // 응답 원자료 (삭제용 — 인쇄에는 안 들어감)
-      raw.style.display = 'block';
-      // [UX] 정식 제출 응답 — '테스트 정리용' 오신호 제거, 기본 접힘으로 보고 흐름에서 삭제 버튼 숨김
-      raw.innerHTML = '<details><summary class="ph-card-title" style="cursor:pointer">응답 원자료 관리 <span class="note">— 정식 제출 응답입니다. 삭제하면 집계 수치가 바뀝니다</span></summary><div class="raw-list"></div></details>';
-      rows.forEach(r => {
-        const row = document.createElement('div'); row.style.cssText = 'padding:8px 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px';
-        row.innerHTML = `<div style="min-width:0"><b>${esc(r.company || '(미지정)')}</b> <span class="note">${esc(r.round || '-')} · ${new Date(r.created_at).toLocaleString('ko-KR')}</span></div>`;
-        row.appendChild(mkDelBtn('삭제', async () => {
-          const { data: del, error: derr } = await supabase.from('company_survey_responses').delete().eq('id', r.id).select('id');
-          if (derr) throw derr;
-          if (!del || !del.length) throw new Error('row-level security');
-          logAction('기업설문응답삭제', (r.company || '') + ' · ' + svSeg); svCoLoad();
-        }, (r.company || '미지정') + ' 응답 1건 — 정식 응답이라 삭제하면 집계 수치가 바뀝니다'));
-        (raw.querySelector('.raw-list') || raw).appendChild(row);
-      });
-    }
-    async function svLoad() {
-      $('sv-raw').style.display = 'none';
-      const sem = $('sv-sem').value;
-      let q = supabase.from('survey_responses').select('semester,job_key,r_train,r_facility,r_teacher,r_ops,r_overall,comment');
-      if (sem) q = q.eq('semester', sem);
-      const { data, error } = await q;
-      const rep = $('sv-report');
-      if (error) { rep.innerHTML = '<p class="note">오류: ' + esc(error.message) + '</p>'; return; }
-      const rows = data || [];
-      svLastRows = rows; svLastKind = 'stu';
-      if (!rows.length) { rep.innerHTML = '<p class="note">응답이 없습니다.</p>'; return; }
-      const items = [['r_train', '훈련내용'], ['r_facility', '시설·환경'], ['r_teacher', '교·강사'], ['r_ops', '운영·소통'], ['r_overall', '전반']];
-      const avg = (k) => { const v = rows.map(r => r[k]).filter(x => x != null); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(2) : '-'; };
-      const byJob = {};
-      rows.forEach(r => { const j = r.job_key || '(미지정)'; (byJob[j] = byJob[j] || []).push(r.r_overall); });
-      const jobRows = Object.entries(byJob).map(([j, arr]) => { const v = arr.filter(x => x != null); return `<tr><td>${esc(j)}</td><td>${v.length}</td><td>${v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(2) : '-'}</td></tr>`; }).join('');
-      const comments = rows.filter(r => r.comment).map(r => `<li style="margin:4px 0">${esc(r.comment)} <span class="note">(${esc(r.job_key || '-')})</span></li>`).join('');
-      rep.innerHTML =
-        `<h2 style="margin-bottom:4px">만족도 집계 보고서</h2>` +
-        `<p class="note">${esc(sem || '전체 학기')} · 응답 ${rows.length}명 · 출력 ${new Date().toLocaleDateString('ko-KR')}</p>` +
-        `<table class="rep"><tr><th>항목</th>${items.map(i => `<th>${i[1]}</th>`).join('')}</tr>` +
-        `<tr><td>평균(5점)</td>${items.map(i => `<td><b>${avg(i[0])}</b></td>`).join('')}</tr></table>` +
-        `<h2 style="margin:18px 0 0;font-size:15px">직무별 전반 만족도</h2>` +
-        `<table class="rep"><tr><th>직무</th><th>응답</th><th>전반 평균</th></tr>${jobRows}</table>` +
-        (comments ? `<h2 style="margin:18px 0 6px;font-size:15px">개선 의견</h2><ul style="padding-left:18px;margin:0">${comments}</ul>` : '');
-    }
-    $('sv-refresh').addEventListener('click', svDispatch);
-    // [UX] 만족도 응답 CSV — 마지막으로 집계한 세그먼트의 원자료(보고서 재가공용)
-    $('sv-csv')?.addEventListener('click', () => {
-      if (!svLastRows.length) { alert('먼저 집계를 불러와주세요. (응답이 없으면 내보낼 것도 없어요)'); return; }
-      if (svLastKind === 'stu') dlCsv('학생만족도', ['학기', '직무', '훈련내용', '시설환경', '교강사', '운영소통', '전반', '의견'], svLastRows.map(r => [r.semester, r.job_key, r.r_train, r.r_facility, r.r_teacher, r.r_ops, r.r_overall, r.comment]));
-      else if (svLastKind === 'co') dlCsv('기업설문', ['회차', '기업', '응답(JSON)', '자유의견', '제출시각'], svLastRows.map(r => [r.round, r.company, JSON.stringify(r.answers || {}), r.comment, new Date(r.created_at).toLocaleString('ko-KR')]));
-      else dlCsv('행사설문', ['직무', '응답(JSON)', '의견', '제출시각'], svLastRows.map(r => [r.job_key, JSON.stringify(r.answers || {}), r.comment, new Date(r.created_at).toLocaleString('ko-KR')]));
-      logAction('CSV내보내기', '만족도(' + svLastKind + ') ' + svLastRows.length + '건');
-    });
-    $('sv-sem').addEventListener('change', svDispatch);
-    $('sv-print').addEventListener('click', () => window.print());
-
-    // ===== 행사 설문 (sql/16) — 문항 빌더 + 발행 목록 + 집계 =====
-    const SCALE5_OPTS = ['매우 만족', '만족', '보통', '불만족', '매우 불만족'];
-    let evPicker = null;
-    let evQs = [];   // 빌더 문항 상태 [{label, type, opts(줄바꿈 텍스트), etc, scale}]
-    function evNewQ(scale) { return { label: '', type: 'single', opts: scale ? SCALE5_OPTS.join('\n') : '', etc: false, scale: !!scale }; }
-    function evRenderQs() {
-      const box = $('ev-qs'); box.innerHTML = '';
-      evQs.forEach((q, i) => {
-        const d = document.createElement('div');
-        d.style.cssText = 'border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-top:8px;background:var(--surface-sunken)';
-        d.innerHTML =
-          `<div style="display:flex;gap:6px;align-items:center"><b style="flex-shrink:0">${i + 1}.</b>` +
-          `<input type="text" data-f="label" placeholder="문항 내용 (예: 행사 전반에 만족하셨나요?)" aria-label="문항 내용" style="flex:1;min-width:120px" />` +
-          `<button type="button" data-act="del" title="문항 삭제" style="padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-card);cursor:pointer">✕</button></div>` +
-          `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px">` +
-          `<label style="margin:0;display:flex;gap:4px;align-items:center;font-weight:600"><input type="radio" name="ev-t-${i}" value="single" ${q.type !== 'multi' ? 'checked' : ''}/> 하나만</label>` +
-          `<label style="margin:0;display:flex;gap:4px;align-items:center;font-weight:600"><input type="radio" name="ev-t-${i}" value="multi" ${q.type === 'multi' ? 'checked' : ''}/> 중복 선택</label>` +
-          `<label style="margin:0;display:flex;gap:4px;align-items:center;font-weight:600"><input type="checkbox" data-f="scale" ${q.scale ? 'checked' : ''}/> 5점 척도</label>` +
-          `<label style="margin:0;display:flex;gap:4px;align-items:center;font-weight:600"><input type="checkbox" data-f="etc" ${q.etc ? 'checked' : ''}/> 기타(직접입력)</label></div>` +
-          `<textarea data-f="opts" rows="3" placeholder="보기를 한 줄에 하나씩 입력" aria-label="보기 목록(한 줄에 하나)" style="margin-top:8px;width:100%"></textarea>`;
-        d.querySelector('[data-f="label"]').value = q.label;
-        d.querySelector('[data-f="opts"]').value = q.opts;
-        d.querySelector('[data-f="label"]').addEventListener('input', e => { q.label = e.target.value; });
-        d.querySelectorAll(`input[name="ev-t-${i}"]`).forEach(r => r.addEventListener('change', e => { q.type = e.target.value; }));
-        d.querySelector('[data-f="opts"]').addEventListener('input', e => {
-          q.opts = e.target.value;
-          if (q.scale) { q.scale = false; d.querySelector('[data-f="scale"]').checked = false; }   // 보기 수정 시 점수매핑 해제
-        });
-        d.querySelector('[data-f="scale"]').addEventListener('change', e => {
-          q.scale = e.target.checked;
-          if (q.scale) { q.opts = SCALE5_OPTS.join('\n'); q.type = 'single'; evRenderQs(); }
-        });
-        d.querySelector('[data-f="etc"]').addEventListener('change', e => { q.etc = e.target.checked; });
-        d.querySelector('[data-act="del"]').addEventListener('click', () => {
-          evQs.splice(i, 1); if (!evQs.length) evQs.push(evNewQ(true)); evRenderQs();
-        });
-        box.appendChild(d);
-      });
-    }
-    $('ev-addq').addEventListener('click', () => { evQs.push(evNewQ(false)); evRenderQs(); });
-    async function svEvLoadList() {
-      if (!evPicker) evPicker = buildPicker('ev-tgt', '전체 공개', '가입자 모두', { noPeople: true });
-      if (!evQs.length) { evQs = [evNewQ(true)]; evRenderQs(); }
-      const list = $('sv-ev-list');
-      const { data, error } = await supabase.from('surveys').select('id,title,open,created_at,questions').order('created_at', { ascending: false });
-      if (error) {
-        evSurveys = []; svFillSem();
-        list.innerHTML = tblMissing(error.message) ? featureOff('행사 설문(서버 설정 16 event_surveys) · ' + (error.message || '')) : '<p class="note">오류: ' + esc(error.message) + '</p>';
-        return;
-      }
-      evSurveys = data || []; svFillSem();
-      const counts = {};
-      try { const { data: ans } = await supabase.from('survey_answers').select('survey_id').limit(5000); (ans || []).forEach(a => { counts[a.survey_id] = (counts[a.survey_id] || 0) + 1; }); } catch (_) {}
-      list.innerHTML = '<p class="ph-card-title">발행한 설문</p>';
-      if (!evSurveys.length) list.innerHTML += '<p class="note">아직 만든 설문이 없어요 — 위에서 문항을 만들어 발행하세요.</p>';
-      evSurveys.forEach(s => {
-        const row = document.createElement('div');
-        row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px;flex-wrap:wrap';
-        row.innerHTML = `<div style="min-width:0"><b>${esc(s.title)}</b> ${s.open ? '<span class="mju-badge mju-badge--success">진행중</span>' : '<span class="mju-badge mju-badge--neutral">마감</span>'} <span class="note">문항 ${(s.questions || []).length} · 응답 ${counts[s.id] || 0} · ${new Date(s.created_at).toLocaleDateString('ko-KR')}</span></div>`;
-        const btns = document.createElement('div'); btns.style.cssText = 'display:flex;gap:6px';
-        const tg = document.createElement('button'); tg.type = 'button'; tg.textContent = s.open ? '마감' : '다시 열기';
-        tg.style.cssText = 'padding:4px 10px;font-size:12.5px;border:1px solid var(--line);border-radius:8px;background:var(--surface-card);cursor:pointer;white-space:nowrap';
-        tg.addEventListener('click', async () => {
-          tg.disabled = true;
-          if (await updRow('surveys', { open: !s.open }, s.id, $('ev-status'))) logAction(s.open ? '설문마감' : '설문재개', s.title);
-          svEvLoadList();
-        });
-        btns.appendChild(tg);
-        btns.appendChild(mkDelBtn('삭제', async () => {
-          const { data: del, error: derr } = await supabase.from('surveys').delete().eq('id', s.id).select('id');
-          if (derr) throw derr;
-          if (!del || !del.length) throw new Error('row-level security');
-          logAction('설문삭제', s.title); svEvLoadList();
-        }, '설문: ' + (s.title || '') + (counts[s.id] ? ` (응답 ${counts[s.id]}건 포함)` : '')));
-        row.appendChild(btns); list.appendChild(row);
-      });
-    }
-    $('ev-pub').addEventListener('click', async () => {
-      const title = $('ev-title').value.trim(), desc = $('ev-desc').value.trim();
-      if (!title) { setStatus($('ev-status'), '설문 제목을 입력하세요.', 'error'); return; }
-      const questions = [];
-      for (let i = 0; i < evQs.length; i++) {
-        const q = evQs[i];
-        const label = (q.label || '').trim();
-        const options = (q.opts || '').split('\n').map(s => s.trim()).filter(Boolean);
-        if (!label) { setStatus($('ev-status'), (i + 1) + '번 문항 내용을 입력하세요.', 'error'); return; }
-        if (options.length < 2) { setStatus($('ev-status'), (i + 1) + '번 문항의 보기를 2개 이상 입력하세요(한 줄에 하나).', 'error'); return; }
-        const qd = { key: 'q' + (i + 1), type: q.type === 'multi' ? 'multi' : 'single', label, options };
-        if (q.scale && options.length === 5) qd.score = [5, 4, 3, 2, 1];
-        if (q.etc) qd.etc = true;
-        questions.push(qd);
-      }
-      if (!evPicker || !evPicker.valid()) { setStatus($('ev-status'), '받는 대상을 선택하세요.', 'error'); return; }
-      const scope = evPicker.mode === 'all' ? 'all' : 'custom';
-      const value = evPicker.mode === 'all' ? null : evPicker.serial();
-      // 발행 확인 — 문항 전체를 응답자 화면 형태로 미리보기(발행 후엔 수정 불가라 마지막 점검 기회)
-      const prev = `<b>${esc(title)}</b>` +
-        (desc ? `<p class="note" style="margin:4px 0 0">${esc(desc)}</p>` : '') +
-        questions.map((qd, i) =>
-          `<p style="margin:10px 0 2px;font-weight:700">${i + 1}. ${esc(qd.label)}${qd.type === 'multi' ? ' <span class="note">(중복 선택)</span>' : ''}</p>` +
-          '<ul style="margin:0;padding-left:18px">' + qd.options.map(o => `<li>${esc(o)}</li>`).join('') + (qd.etc ? '<li>기타 (직접입력)</li>' : '') + '</ul>'
-        ).join('') +
-        `<p class="note" style="margin:10px 0 0">대상 ${esc(evPicker.label())}</p>`;
-      const pubGen = pubConfirm(prev, '발행하면 문항을 수정할 수 없어요(마감·삭제만 가능).' + ($('ev-push').checked ? ' 발행 즉시 푸시가 나갑니다.' : ''), async () => {
-        setStatus($('ev-status'), '발행 중...', 'info');
-        const { error } = await supabase.from('surveys').insert({ title, description: desc || null, target_scope: scope, target_value: value, questions, open: true });
-        if (error) { setStatus($('ev-status'), tblMissing(error.message) ? '행사 설문 기능이 아직 준비되지 않았어요 — 시스템 담당자에게 서버 설정(16 event_surveys) 적용을 요청해주세요.' : '오류: ' + (error.message || error), 'error'); return; }
-        let pushFail = false;
-        if ($('ev-push').checked) { try { await pushAsNotice(evPicker, '[설문] ' + title, '새 설문이 열렸어요. 앱 만족도 조사에서 참여해주세요.'); } catch (_) { pushFail = true; } }
-        logAction('설문발행', title);
-        setStatus($('ev-status'), (pushFail ? '설문은 발행됐어요.' + PUSH_FAIL_MSG : '발행했습니다.') + ' 발행 후에는 문항 수정이 안 돼요(마감·삭제만 가능).', pushFail ? 'error' : 'ok');
-        offerNotice($('ev-status'), { type: '설문', label: title }, '[설문] ' + title, '새 설문이 열렸어요. 참여 부탁드려요.', evPicker.mode === 'people');
-        $('ev-title').value = ''; $('ev-desc').value = ''; evQs = []; evPicker.reset(); svEvLoadList();
-      });
-      evPicker.count().then(n => { if (pubGen === _pubGen) $('pub-count').textContent = `예상 대상 ${n}명`; }).catch(() => { if (pubGen === _pubGen) $('pub-count').textContent = ''; });
-    });
-    async function svEventLoad() {
-      const rep = $('sv-report'), raw = $('sv-raw');
-      const id = $('sv-sem').value;
-      const def = evSurveys.find(s => s.id === id);
-      if (!def) { rep.innerHTML = '<p class="note">집계할 설문을 선택하세요. (행사 설문이 없으면 먼저 발행하세요)</p>'; raw.style.display = 'none'; return; }
-      const { data, error } = await supabase.from('survey_answers').select('id,answers,comment,job_key,created_at').eq('survey_id', id).order('created_at', { ascending: false });
-      if (error) { rep.innerHTML = tblMissing(error.message) ? featureOff('행사 설문 집계(서버 설정 16 event_surveys) · ' + (error.message || '')) : '<p class="note">오류: ' + esc(error.message) + '</p>'; raw.style.display = 'none'; return; }
-      const rows = data || [];
-      svLastRows = rows; svLastKind = 'event';
-      if (!rows.length) { rep.innerHTML = '<p class="note">응답이 없습니다.</p>'; raw.style.display = 'none'; return; }
-      let html = `<h2 style="margin-bottom:4px">${esc(def.title)} 집계</h2>` +
-        `<p class="note">응답 ${rows.length}건 · 출력 ${new Date().toLocaleDateString('ko-KR')}</p>`;
-      const byJob = {};
-      rows.forEach(r => { const j = r.job_key || '(미지정)'; byJob[j] = (byJob[j] || 0) + 1; });
-      html += `<h2 style="margin:14px 0 0;font-size:15px">직무별 응답</h2><table class="rep"><tr><th>직무</th><th>응답</th></tr>` +
-        Object.entries(byJob).map(([j, n]) => `<tr><td style="text-align:left">${esc(j)}</td><td>${n}</td></tr>`).join('') + `</table>`;
-      html += svRenderAgg(def.questions || [], rows, 1, r => r.job_key);
-      const comments = rows.filter(r => r.comment).map(r => `<li style="margin:4px 0">${esc(r.comment)} <span class="note">(${esc(r.job_key || '-')})</span></li>`).join('');
-      if (comments) html += `<h2 style="margin:18px 0 6px;font-size:15px">의견</h2><ul style="padding-left:18px;margin:0">${comments}</ul>`;
-      rep.innerHTML = html;
-      raw.style.display = 'block';
-      // [UX] 정식 제출 응답 — '테스트 정리용' 오신호 제거, 기본 접힘으로 보고 흐름에서 삭제 버튼 숨김
-      raw.innerHTML = '<details><summary class="ph-card-title" style="cursor:pointer">응답 원자료 관리 <span class="note">— 정식 제출 응답입니다. 삭제하면 집계 수치가 바뀝니다</span></summary><div class="raw-list"></div></details>';
-      rows.forEach(r => {
-        const row = document.createElement('div'); row.style.cssText = 'padding:8px 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px';
-        row.innerHTML = `<div style="min-width:0"><b>${esc(r.job_key || '(직무 미지정)')}</b> <span class="note">${new Date(r.created_at).toLocaleString('ko-KR')}</span></div>`;
-        row.appendChild(mkDelBtn('삭제', async () => {
-          const { data: del, error: derr } = await supabase.from('survey_answers').delete().eq('id', r.id).select('id');
-          if (derr) throw derr;
-          if (!del || !del.length) throw new Error('row-level security');
-          logAction('설문응답삭제', def.title); svEventLoad();
-        }, (r.job_key || '직무 미지정') + ' 응답 1건 — 정식 응답이라 삭제하면 집계 수치가 바뀝니다'));
-        (raw.querySelector('.raw-list') || raw).appendChild(row);
-      });
-    }
-
     // ===== 운영 요약(대시보드) =====
     // 지표 카드 → 해당 탭으로 (보고 끝나는 대시보드가 아니라 행동으로 이어지게)
     document.querySelectorAll('.stat-cell[data-go]').forEach(c => c.addEventListener('click', () => { location.hash = c.dataset.go; }));
@@ -3094,8 +2543,6 @@ document.getElementById('out').innerHTML = h;
         setStatus(st, '요약 지표를 아직 쓸 수 없어요 — 시스템 담당자에게 서버 설정(R9 admin_stats) 적용을 요청해주세요.', 'error');
       } else if (data) {
         $('d-matched').textContent = (data.students_matched ?? '?') + ' / ' + (data.students_total ?? '?');
-        $('d-consult').textContent = data.consult_open ?? '?';
-        setDashCnt('consult', data.consult_open);
       }
       // 마감 임박(D-3) — 확인할 화면이 없는 tasks 대신, 카드 클릭이 향하는 일정 탭의 '마감' 일정으로 계산(소스=화면 일치)
       try {
@@ -3372,10 +2819,9 @@ document.getElementById('out').innerHTML = h;
       });
     }
 
-    // ===== 학습기업 진행단계 + 기업 코드 =====
-    let coStageMap = {}, coCodeMap = {}, stagesReady = false, coCodesReady = false;
-    let stCos = [], stHrdMap = {}, stSort = { key: 'company', dir: 1 };   // 기업 탭 검색·정렬·HRD담당자 결합
-    let ciMap = {}, ciReady = false, ciCompany = null, cnCompany = null;   // 기업 정보·기업 공지 모달 상태
+    // ===== 기업 코드 · 기업 정보 =====
+    let coCodeMap = {}, coCodesReady = false;
+    let ciMap = {}, ciReady = false, ciCompany = null;   // 기업 정보 모달 상태
     function openCiModal(co) {
       ciCompany = co;
       $('ci-title').textContent = co + ' — 기업 정보';
@@ -3402,31 +2848,7 @@ document.getElementById('out').innerHTML = h;
       ciMap[ciCompany] = row; ciReady = true;
       logAction('기업정보저장', ciCompany);
       setStatus($('ci-status'), '저장했습니다 — 해당 기업의 내 학습기업 화면에 표시돼요.', 'ok');
-    });
-    function openCnModal(co) {
-      cnCompany = co;
-      $('cn-title').textContent = co + ' — 기업 공지';
-      $('cn-ntitle').value = ''; $('cn-body').value = '';
-      setStatus($('cn-status'), '', 'info');
-      openModal('cn-veil');
-    }
-    $('cn-cancel').addEventListener('click', () => { closeModal('cn-veil'); });
-    $('cn-veil').addEventListener('click', e => { if (e.target === $('cn-veil')) closeModal('cn-veil'); });
-    $('cnm-send').addEventListener('click', async () => {
-      if (!cnCompany) return;
-      const title = $('cn-ntitle').value.trim(), body = $('cnm-body').value.trim();
-      if (!title || !body) { setStatus($('cnm-status'), '제목·내용을 입력하세요.', 'error'); return; }
-      $('cnm-send').disabled = true; setStatus($('cnm-status'), '발행 중...', 'info');
-      const { error, cancelled } = await insertNotice({
-        title, body, target_scope: 'custom',
-        target_value: JSON.stringify({ targets: [], jobs: [], companies: [cnCompany], types: [], managers: [] }),
-        published: true, created_by: null
-      });
-      $('cnm-send').disabled = false;
-      if (cancelled) { setStatus($('cnm-status'), '발행하지 않았어요 — 같은 공지가 이미 나갔습니다.', 'info'); return; }
-      if (error) { setStatus($('cnm-status'), '오류: ' + (error.message || error), 'error'); return; }
-      kickPush(); logAction('기업공지', cnCompany + ' · ' + title); nLoad();
-      setStatus($('cnm-status'), '발행했습니다 — 해당 기업 구성원에게 푸시가 나갑니다.', 'ok');
+      if (cwData) cwDrawCodes();
     });
     async function issueCoCode(company) {
       // [2단계] center 서버 주입 발급 — issue_company_code RPC. 미적용/오류면 기존 upsert 폴백.
@@ -3442,13 +2864,9 @@ document.getElementById('out').innerHTML = h;
       }
       throw new Error('코드 생성 충돌');
     }
-    async function stLoad() {
-      stCos = await loadCompanies();
-      coStageMap = {}; coCodeMap = {}; stagesReady = false; coCodesReady = false;
-      try {
-        const { data, error } = await supabase.from('company_stages').select('company,stage_key,memo');
-        if (!error) { stagesReady = true; (data || []).forEach(r => { coStageMap[r.company] = r; }); }
-      } catch (_) {}
+    // (12/7 사용자 정리) 숨어 있던 '기업 관리' 탭(진행단계 표)을 지우고, 코드·기업 정보 읽기만 남김. 기업 정보 편집은 기업 › 초대코드 줄의 [정보]
+    async function coInfoLoad() {
+      coCodeMap = {}; coCodesReady = false;
       try {
         const { data, error } = await supabase.from('company_codes').select('company,code,active');
         if (!error) { coCodesReady = true; (data || []).forEach(r => { if (r.active) coCodeMap[r.company] = r.code; }); }
@@ -3458,119 +2876,8 @@ document.getElementById('out').innerHTML = h;
         const { data, error } = await supabase.from('company_info').select('company,beacon,commute,schedule,extra');
         if (!error) { ciReady = true; (data || []).forEach(r => { ciMap[r.company] = r; }); }
       } catch (_) {}
-      // [기업담당자 결합] company_contacts(HRD담당자)에서 회사별 담당자명·인원 — 검색·정렬·표시에 사용
-      stHrdMap = {};
-      try {
-        const { data } = await supabase.from('company_contacts').select('company,name,manager');
-        (data || []).forEach(r => { const k = normCo(r.company); if (!stHrdMap[k]) stHrdMap[k] = { name: r.name || '', mgr: r.manager || '', n: 0 }; stHrdMap[k].n++; if (!stHrdMap[k].mgr && r.manager) stHrdMap[k].mgr = r.manager; });
-      } catch (_) {}
-      stRender();
+      if (cwData) cwDrawCodes();
     }
-    function stLabel(co) { const S = window.COMPANY_STAGES || []; return (S.find(s => s.key === (coStageMap[co] || {}).stage_key) || {}).label || ''; }
-    function stMgr(co) { return (stHrdMap[normCo(co)] || {}).mgr || ''; }
-    function stFiltered() {
-      const q = (($('st-search') && $('st-search').value) || '').trim().toLowerCase();
-      const list = stCos.filter(co => !q || [co, stLabel(co), stMgr(co)].some(x => (x || '').toLowerCase().includes(q)));
-      const k = stSort.key, dir = stSort.dir;
-      const kv = co => k === 'stage' ? stLabel(co) : k === 'mgr' ? stMgr(co) : co;
-      list.sort((a, b) => { const va = kv(a) || '', vb = kv(b) || ''; return va < vb ? -dir : va > vb ? dir : 0; });
-      return list;
-    }
-    function stRender() {
-      const el = $('st-list');
-      if (!stagesReady) { el.innerHTML = '<p class="note">진행단계 기능이 아직 준비되지 않았어요 — 시스템 담당자에게 서버 설정(04 stages) 적용을 요청해주세요.' + (coCodesReady ? '' : ' (기업 코드는 설정 02)') + '</p>'; return; }
-      const STAGES = window.COMPANY_STAGES || [];
-      const arrow = key => stSort.key === key ? (stSort.dir < 0 ? ' ▼' : ' ▲') : '';
-      el.innerHTML = '<div class="mtbl-wrap"><table class="mtbl"><thead><tr>'
-        + `<th data-k="company">기업${arrow('company')}</th>`
-        + `<th data-k="stage">진행단계${arrow('stage')}</th>`
-        + `<th data-k="mgr">담당직원${arrow('mgr')}</th>`
-        + '<th class="nosort">안내 메모</th><th class="nosort">알림</th><th class="nosort">저장</th><th class="nosort">코드·정보·공지</th></tr></thead><tbody></tbody></table></div>';
-      const stBody = el.querySelector('tbody');
-      el.querySelectorAll('th[data-k]').forEach(th => {
-        th.tabIndex = 0;   // 키보드로도 정렬 가능하게
-        th.setAttribute('aria-sort', stSort.key === th.dataset.k ? (stSort.dir < 0 ? 'descending' : 'ascending') : 'none');
-        const sort = () => { const k = th.dataset.k; if (stSort.key === k) stSort.dir = -stSort.dir; else stSort = { key: k, dir: 1 }; stRender(); };
-        th.addEventListener('click', sort);
-        th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sort(); } });
-      });
-      const list = stFiltered();
-      if (!list.length) { stBody.innerHTML = '<tr><td colspan="7" style="color:var(--text-muted)">기업이 없어요.</td></tr>'; return; }
-      const mkTd = (...kids) => { const d = document.createElement('td'); kids.forEach(k => d.appendChild(k)); return d; };
-      list.forEach(co => {
-        const cur = coStageMap[co] || { stage_key: 'apply', memo: '' };
-        const row = document.createElement('tr');
-        const nm = document.createElement('b'); nm.textContent = co; nm.style.cssText = 'font-size:13.5px';
-        const sel = document.createElement('select'); sel.className = 'ph-select'; sel.style.cssText = 'width:170px;height:38px;font-size:13px';
-        STAGES.forEach(s => { const o = document.createElement('option'); o.value = s.key; o.textContent = s.label; if (s.key === cur.stage_key) o.selected = true; sel.appendChild(o); });
-        const memo = document.createElement('input'); memo.type = 'text'; memo.placeholder = '안내 메모 (예: 이수증 회신 마감 6/20)'; memo.value = cur.memo || '';
-        memo.style.cssText = 'padding:8px 10px;font-size:13px;border-radius:9px';
-        const ntf = document.createElement('label'); ntf.style.cssText = 'display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;margin:0';
-        ntf.innerHTML = '<input type="checkbox" style="width:16px;height:16px"> 알림';
-        const save = document.createElement('button'); save.className = 'mju-btn mju-btn--sm'; save.textContent = '저장';
-        save.addEventListener('click', async () => {
-          save.disabled = true;
-          const { error } = await supabase.from('company_stages').upsert({ company: co, stage_key: sel.value, memo: memo.value.trim() || null, updated_at: new Date().toISOString() });
-          let pushFail = false;
-          if (!error && ntf.querySelector('input').checked) {
-            const label = (STAGES.find(s => s.key === sel.value) || {}).label || sel.value;
-            try {
-              const { error: pe, cancelled } = await insertNotice({
-                title: '[진행 안내] ' + label,
-                body: '「' + co + '」 진행단계가 \'' + label + '\'(으)로 업데이트됐어요.' + (memo.value.trim() ? ' — ' + memo.value.trim() : '') + ' 앱 홈에서 확인하세요.',
-                target_scope: 'custom', target_value: JSON.stringify({ targets: [], jobs: [], companies: [co], types: [], managers: [] }),
-                published: true, created_by: null
-              });
-              if (pe) throw pe;
-              if (!cancelled) kickPush();
-            } catch (_) { pushFail = true; }
-          }
-          save.disabled = false;
-          setStatus($('st-status'), error ? '오류: ' + error.message
-            : '' + co + ' 저장' + (pushFail ? '.' + PUSH_FAIL_MSG : (ntf.querySelector('input').checked ? ' + 알림 발행' : '')), (error || pushFail) ? 'error' : 'ok');
-          if (!error) logAction('단계변경', co + ' → ' + sel.value);
-        });
-        // [UX] 단계 변경 즉시 자동 저장(알림 발행은 제외) — 좁은 화면에서 [저장]이 가로 스크롤 뒤에 숨어 변경이 유실되는 사고 방지
-        sel.addEventListener('change', async () => {
-          const { error } = await supabase.from('company_stages').upsert({ company: co, stage_key: sel.value, memo: memo.value.trim() || null, updated_at: new Date().toISOString() });
-          if (error) { setStatus($('st-status'), '자동 저장 실패: ' + error.message + ' — [저장] 버튼으로 다시 시도해주세요.', 'error'); return; }
-          logAction('단계변경', co + ' → ' + sel.value);
-          setStatus($('st-status'), '' + co + ' 단계 자동 저장됨 (기업에 알림을 보내려면 [알림] 체크 후 [저장])', 'ok');
-        });
-        const hrdInfo = stHrdMap[normCo(co)];
-        const hrdTd = document.createElement('td');
-        hrdTd.innerHTML = (hrdInfo && hrdInfo.mgr) ? esc(hrdInfo.mgr) : '<span class="note">-</span>';
-        row.appendChild(mkTd(nm)); row.appendChild(mkTd(sel)); row.appendChild(hrdTd); row.appendChild(mkTd(memo)); row.appendChild(mkTd(ntf)); row.appendChild(mkTd(save));
-        const actTd = document.createElement('td'); actTd.style.cssText = 'white-space:normal';
-        const actWrap = document.createElement('div'); actWrap.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap'; actTd.appendChild(actWrap);
-        const codeBtn = document.createElement('button'); codeBtn.type = 'button'; codeBtn.className = 'phone-btn';
-        const drawCo = (label, ic) => { codeBtn.innerHTML = `<i data-lucide="${ic}"></i>${label}`; if (window.lucide) window.lucide.createIcons(); };
-        if (!coCodesReady) { codeBtn.style.display = 'none'; }
-        else if (coCodeMap[co]) {
-          drawCo(coCodeMap[co], 'copy');
-          codeBtn.addEventListener('click', () => { navigator.clipboard?.writeText(coCodeMap[co]).then(() => { drawCo('복사됨', 'check'); setTimeout(() => drawCo(coCodeMap[co], 'copy'), 1200); }); });
-        } else {
-          drawCo('코드 발급', 'key-round');
-          codeBtn.addEventListener('click', async () => {
-            try { const code = await issueCoCode(co); drawCo(code, 'copy'); logAction('기업코드발급', co); }
-            catch (err) { setStatus($('st-status'), '코드 발급 오류: ' + (err.message || err), 'error'); }
-          });
-        }
-        actWrap.appendChild(codeBtn);
-        const infoBtn = document.createElement('button'); infoBtn.type = 'button'; infoBtn.className = 'phone-btn';
-        infoBtn.innerHTML = `<i data-lucide="info"></i>정보${ciMap[co] ? '' : ' 입력'}`;
-        infoBtn.addEventListener('click', () => openCiModal(co));
-        actWrap.appendChild(infoBtn);
-        const noticeBtn = document.createElement('button'); noticeBtn.type = 'button'; noticeBtn.className = 'phone-btn';
-        noticeBtn.innerHTML = '<i data-lucide="megaphone"></i>공지';
-        noticeBtn.addEventListener('click', () => openCnModal(co));
-        actWrap.appendChild(noticeBtn);
-        row.appendChild(actTd);
-        stBody.appendChild(row);
-      });
-      if (window.lucide) window.lucide.createIcons();
-    }
-    $('st-search')?.addEventListener('input', () => stRender());
 
     // ===== 인증 =====
     // [5단계] 명단 일괄등록(CSV) — center_id 는 서버(bulk RPC)가 주입. 머리글(한글) → 컬럼 매핑.
@@ -3729,13 +3036,13 @@ document.getElementById('out').innerHTML = h;
       $('ac-add').disabled = false;
       setStatus($('ac-status'), '' + name + ' 추가됨' + codeMsg + ' (담당자는 코드로 가입)', 'ok');
       $('ac-name').value = ''; $('ac-mgr').value = ''; $('ac-phone').value = ''; $('ac-email').value = '';
-      stLoad();   // 기업 관리 탭에 바로 반영
+      coInfoLoad();   // 기업 코드·정보 다시 읽기
     });
 
     // ===== [디자인 재정리] 오늘 머리 — '오늘 처리할 일 N건' = 모자란 학생 + 휴가·출장 + 미답변 상담 + 3일 안 마감 =====
     //   (10/23) '알림 못 받는 학생'은 오늘 할 일이 아니라 앱 세팅 과제라 큰 숫자에서 뺌(84명이 더해져 매일 90건대로 보이던 것)
-    const dashCnt = { short: null, absence: null, consult: null, chat: null, push: null, due: null, field: null, uv: null };
-    const HERO_KEYS = ['short', 'absence', 'consult', 'chat', 'due', 'field', 'uv'];   // (11/30) field = 평가·면담 3일 안 마감(안 받음), uv = 가입 도움 요청   // (10/27) chat = 대화방 안 읽은 학생 글
+    const dashCnt = { short: null, absence: null, chat: null, push: null, due: null, field: null, uv: null };
+    const HERO_KEYS = ['short', 'absence', 'chat', 'due', 'field', 'uv'];   // (11/30) field = 평가·면담 3일 안 마감(안 받음), uv = 가입 도움 요청   // (10/27) chat = 대화방 안 읽은 학생 글
     // (10/23 사용자 '나만 쓰는 게 아니니') 오늘 탭 '내 학생/전체' 칩 없앰 — 모자란 학생·알림 못 받는 학생·휴가·출장 모두 전체
     const dashScope = 'all';
     function renderHero() {
@@ -3746,9 +3053,8 @@ document.getElementById('out').innerHTML = h;
       setTabCnt('dash', vals.reduce((s, v) => s + (v || 0), 0));   // (10/27) '오늘' 메뉴 숫자 = 큰 숫자(전엔 휴가·출장만)
       const sec = (id, n, nid, unit) => { const el = $(id); if (!el) return; el.hidden = !n; if (nid) $(nid).textContent = n ? n + unit : ''; };
       // (10/27) 답할 글 — 상담 미답변·대화방 새 글을 한 칸에 줄로
-      const cl = dashCnt.consult || 0, ch = dashCnt.chat || 0;
-      sec('d-consult-sec', cl + ch, 'd-consult-n', '건');
-      $('d-cl-row').hidden = !cl; $('d-cl-txt').textContent = cl ? `답하지 않은 상담 ${cl}건` : '';
+      const ch = dashCnt.chat || 0;
+      sec('d-consult-sec', ch, 'd-consult-n', '건');
       $('d-chat-row').hidden = !ch; $('d-chat-txt').textContent = ch ? `대화방에 학생이 쓴 새 글 ${ch}건` : '';
       sec('d-push-sec', dashCnt.push, null, '명');   // 명 수는 dashPushLoad 가 범위에 맞춰 씀
       sec('d-due-sec', dashCnt.due, 'd-due-n', '건');
@@ -3757,7 +3063,7 @@ document.getElementById('out').innerHTML = h;
       const quiet = [];
       if (dashCnt.short === 0) quiet.push('모자란 학생 없음');
       if (dashCnt.absence === 0) quiet.push('휴가·출장 체크 없음');
-      if (dashCnt.consult === 0 && dashCnt.chat === 0) quiet.push('답할 글 없음');
+      if (dashCnt.chat === 0) quiet.push('답할 글 없음');
       if (dashCnt.due === 0) quiet.push('일정 마감 없음');
       if (dashCnt.field === 0) quiet.push('평가·면담 마감 없음');
       if (dashCnt.uv === 0) quiet.push('가입 도움 요청 없음');
@@ -3814,7 +3120,6 @@ document.getElementById('out').innerHTML = h;
         $('d-push-n').textContent = list.length + '명';
       } catch (_) {}
     }
-    $('d-consult-go').addEventListener('click', () => { location.hash = 'consult'; });
     $('d-chat-go').addEventListener('click', () => { location.hash = 'chat'; });
     $('d-due-go').addEventListener('click', () => { location.hash = 'calendar'; });
     $('d-field-go').addEventListener('click', () => { location.hash = 'cotasks'; });
@@ -4428,77 +3733,23 @@ document.getElementById('out').innerHTML = h;
     }
     $('cw-month').addEventListener('change', () => cwLoad());
     $('cw-mgr').addEventListener('change', () => { cwScope = $('cw-mgr').value ? 'm:' + $('cw-mgr').value : 'all'; try { localStorage.setItem('adm_cw_scope', cwScope); } catch (_) {} cwLoad(); });
-    // ===== (10/23, sql/83) 기업에 알림 보내기 — 학습일지·출석 확인 요청 / 전담인력수당 신청 =====
-    //   기업 목록 = 지금 보이는 기업(선생님별 보기 따름). 기본 선택: 학습일지 = 전부, 수당 = 그 달 '미신청'.
-    let cnKind = 'diary', cnDev = null, cnSign = null, cnSeen = null, cnSel = null;   // cnSign: (sql/84) 기업 키 → { n: 가입 건수, last: 마지막 가입 } / cnSeen: (sql/87) 기업 키 → 마지막 앱 사용
-    // (10/26, sql/87) 마지막 앱 사용 — 알림 켠 기기가 앱을 열 때 하루 1회 등록을 새로 고친 시각. 7일 넘으면 경고색(안 열었거나 지웠을 수 있음)
+    // ===== 기업 가입 현황(sql/84) — 기업·초대코드 줄의 '가입 n명'. (12/7 사용자 정리) 기업에 알림 보내기·알림 켬 표시는 뺌(9곳 중 0곳이 알림을 켬) =====
+    // (10/26, sql/87) 마지막 앱 사용 표시 — 대화방 참여자·명단에서 씀. 7일 넘으면 경고색
     const seenAgo = ts => {
       if (!ts) return '';
       const d = Math.floor((new Date(ymdLocal(0)) - new Date(new Date(ts).toLocaleDateString('sv-SE'))) / 86400000);
       const t = d <= 0 ? '오늘' : d === 1 ? '어제' : `${d}일 전`;
       return `<span class="${d >= 7 ? 'cn-old' : ''}" title="${esc(new Date(ts).toLocaleString('ko-KR'))}">마지막 사용 ${t}</span>`;
     };
-    const cnText = (kind, ym) => kind === 'diary'
-      ? [`${moOf(ym)} 학습일지·출석 확인 요청`, `${moOf(ym)}분 학습근로자 학습일지(학습활동서)와 출석 확인을 눌러 주세요. 문의는 센터 담당 선생님께 해 주세요.`]
-      : [`${moOf(ym)}분 전담인력활동수당 신청 안내`, `${moOf(ym)}분 전담인력활동수당을 신청해 주세요. 일학습병행 행정지원시스템(기업 로그인) › 비용관리(전담자) › 전담인력활동수당 신청`];
+    let cnSign = null, cnSignTried = false;
     async function cnLoad() {
-      if (!$('cn-month').value) $('cn-month').value = ymPlus(ymdLocal(0).slice(0, 7), -1);   // 보통 월초에 지난달분
-      if (!cnDev) {
+      if (cnSignTried) return; cnSignTried = true;
+      try {
         const { data, error } = await supabase.rpc('admin_company_push_status');
-        cnDev = {};
-        if (!error && data && data.ok) {
-          (data.rows || []).forEach(r => { cnDev[r.key] = r.devices; });
-          // sql/84 적용 전이면 signups 가 없음 → 가입 표시는 안 함
-          if ((data.rows || []).some(r => 'signups' in r)) { cnSign = {}; data.rows.forEach(r => { cnSign[r.key] = { n: r.signups || 0, last: r.last_signup }; }); }
-          if ((data.rows || []).some(r => 'last_seen' in r)) { cnSeen = {}; data.rows.forEach(r => { cnSeen[r.key] = r.last_seen; }); }   // sql/87 적용 전이면 없음
-        }
-        else $('cn-status').textContent = 'sql/83 적용 전이라 알림 켠 기기 수를 못 읽었어요.';
-        cwDrawCodes();   // 기업·초대코드 줄에 가입·알림 붙이기(cwLoad 첫 그림은 상태 읽기 전)
-      }
-      cnSel = null; cnDraw(true);
+        if (!error && data && data.ok && (data.rows || []).some(r => 'signups' in r)) { cnSign = {}; data.rows.forEach(r => { cnSign[r.key] = { n: r.signups || 0, last: r.last_signup }; }); }
+      } catch (_) {}
+      if (cwData) cwDrawCodes();
     }
-    function cnDraw(resetText) {
-      if (!cwData) return;
-      const ym = $('cn-month').value, { cos, allow } = cwData;
-      const st = {}; (allow || []).forEach(a => { if (String(a.period).slice(0, 7) === ym) st[a.company_key] = a.state; });
-      document.querySelectorAll('#cn-kind .chip').forEach(b => b.classList.toggle('on', b.dataset.v === cnKind));
-      if (!cnSel) cnSel = new Set(cos.filter(c => cnKind === 'diary' || st[c.key] === '미신청').map(c => c.key));
-      $('cn-list').innerHTML = cos.length ? cos.map(c => {
-        const d = (cnDev || {})[c.key], code = cwData.codes[c.key];
-        const dev = !code || !code.active ? '<span class="cn-off">코드 없음</span>' : d ? `알림 켬 ${d}대` : '<span class="cn-off">알림 안 켬</span>';
-        const al = cnKind === 'allowance' ? ` · ${esc(st[c.key] || '확인 전')}` : '';
-        return `<label class="cn-row"><input type="checkbox" value="${esc(c.key)}"${cnSel.has(c.key) ? ' checked' : ''} /><span class="cw-co">${esc(c.label)}</span><span class="note">${dev}${al}</span></label>`;
-      }).join('') : '<p class="note">보이는 기업이 없어요.</p>';
-      $('cn-list').querySelectorAll('input').forEach(i => i.addEventListener('change', () => { if (i.checked) cnSel.add(i.value); else cnSel.delete(i.value); cnSum(); }));
-      if (resetText) { const [t, b] = cnText(cnKind, ym); $('cn-title').value = t; $('cn-body').value = b; }
-      cnSum();
-    }
-    function cnSum() {
-      const keys = [...cnSel], on = keys.filter(k => (cnDev || {})[k] > 0).length;
-      $('cn-n').textContent = cwData ? `알림 켠 기업 ${cwData.cos.filter(c => (cnDev || {})[c.key] > 0).length} / ${cwData.cos.length}곳` : '';
-      $('cn-sum').textContent = keys.length ? `고른 기업 ${keys.length}곳 중 알림 받는 곳 ${on}곳` : '고른 기업이 없어요';
-      $('cn-send').disabled = !on;
-    }
-    document.querySelectorAll('#cn-kind .chip').forEach(b => b.addEventListener('click', () => { cnKind = b.dataset.v; cnSel = null; cnDraw(true); }));
-    $('cn-month').addEventListener('change', () => { cnSel = null; cnDraw(true); });
-    $('cn-all').addEventListener('click', () => { if (!cwData) return; cnSel = new Set(cwData.cos.map(c => c.key)); cnDraw(false); });
-    $('cn-none').addEventListener('click', () => { cnSel = new Set(); cnDraw(false); });
-    $('cn-send').addEventListener('click', async () => {
-      const keys = [...cnSel], on = keys.filter(k => (cnDev || {})[k] > 0).length;
-      const title = $('cn-title').value.trim(), body = $('cn-body').value.trim();
-      if (!on || !title || !body) return;
-      if (!confirm(`기업 ${on}곳에 이 알림을 보낼까요?\n\n${title}\n${body}`)) return;
-      $('cn-send').disabled = true; setStatus($('cn-status'), '보내는 중…', 'info');
-      const { data, error } = await supabase.rpc('admin_company_nudge', { p_kind: cnKind, p_keys: keys, p_title: title, p_body: body });
-      $('cn-send').disabled = false;
-      if (error || !data || !data.ok) {
-        const why = data && data.reason === 'recent' ? '같은 알림을 10분 안에 이미 보냈어요.' : data && data.reason === 'length' ? '제목은 80자, 내용은 1000자까지예요.' : '보내지 못했어요.' + (error ? ' (' + error.message + ')' : '');
-        setStatus($('cn-status'), why, 'error'); return;
-      }
-      setStatus($('cn-status'), `보냈어요 — 기업 ${data.sent}곳.` + ((data.no_device || []).length ? ` 알림 안 켠 곳: ${data.no_device.join(', ')}` : '') + ` 알림은 ${PUSH_ETA} 가요.`, 'success');
-      kickPush();
-      logAction(cnKind === 'diary' ? '기업 학습일지·출석 알림' : '기업 전담인력수당 알림', `${on}곳 · ${title}`);
-    });
 
     // 기업의 담당 선생님 — 학생 많은 순
     const coMgrs = c => Object.entries(c.mgrs || {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko')).map(x => x[0]);
@@ -4509,16 +3760,13 @@ document.getElementById('out').innerHTML = h;
       // (10/23) [안내 복사] 뺌 — 사용자 "필요없을 거 같아"
       const n = cos.filter(c => codes[c.key] && codes[c.key].active).length;
       // (10/26, sql/84) 가입·알림 — 가입 = 기업 가입 건수(이름이 기업명이라 사람 수 아님), 알림 = 기업 코드로 알림 켠 기기
-      const sg = k => (cnSign || {})[k] || { n: 0 }, dv = k => (cnDev || {})[k] || 0;
+      const sg = k => (cnSign || {})[k] || { n: 0 };
       const head = [`코드 ${n}`];
       if (cnSign) head.push(`가입 ${cos.filter(c => sg(c.key).n > 0).length}`);
-      if (cnDev) head.push(`알림 ${cos.filter(c => dv(c.key) > 0).length}`);
       $('cw-code-n').textContent = cos.length ? `${head.join(' · ')} / ${cos.length}곳` : '';
       const st = c => {
         const a = [];
         if (cnSign) { const s = sg(c.key); a.push(s.n ? `<span title="마지막 가입 ${esc(String(s.last || '').slice(0, 10))} · 다시 가입도 한 건으로 셈">가입 ${s.n}명</span>` : '<span class="cn-off">미가입</span>'); }
-        if (cnDev) a.push(dv(c.key) ? `알림 ${dv(c.key)}대` : '<span class="cn-off">알림 안 켬</span>');
-        if (cnSeen && dv(c.key) && cnSeen[c.key]) a.push(seenAgo(cnSeen[c.key]));
         return a.length ? `<span class="cw-st">${a.join(' · ')}</span>` : '';
       };
       // (10/23) 담당 선생님별로 묶음 — 기업은 학생이 가장 많은 선생님 아래, 같이 맡은 선생님은 줄에 표시. 내 묶음이 맨 위
@@ -4529,7 +3777,8 @@ document.getElementById('out').innerHTML = h;
         const k = codes[c.key], ms = coMgrs(c), nst = Object.values(c.mgrs || {}).reduce((x, y) => x + y, 0);
         return `<div class="cw-code"><span class="cw-co">${esc(c.label)}</span><span class="cw-who">학생 ${nst}명${ms.length > 1 ? ` · 같이 ${esc(ms.slice(1).join(', '))}` : ''}</span>` + st(c) +
           (k && k.active ? `<code>${esc(k.code)}</code><button type="button" class="phone-btn" data-copy="${esc(k.code)}">코드 복사</button>` +
-              `<button type="button" class="phone-btn" data-preview="${esc(k.company)}" title="이 기업 담당자가 앱에서 보는 화면을 새 탭에 보기 전용으로 열어요">화면 보기</button>`
+              `<button type="button" class="phone-btn" data-preview="${esc(k.company)}" title="이 기업 담당자가 앱에서 보는 화면을 새 탭에 보기 전용으로 열어요">화면 보기</button>` +
+              `<button type="button" class="phone-btn" data-ci="${esc(k.company)}" title="내 학습기업 › 회사·학습 안내에 보이는 정보">정보${ciMap[k.company] ? '' : ' 입력'}</button>`
             : `<span class="note">${k ? '꺼진 코드' : '코드 없음'}</span><button type="button" class="phone-btn" data-issue="${esc(c.label)}">코드 만들기</button>`) + `</div>`;
       };
       $('cw-code-list').innerHTML = order.map(m => `<h4 class="cw-mgr-h">${esc(m)} <span class="n">${groups.get(m).length}곳</span></h4>` + groups.get(m).map(row).join('')).join('')
@@ -4539,6 +3788,7 @@ document.getElementById('out').innerHTML = h;
         try { await navigator.clipboard.writeText(b.dataset.copy); flash(b, '복사됨'); } catch (_) { flash(b, '복사 실패'); }
       }));
       $('cw-code-list').querySelectorAll('[data-preview]').forEach(b => b.addEventListener('click', () => openPreview('company', b.dataset.preview, b)));
+      $('cw-code-list').querySelectorAll('[data-ci]').forEach(b => b.addEventListener('click', () => openCiModal(b.dataset.ci)));   // (12/7) 기업 관리 탭에서 옮김
       $('cw-code-list').querySelectorAll('[data-issue]').forEach(b => b.addEventListener('click', async () => {
         b.disabled = true;
         try { await issueCoCode(b.dataset.issue); logAction('기업코드발급', b.dataset.issue); cwLoad(); }
@@ -5343,7 +4593,7 @@ document.getElementById('out').innerHTML = h;
       } catch (_) { /* 폴백: 레거시 전체 콘솔 */ }
       applyRoleUI();
       await applyCenterVocab();   // [원장] 담당/유형/상태 등을 DB(centers.vocab)에서 먼저 배급 → 이후 모든 로더가 DB값 사용
-      dashLoad(); initPickers(); nLoad(); plLoad(); lLoad(); cLoad(); tkLoad(); ojLoad().then(ouLoad).catch(() => {}); clLoad(); chLoad(); regLoad(); uvLoad(); rcLoad(); stLoad(); svEvLoadList(); populateAddStudentPickers();
+      dashLoad(); initPickers(); nLoad(); plLoad(); lLoad(); cLoad(); tkLoad(); ojLoad().then(ouLoad).catch(() => {}); chLoad(); regLoad(); uvLoad(); rcLoad(); coInfoLoad(); populateAddStudentPickers();
       loadAttOptions().catch(() => {});   // [개편 7단계] 보내기 첨부 목록 — #notice 로 바로 열어도 채워지게
       attnLoad();   // 출석 진도도 첫 로드에 포함 — #attn 으로 바로 열거나 새로고침하면 빈 화면이던 것(기존 누락)
       if (['cocodes', 'cotasks', 'coallow', 'coclose'].includes(resolveTab(location.hash.slice(1)))) cwLoad().catch(() => {});   // [sql/70] #cowork 로 바로 열 때만(평소엔 탭을 열 때)

@@ -270,9 +270,6 @@
     .sheet .foot .btn{flex:1}
     .sheet .sm{margin:12px 0 0; font-size:13px; color:var(--v-mute)}
     /* (11/30 개편) 알림 켜기 배너 · 지난 변경 접기 · PC 2단 */
-    .noti-bar{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:12px 14px;border:1px dashed var(--v-line);border-radius:6px;color:inherit;text-decoration:none;font-size:14px}
-    .noti-bar span{color:var(--v-mute);font-size:13px;flex:1}
-    .noti-bar .go{flex:none;color:var(--v-cobalt);font-weight:600}
     .abs-done{margin-top:8px}
     .abs-done>summary{cursor:pointer;font-size:14px;color:var(--v-mute);padding:6px 0}
     #m-empty{margin:10px 0 0}
@@ -298,7 +295,6 @@
       <div class="blk b-todo">
       <h2 class="sec">할 일</h2>
       <div id="m-todo"></div>
-      <div id="m-noti"></div>
       </div>
       <div class="blk b-cal">
       <h2 class="sec">훈련 일정</h2>
@@ -317,16 +313,15 @@
       <div class="blk b-more">
       <h2 class="sec">더보기</h2>
       <div class="more card">
-        <details id="stage-sec" hidden><summary>우리 회사 진행 현황 <span id="stage-now"></span></summary><div id="stage-view"></div></details>
         <details><summary>능력단위 <span>달마다 배우는 내용</span></summary><p class="lede">행정지원시스템 시간표의 달별 배정. 날짜별 능력단위는 위 달력에서 날짜를 누르면 보임</p><div id="u-list"></div></details>
         <details><summary>월별 출결 마감 <span>학습일지·출석확인</span></summary><div id="a-view"></div></details>
       </div>
       </div>
     </section>
     <p class="msg" id="msg" hidden></p>
-    <!-- (10/22 사용자) '내 학습기업' 칸 뺌 -->
+    <!-- (10/22 사용자) '내 학습기업' 칸 뺌. (12/7 사용자 정리) 만족도 조사·알림 설정 링크, 마감 알림 켜기 줄, 우리 회사 진행 현황 뺌 -->
     <nav class="links card" id="links" hidden aria-label="다른 메뉴">
-      <a href="./company-survey.html">만족도 조사</a><a href="./faq.html">자주 묻는 질문</a><a href="./install.html">알림 설정</a>
+      <a href="./faq.html">자주 묻는 질문</a>
     </nav>
     <p class="fnote" id="foot"></p>
     <p class="fnote" style="margin-top:8px"><a href="./privacy.html" style="color:inherit">개인정보 처리방침</a> · <a href="#" class="resignup" style="color:inherit">다시 가입</a></p>
@@ -462,7 +457,7 @@
         (subs.length ? `<p class="hd-sub">${subs.join(' · ')}</p>` : '');
       $('t-month').hidden = false; $('links').hidden = false;
       $('foot').textContent = `훈련 시간은 센터가 매일 아침 확인한 값(어제까지)이에요. 문의는 센터 담당 선생님께`;
-      drawMonth(); drawTodo(sh); drawAbs(); drawUnits(); drawAttn(); drawStage();
+      drawMonth(); drawTodo(sh); drawAbs(); drawUnits(); drawAttn();
     }
 
     function taskRow(t) {
@@ -645,12 +640,6 @@
         `<span>${esc(lk.names.join(', '))} · 학생에게 한 번 안내 부탁드려요</span></span></div>`;
       if (sh.length) h += `<div class="bi"><span class="k ev" style="background:var(--v-warn)">확인</span><span class="wh"><b>시간이 부족한 날 ${sh.length}건</b>` +
         `<span>${sh.slice(0, 4).map(({ s, d }) => `${md(d.day)} ${esc(s.name)} ${d.status === 'none' ? '기록 없음' : (Number(d.recognized) || 0) + 'h/' + Number(d.hours) + 'h'}`).join(' · ')}${sh.length > 4 ? ` 외 ${sh.length - 4}건` : ''} — 휴가·출장이었다면 알리기</span></span></div>`;
-      // (10/23) 마감 알림 — 이 기기에서 알림을 안 켰으면 켜기 안내(켜면 기업 코드로 등록돼 내부평가·면담일지 D-3 알림을 받음, sql/78)
-      let noti = '';
-      // (11/30 개편) 알림 켜기는 할 일 목록 밖 한 줄 배너로(할 일 건수와 섞이지 않게)
-      try { if ('Notification' in window && Notification.permission !== 'granted') noti = `<a class="noti-bar" href="./install.html"><b>마감 알림 켜기</b><span>평가지·면담일지 마감 3일 전 아침에 알려 드려요</span><span class="go">켜기 ›</span></a>`; } catch (_) {}
-      $('m-todo').innerHTML = `<div class="box">${h || '<p class="empty">지금 할 일 없음</p>'}</div>`;
-      $('m-noti').innerHTML = noti;
       $('m-todo').querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
         e.preventDefault();
         const d = $(a.dataset.open); if (!d) return;
@@ -865,28 +854,6 @@
       $('a-view').innerHTML = h;
       $('a-prev')?.addEventListener('click', () => { attnYm = ms[i - 1]; drawAttn(); });
       $('a-next')?.addEventListener('click', () => { attnYm = ms[i + 1]; drawAttn(); });
-    }
-
-    // ---------- 우리 회사 진행 현황 — 옛 첫 화면 카드(index renderCompanyStage)와 같은 내용. RPC·데이터 없으면 안 보임 ----------
-    let stageDone = false;
-    async function drawStage() {
-      if (stageDone) return; stageDone = true;   // 달을 넘겨도 다시 부르지 않음
-      let cs = null;
-      try { const res = await supabase.rpc('my_company_stage', { p_company: D.company || prof.company }); if (!res.error) cs = res.data; } catch (_) {}
-      const STAGES = window.COMPANY_STAGES || [];
-      const idx = cs ? STAGES.findIndex(s => s.key === cs.stage_key) : -1;
-      if (idx < 0) return;
-      $('stage-now').textContent = STAGES[idx].label;
-      $('stage-view').innerHTML = `<div class="stage-list">` + STAGES.map((s, i) => {
-        const cls = i < idx ? 'done' : i === idx ? 'now' : 'todo';
-        const dot = i < idx ? '<i data-lucide="check"></i>' : i === idx ? '<i data-lucide="play"></i>' : '';
-        const memo = i === idx && cs.memo ? `<div class="stage-s">${esc(cs.memo)}</div>` : '';
-        const line = i < STAGES.length - 1 ? '<span class="stage-line"></span>' : '';
-        return `<div class="stage-item ${cls}"><span class="stage-col"><span class="stage-dot">${dot}</span>${line}</span>` +
-          `<div class="stage-body"><div class="stage-t">${esc(s.label)}${i === idx ? ' <span class="mju-badge">진행 중</span>' : ''}</div>${memo}</div></div>`;
-      }).join('') + `</div>`;
-      $('stage-sec').hidden = false;
-      window.lucide?.createIcons();
     }
 
     // 다시 가입 — 이 기기의 가입 정보를 지우고 가입 화면으로(index 의 '다른 정보로 다시 가입'과 같음, '전체 메뉴' 대신 10/22)
