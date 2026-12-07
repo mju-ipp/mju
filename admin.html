@@ -1662,7 +1662,7 @@
       const g = _plGen;
       try {
         const [st, ps] = await Promise.all([supabase.from('students').select('name'), supabase.rpc('admin_push_status')]);
-        if (g !== _plGen) return;   // (12/7) 첫 로드(학생)가 늦게 끝나 기업 공지 화면을 덮던 것
+        if (g !== _plGen || nAud === 'company') { if (nAud === 'company') el.innerHTML = ''; return; }   // (12/7) 첫 로드(학생)가 늦게 끝나거나, 기다리는 사이 기업 공지로 바뀌면 버림
         if (st.error || ps.error) { el.innerHTML = ''; return; }
         const on = new Set((ps.data || []).filter(r => Number(r.devices) > 0).map(r => (r.name || '').replace(/\s+/g, '')));
         const miss = [...new Set((st.data || []).map(s => (s.name || '').trim()).filter(n => n && !on.has(n.replace(/\s+/g, ''))))];
