@@ -51,7 +51,7 @@ window.APP_CONFIG = {
   // ⚠️ 학생 배포 전 반드시 실제값으로 — 개인정보보호법 게시의무(privacy.html에 표시됨):
   PRIVACY_OFFICER:         '권순천 (일학습병행운영팀)',                // 개인정보 보호책임자 성명·직책
   PRIVACY_OFFICER_CONTACT: '전화 031-324-1228 / 이메일 cherry905@mju.ac.kr',  // 보호책임자 연락처(열람·삭제·철회 창구)
-  PRIVACY_EFFECTIVE_DATE:  '2026. 6. 11.',                        // 처리방침 시행일
+  PRIVACY_EFFECTIVE_DATE:  '2026. 12. 7.',                         // 처리방침 시행일
   PRIVACY_RETENTION_APPLICANT: '해당 학년도 모집 종료 후 6개월',     // 지원자(매칭 전) 보유기간 — 학교 합의값으로 수정
 
   // ── 초대코드 강제 여부 ─ (미사용) 가입이 초대코드 전용으로 바뀌어 항상 필수, 플래그는 무시됨 ──

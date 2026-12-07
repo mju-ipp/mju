@@ -26,18 +26,14 @@
           <table class="pv-table">
             <tr><th>구분</th><th>항목</th><th>목적</th></tr>
             <tr><td>가입 시</td><td>이름, 휴대폰 번호, 대상 구분, (해당 시) 직무·소속 학습기업·유형</td><td>일학습병행 공지·자료·일정 안내, 대상별 알림</td></tr>
-            <tr><td>지원자 등록 시</td><td>이름, 휴대폰 번호, 관심 직무, 학과(선택)</td><td>채용공고·모집 안내 알림 발송</td></tr>
-            <tr><td>1:1 상담</td><td>상담 내용(작성자가 입력한 텍스트)</td><td>학습근로자 고충 상담·지원</td></tr>
             <tr><td>알림 설정 시</td><td>푸시 알림 토큰, 기기 종류</td><td>공지 푸시 발송</td></tr>
             <tr><td>자동 수집</td><td>접속 브라우저 정보, QR 출처값</td><td>오류 대응·가입 경로 통계</td></tr>
           </table>
-          <p>※ 만족도 조사·익명게시판은 <b>이름 등 식별정보를 수집하지 않습니다</b>(익명).</p>
         </div>
 
         <div class="pv-sec">
           <h4>2. 보유 및 이용 기간</h4>
           <p>수집·이용 목적 달성 시 또는 <b id="retention">훈련 종료 후 3년</b> 경과 시 지체 없이 파기합니다. 단, 관계 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관합니다.</p>
-          <p>지원자(매칭 전) 정보는 <b id="retentionApplicant">해당 학년도 모집 종료 후 6개월</b> 경과 시(또는 매칭 확정으로 학습근로자 정보로 전환 시) 파기합니다.</p>
         </div>
 
         <div class="pv-sec">
@@ -47,15 +43,14 @@
             <tr><th>수탁자</th><th>위탁 업무</th></tr>
             <tr><td>Supabase (데이터센터: 대한민국 서울)</td><td>데이터베이스·인증 호스팅</td></tr>
             <tr><td>Google LLC (Firebase)</td><td>푸시 알림 발송</td></tr>
-            <tr><td>Notion Labs, Inc.</td><td>학생·과정 데이터 관리(원천)</td></tr>
           </table>
         </div>
 
         <div class="pv-sec">
           <h4>4. 개인정보의 국외 이전</h4>
-          <p>학생 개인정보는 국내(대한민국 서울 리전)에 저장됩니다. 다만 푸시 알림 발송(Google LLC)과 학생·과정 데이터 원천 관리(Notion Labs)를 위해 일부 정보가 미국으로 이전됩니다.</p>
+          <p>학생 개인정보는 국내(대한민국 서울 리전)에 저장됩니다. 다만 푸시 알림 발송(Google LLC)을 위해 일부 정보가 미국으로 이전됩니다.</p>
           <ul>
-            <li>이전받는 자: <span id="transfer">Google LLC(미국), Notion Labs, Inc.(미국)</span></li>
+            <li>이전받는 자: <span id="transfer">Google LLC(미국)</span></li>
             <li>이전 항목: 위 1항의 수집 항목</li>
             <li>이전 국가·일시·방법: 미국 / 서비스 이용 시점 / 네트워크(암호화) 전송</li>
             <li>이용 목적 및 보유기간: 위 1·2항과 동일</li>
@@ -83,7 +78,7 @@
 
         <div class="pv-sec">
           <h4>8. 처리방침의 변경</h4>
-          <p>이 처리방침은 시행일로부터 적용되며, 변경 시 앱 공지를 통해 알립니다. (시행일: <span id="effectiveDate">2026. 6. 11.</span>)</p>
+          <p>이 처리방침은 시행일로부터 적용되며, 변경 시 앱 공지를 통해 알립니다. (시행일: <span id="effectiveDate">2026. 12. 7.</span>)</p>
         </div>
       </div>
 
@@ -101,8 +96,7 @@
       document.getElementById('center').textContent = cfg.CENTER_NAME || '';
       set('org', cfg.CENTER_NAME);
       set('retention', cfg.PRIVACY_RETENTION);
-      set('retentionApplicant', cfg.PRIVACY_RETENTION_APPLICANT);
-      if (cfg.PRIVACY_TRANSFER) document.getElementById('transfer').textContent = cfg.PRIVACY_TRANSFER + ', Notion Labs, Inc.(미국)';
+      if (cfg.PRIVACY_TRANSFER) document.getElementById('transfer').textContent = cfg.PRIVACY_TRANSFER;
       set('officer', cfg.PRIVACY_OFFICER);
       set('officerContact', cfg.PRIVACY_OFFICER_CONTACT);
       set('effectiveDate', cfg.PRIVACY_EFFECTIVE_DATE);
