@@ -773,7 +773,8 @@
       cowork: 'company', cocodes: 'company', cotasks: 'company', coallow: 'company', coclose: 'company',
       chat: 'consult', library: 'settings', recruit: 'settings' };
     const GROUP_SUBS = {
-      students: [['members', '명단'], ['onboard', '명단 등록·추가'], ['attn', '출석 진도'], ['notice', '공지'], ['calendar', '일정·할 일']],
+      students: [['members', '명단'], ['attn', '출석 진도'],   // (12/7 사용자) '명단 등록·추가' 하위 탭 뺌 — 등록·기수 이동은 AI가 #onboard 주소로 열어 처리
+      ['notice', '공지'], ['calendar', '일정·할 일']],
       company: [['cocodes', '기업·초대코드'], ['cotasks', '평가·면담 달력']],   // (12/7 사용자 정리) 기업 공지 뺌 — 보낸 공지 0건, 알림 켠 기업 0곳   // (10/23 사용자) 전담인력수당·월 마감 탭 뺌(섹션·로직은 보존)
       consult: [['chat', '대화방 (기업방·1:1)']],   // (12/7 사용자 정리) '1:1 상담' 뺌 — 상담 0건, 대화방 1:1이 같은 일
       settings: [['library', '자료'], ['recruit', 'FAQ']],   // (12/7 사용자 정리) 만족도·설문 뺌 — 만든 설문 0개, 응답 0건
