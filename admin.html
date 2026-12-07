@@ -434,7 +434,7 @@
           </div>
           <div class="selbar" id="rg-selbar" style="display:none">
             <b id="rg-selcount">선택 0명</b>
-            <button class="mju-btn mju-btn--gold mju-btn--sm" id="rg-notify"><i data-lucide="send"></i> 개인 공지</button>
+            <button class="mju-btn mju-btn--emph mju-btn--sm" id="rg-notify"><i data-lucide="send"></i> 개인 공지</button>
             <button class="mju-btn mju-btn--secondary mju-btn--sm" id="rg-bissue"><i data-lucide="ticket"></i> 코드 일괄 발급</button>
             <button class="mju-btn mju-btn--secondary mju-btn--sm" id="rg-bcard" title="현장 설치용 — QR(개인 링크)·초대코드·설치 순서 카드, A4 한 장 8명"><i data-lucide="qr-code"></i> 설치 카드 인쇄</button>
             <button class="mju-btn mju-btn--secondary mju-btn--sm" id="rg-bcohort"><i data-lucide="users"></i> 기수 변경</button>
@@ -549,7 +549,7 @@
         <div class="status" id="qv-status"></div>
         <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
           <button class="mju-btn mju-btn--secondary" id="qv-cancel">취소</button>
-          <button class="mju-btn mju-btn--gold" id="qv-save">공개하기</button>
+          <button class="mju-btn mju-btn--emph" id="qv-save">공개하기</button>
         </div>
       </div>
     </div>
@@ -571,7 +571,7 @@
         <div class="status" id="qe-status"></div>
         <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
           <button class="mju-btn mju-btn--secondary" id="qe-cancel">취소</button>
-          <button class="mju-btn mju-btn--gold" id="qe-save">저장</button>
+          <button class="mju-btn mju-btn--emph" id="qe-save">저장</button>
         </div>
       </div>
     </div>
@@ -620,7 +620,7 @@
         <div class="status" id="pv-status"></div>
         <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
           <button class="mju-btn mju-btn--secondary" id="pv-cancel">취소</button>
-          <button class="mju-btn mju-btn--gold" id="pv-send">발송</button>
+          <button class="mju-btn mju-btn--emph" id="pv-send">발송</button>
         </div>
       </div>
     </div>
@@ -1242,7 +1242,7 @@
         const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;gap:8px;align-items:center';
         const st = !n.published ? '<span class="mju-badge mju-badge--neutral">내려짐</span>'
                  : n.pushed ? '<span class="mju-badge mju-badge--success">발송완료</span>'
-                 : '<span class="mju-badge mju-badge--gold">발송대기</span>';
+                 : '<span class="mju-badge mju-badge--emph">발송대기</span>';
         const info = document.createElement('div'); info.innerHTML = `<b>${e.innerHTML}</b> ${st}<br/><span class="note">${t} · ${new Date(n.created_at).toLocaleString('ko-KR')}</span>`;
         if (n.published) { const rd = document.createElement('div'); rd.className = 'n-read'; info.appendChild(rd); readEls[n.id] = rd; }
         const tg = document.createElement('button'); tg.textContent = n.published ? '내리기' : '올리기';
@@ -2542,7 +2542,7 @@ document.getElementById('out').innerHTML = h;
         const box = document.createElement('div');
         box.style.cssText = 'padding:10px 0;border-bottom:1px solid var(--gray-100)';
         const dd = t.due_date ? Math.round((new Date(t.due_date) - new Date(ymdLocal(0))) / 86400000) : null;
-        const ddTxt = dd === null ? '' : dd < 0 ? `<span class="mju-badge mju-badge--coral">지남 D+${-dd}</span>` : dd === 0 ? '<span class="mju-badge mju-badge--coral">오늘 마감</span>' : `<span class="mju-badge ${dd <= 3 ? 'mju-badge--gold' : 'mju-badge--sky'}">D-${dd}</span>`;
+        const ddTxt = dd === null ? '' : dd < 0 ? `<span class="mju-badge mju-badge--coral">지남 D+${-dd}</span>` : dd === 0 ? '<span class="mju-badge mju-badge--coral">오늘 마감</span>' : `<span class="mju-badge ${dd <= 3 ? 'mju-badge--emph' : 'mju-badge--sky'}">D-${dd}</span>`;
         box.innerHTML = `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">${esc(t.title)}</b> <span class="mju-badge mju-badge--neutral">${esc(t.audience || '전체')}</span> ${ddTxt} <span class="note">${esc(t.due_date || '')}</span><span style="margin-left:auto" class="note tp-prog">집계 중…</span></div>`;
         list.appendChild(box);
         // 월 학습활동서 할 일(sql/60) — 매월 1일 자동 생성, 마감 3일, 1일 전원·2일 미완료자에게 자동 알림
@@ -2589,7 +2589,7 @@ document.getElementById('out').innerHTML = h;
           act.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px';
           if (pending.length) {
             if (!p.company && (dd === null || dd <= 3)) {
-              const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'mju-btn mju-btn--gold mju-btn--sm';
+              const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'mju-btn mju-btn--emph mju-btn--sm';
               pb.innerHTML = `<i data-lucide="send"></i> 미완료 ${pending.length}명 — 독촉 공지`;
               pb.addEventListener('click', () => tpNudge(t, pending));
               act.appendChild(pb);

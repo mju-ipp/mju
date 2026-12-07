@@ -16,7 +16,7 @@ body.adm{
 
   --blue-50:var(--v-cobalt-bg); --blue-100:#D3E5F5; --blue-200:#A9CDEC; --blue-300:#5FA9DD;
   --blue-400:var(--v-cobalt); --blue-500:var(--v-cobalt); --blue-600:var(--v-cobalt); --blue-700:var(--v-cobalt-d);
-  --gold-300:var(--v-cobalt-bg); --gold-500:var(--v-cobalt); --gold-600:var(--v-cobalt-d);
+  --emph-300:var(--v-cobalt-bg); --emph-500:var(--v-cobalt); --emph-600:var(--v-cobalt-d);
   --coral-300:var(--v-warn-bg); --coral-500:var(--v-warn); --coral-600:var(--v-warn);
   --white:var(--v-paper); --paper:var(--v-bg);
   --gray-100:#EEF2F7; --gray-200:var(--v-line); --gray-300:#CBD3DF; --gray-400:#8A93A5;
@@ -26,7 +26,7 @@ body.adm{
   --surface-page:var(--v-bg); --surface-card:var(--v-paper); --surface-sunken:#EEF2F7;
   --text-primary:var(--v-ink); --text-secondary:var(--v-mute); --text-muted:var(--v-mute);
   --border-subtle:var(--v-line); --border-default:var(--v-line);
-  --focus-ring:var(--v-cobalt); --accent-orange:var(--v-mute); --kdp-cyan:var(--v-cobalt);
+  --focus-ring:var(--v-cobalt); --eyebrow-fg:var(--v-mute); --accent-alt:var(--v-cobalt);
   --tint-bg:var(--v-cobalt-bg); --tint-fg:var(--v-cobalt); --accent:var(--v-cobalt); --link:var(--v-cobalt);
   --font-sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
   --mono:var(--font-sans); --font-mono:var(--font-sans);
@@ -57,7 +57,7 @@ body.adm .adm-nav-item.act{background:transparent; color:var(--v-cobalt); font-w
 body.adm .adm-nav-item.act::before{content:""; position:absolute; left:2px; top:50%; width:6px; height:6px; margin-top:-3px; border-radius:50%; background:var(--v-cobalt)}
 body.adm .adm-nav-item:focus-visible{outline:2px solid var(--v-cobalt); outline-offset:-2px}
 body.adm .adm-nav-item .cnt{font-size:12px; font-weight:400; color:var(--v-mute)}
-body.adm .adm-nav-sep{background:var(--v-line); margin:8px 0 8px 16px}
+
 body.adm .adm-main{gap:0; padding-top:24px}
 
 /* ── 4. 제목 · 글자 ── */
@@ -87,24 +87,23 @@ body.adm .stat-cell.warn .sv{color:var(--v-warn)}
 body.adm .mju-btn,body.adm .btn{font-family:var(--font-sans); font-size:14px; font-weight:500; border-radius:6px; min-height:40px; padding:0 16px; box-shadow:none}
 body.adm .mju-btn:active,body.adm .btn:active{transform:none}
 body.adm .mju-btn--sm{font-size:13px; min-height:36px; padding:0 14px}
-body.adm .mju-btn--secondary,body.adm .mju-btn--gold{--_bg:var(--v-paper); --_fg:var(--v-ink); --_bd:var(--v-line); --_bgh:var(--v-paper)}
-body.adm .mju-btn--secondary:hover,body.adm .mju-btn--gold:hover{border-color:var(--v-ink)}
-body.adm .mju-btn--ghost{--_bg:transparent; --_fg:var(--v-cobalt); --_bd:transparent; --_bgh:var(--v-cobalt-bg)}
+body.adm .mju-btn--secondary,body.adm .mju-btn--emph{--_bg:var(--v-paper); --_fg:var(--v-ink); --_bd:var(--v-line); --_bgh:var(--v-paper)}
+body.adm .mju-btn--secondary:hover,body.adm .mju-btn--emph:hover{border-color:var(--v-ink)}
+
 body.adm .mju-btn--coral{--_bg:var(--v-warn); --_fg:#fff; --_bd:transparent; --_bgh:#8f3309}
 body.adm .mju-btn--coral-outline{--_bg:var(--v-paper); --_fg:var(--v-warn); --_bd:var(--v-line); --_bgh:var(--v-warn-bg)}
 /* 표·목록 안 작은 버튼(복사·수정 등) — 어디에 있든 같은 선 버튼 */
-body.adm .phone-btn,body.adm .mem-row .phone-btn,body.adm .mtbl .phone-btn{display:inline-flex; align-items:center; gap:5px; min-height:32px; padding:0 12px;
+body.adm .phone-btn,body.adm .mtbl .phone-btn{display:inline-flex; align-items:center; gap:5px; min-height:32px; padding:0 12px;
   font-family:var(--font-sans); font-size:13px; font-weight:500; color:var(--v-ink); background:var(--v-paper); border:1px solid var(--v-line); border-radius:6px; cursor:pointer}
 body.adm .phone-btn:hover{border-color:var(--v-ink)}
 body.adm .phone-btn:focus-visible{outline:2px solid var(--v-cobalt); outline-offset:2px}
 body.adm .phone-btn.phone-btn--danger{color:var(--v-warn); background:var(--v-paper); border-color:var(--v-line)}
 body.adm .phone-btn.phone-btn--danger:hover{background:var(--v-warn-bg); border-color:var(--v-warn)}
-body.adm .icon-btn{border-radius:6px; border-color:var(--v-line)}
 
 /* ── 8. 배지 · 칩 — 칠하지 않고 글자색으로 ── */
 body.adm .mju-badge{font-weight:500; font-size:12px; padding:4px 8px; border-radius:999px; background:transparent; color:var(--v-mute); border:1px solid var(--v-line)}
-body.adm .mju-badge--navy,body.adm .mju-badge--sky{color:var(--v-cobalt); border-color:var(--blue-200); background:transparent}
-body.adm .mju-badge--gold{color:var(--v-cobalt); border-color:var(--blue-200); background:transparent}
+body.adm .mju-badge--sky{color:var(--v-cobalt); border-color:var(--blue-200); background:transparent}
+body.adm .mju-badge--emph{color:var(--v-cobalt); border-color:var(--blue-200); background:transparent}
 body.adm .mju-badge--coral{color:var(--v-warn); border-color:#e7c3b1; background:transparent}
 body.adm .mju-badge--neutral{color:var(--v-mute); background:transparent}
 body.adm .mju-badge--success{color:var(--v-ink); background:transparent}
@@ -138,18 +137,15 @@ body.adm table.rep th{background:transparent; color:var(--v-mute); font-weight:5
 body.adm .selbar{background:var(--v-cobalt-bg); border:0; border-radius:6px}
 
 /* ── 11. 목록 행 · 막대 · 알림 박스 ── */
-body.adm .act-row,body.adm .mem-row{border-top-color:var(--v-line)}
-body.adm .act-row .ak,body.adm .mem-row .mn{font-weight:500}
-body.adm .agg-bar{height:4px; border-radius:2px; background:var(--v-line)}
-body.adm .agg-bar i{border-radius:2px}
-body.adm .agg-row .an{color:var(--v-ink); font-weight:500}
+body.adm .act-row{border-top-color:var(--v-line)}
+body.adm .act-row .ak{font-weight:500}
+
 body.adm .mju-alert{border-radius:6px}
 body.adm .mju-alert--warning{background:var(--v-warn-bg); border-color:#e7c3b1; color:var(--v-warn)}
 body.adm .mju-alert--warning .mju-alert__icon{background:var(--v-warn)}
 body.adm .warn{background:var(--v-warn-bg); border-color:#e7c3b1; border-radius:6px; color:var(--v-warn)}
 body.adm .warn b{color:var(--v-warn)}
 body.adm .msg{border-radius:12px}
-body.adm .ph-toast{background:var(--v-ink); box-shadow:none; font-weight:500}
 
 /* 상태 점 — 색만으로 나누지 않고 점 + 글자, 색은 모자람(warn)에만 */
 body.adm .st-dot{display:inline-flex; align-items:center; gap:6px}
@@ -162,7 +158,7 @@ body.adm .st-dot::before{content:""; width:7px; height:7px; border-radius:50%; b
   body.adm .adm-nav{background:var(--v-bg); border-bottom:1px solid var(--v-line); padding:0}
   body.adm .adm-nav-item{padding:0 14px}
   body.adm .adm-nav-item.act::before{left:4px}
-  body.adm .adm-nav-sep{width:1px; margin:10px 0}
+  
   body.adm .stat-cell:nth-child(3){border-left:0; padding-left:0}
   body.adm .mtbl-wrap{overflow-x:auto}   /* 좁은 화면: 넓은 표는 표 안에서 가로 스크롤(페이지 가로 밀림 방지) */
   body.adm .stat-row .stat-cell:nth-child(n+3){border-top:1px solid var(--v-line)}
@@ -343,7 +339,6 @@ body.adm .file-btn{position:relative; overflow:hidden}
 body.adm .file-btn input{position:absolute; inset:0; opacity:0; cursor:pointer}
 body.adm .file-btn:focus-within{outline:2px solid var(--v-cobalt); outline-offset:2px}
 /* 최근 활동 — 인라인 스타일 행을 선 목록으로 */
-body.adm #d-logs > div{border-bottom-color:var(--v-line) !important; padding:10px 0 !important}
 
 /* 꺼진 버튼 — 색 바랜 코발트 대신 회색 선 */
 body.adm .mju-btn[disabled],body.adm .mju-btn:disabled{--_bg:var(--v-paper); --_fg:#a3a5ad; --_bd:var(--v-line); opacity:1}
@@ -364,13 +359,11 @@ body.adm .adm-2col > .card,body.adm .adm-2col > div > .card{padding-top:20px}
 body.adm .stat-row[hidden]{display:none}
 body.adm .adm-main{max-width:none}
 body.adm .adm-main > .adm-subnav,body.adm .adm-main > .tabsec > :not(.dash-hero){max-width:1120px}
-body.adm div:has(> #login[style*="none"]):has(> #noperm[style*="none"]){margin:0 !important; padding:0 !important}   /* 로그인 뒤 빈 로그인 틀의 위 여백 44px 제거 */
-
-/* 재정리 — 테두리 알약 배지·상자 라디오·표 안 상자 버튼이 화면을 시끄럽게 하던 것 */
-body.adm .mju-badge,body.adm .mju-badge--neutral,body.adm .mju-badge--success,body.adm .mju-badge--sky,body.adm .mju-badge--navy,body.adm .mju-badge--gold{
+body.adm div:has(> #login[style*="none"]):has(> #noperm[style*="none"]){margin:0 !important; padding:0 !important}   /* 로그인 뒤 빈 로그인 틀의 위 여백 44px 제거 *//* 재정리 — 테두리 알약 배지·상자 라디오·표 안 상자 버튼이 화면을 시끄럽게 하던 것 */
+body.adm .mju-badge,body.adm .mju-badge--neutral,body.adm .mju-badge--success,body.adm .mju-badge--sky,body.adm .mju-badge--emph{
   border:0; background:transparent; padding:0; font-size:12px; font-weight:500; color:var(--v-mute)}
 body.adm .mju-badge--coral{border:0; background:transparent; padding:0; font-weight:700; color:var(--v-warn)}
-body.adm .mju-badge--gold,body.adm .mju-badge--sky{color:var(--v-cobalt)}
+body.adm .mju-badge--emph,body.adm .mju-badge--sky{color:var(--v-cobalt)}
 body.adm .mju-badge + .mju-badge{margin-left:6px}
 body.adm .role-card{background:var(--v-paper); border:1px solid var(--v-line); border-radius:6px; padding:10px 12px; min-height:52px}
 body.adm .role-card.sel{background:var(--v-paper); border-color:var(--v-ink); box-shadow:inset 0 0 0 1px var(--v-ink)}
@@ -404,7 +397,7 @@ body.adm .ch-seg{display:inline-flex; border:1px solid var(--v-line); border-rad
 body.adm .ch-seg .chip{border:0; border-radius:0; padding:8px 14px}
 body.adm .ch-seg .chip + .chip{border-left:1px solid var(--v-line)}
 body.adm .ch-me{margin-left:auto; font-size:13px; color:var(--v-mute)}
-body.adm .ch-warn{color:var(--v-warn)}
+
 body.adm .ch-link{border:0; background:transparent; padding:0; font:inherit; font-size:13px; color:var(--v-cobalt); cursor:pointer; text-decoration:underline}
 body.adm .ch-list{border-top:1px solid var(--v-line)}
 body.adm .ch-row{display:flex; gap:12px; align-items:flex-start; width:100%; padding:12px 8px; border:0; border-bottom:1px solid var(--v-line);
@@ -418,7 +411,7 @@ body.adm .ch-sub{font-size:12.5px; color:var(--v-mute)}
 body.adm .ch-sub.ch-subw{color:var(--v-warn)}
 body.adm .ch-last{font-size:13px; color:var(--v-mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 body.adm .ch-at{flex:none; font-size:12px; color:var(--v-mute)}
-body.adm .ch-rhead{display:flex; align-items:center; justify-content:space-between; gap:8px}
+
 body.adm .ch-off{color:var(--v-warn); font-size:12px}
 body.adm .ch-msgs{display:flex; flex-direction:column; gap:10px; max-height:60vh; overflow:auto; padding:8px 0 12px; border-top:1px solid var(--v-line); margin:8px 0 12px}
 /* (10/23) 대화 창 — 학생 상세 시트와 같은 오른쪽 창. 글은 가운데에서 스크롤, 입력칸은 아래 고정 */
@@ -443,42 +436,15 @@ body.adm .ch-m .ch-hide{font-size:12px; color:var(--v-mute)}
 /* ── 현황(sql/68) — 연도별 학습기업 참여 현황 ── */
 body.adm .hq-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 4px}
 body.adm .hq-head .ph-select{width:auto; padding:7px 10px}
-body.adm #hq-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
-body.adm #hq-stats .stat-cell .sv{font-size:26px}
-body.adm #hq-sort{width:auto; margin-left:auto; padding:5px 8px; font-size:13px}
-body.adm .hq-stages{display:flex; flex-wrap:wrap; gap:6px}
-body.adm .hq-stages .chip b{font-weight:500; margin-left:4px}
-body.adm .hq-job{display:grid; grid-template-columns:minmax(0,200px) minmax(60px,1fr) 90px; gap:12px; align-items:center; padding:5px 0; font-size:13px}
-body.adm .hq-job .bar{display:block; height:6px; border-radius:3px; background:var(--v-line); overflow:hidden}
-body.adm .hq-job .bar i{display:block; height:100%; background:var(--v-cobalt)}
-body.adm .hq-job .note{margin:0; text-align:right}
-body.adm #hq-list{border-top:1px solid var(--v-line)}
-body.adm .hq-row{display:grid; grid-template-columns:minmax(0,1fr) 110px 130px; gap:6px 14px; align-items:start; padding:12px 0; border-bottom:1px solid var(--v-line)}
-body.adm .hq-row .nm b{font-weight:400}
-body.adm .hq-row.mine .nm b{font-weight:700}
-body.adm .hq-row .nm .note{margin:0; font-size:12px}
-body.adm .hq-row .val{text-align:right; white-space:nowrap}
-body.adm .hq-row .due{text-align:right; white-space:nowrap; color:var(--v-mute); font-size:13px}
-body.adm .hq-row .due.hq-soon{color:var(--v-warn); font-weight:500}
-body.adm .hq-row .ctl{grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
-body.adm .hq-row .ctl .ph-select{width:auto; padding:5px 8px; font-size:13px}
-body.adm .hq-row .ctl label.note{margin:0; display:inline-flex; align-items:center; gap:4px}
-body.adm .hq-row .ctl input[type=number]{width:56px; padding:5px 6px; font-size:13px}
-body.adm .hq-row .ctl .hq-memo{flex:1; min-width:160px; padding:5px 8px; font-size:13px}
-body.adm .hq-tag{font-size:11px; padding:1px 6px; border:1px solid var(--v-line); border-radius:4px; color:var(--v-mute); vertical-align:1px}
-body.adm .hq-warn{display:block; font-size:12px; color:var(--v-warn)}
-body.adm .hq-add{display:flex; gap:8px; margin-top:12px}
-body.adm .hq-add input{flex:1; max-width:320px; padding:7px 10px}
-body.adm .hq-steps{margin:0 0 10px; padding-left:18px; line-height:1.9}
-body.adm #hq-bm{cursor:grab}
+
 @media (max-width:980px){
-  body.adm #hq-stats{grid-template-columns:1fr 1fr}
-  body.adm #hq-stats .stat-cell:nth-child(odd){border-left:0; padding-left:0}
-  body.adm #hq-stats .stat-cell:nth-child(even){border-left:1px solid var(--v-line); padding-left:20px}
-  body.adm .hq-row{grid-template-columns:minmax(0,1fr) auto}
-  body.adm .hq-row .due{grid-column:1 / -1; text-align:left}
-  body.adm .hq-job{grid-template-columns:minmax(0,1fr) 80px}
-  body.adm .hq-job .bar{grid-column:1 / -1; grid-row:2}
+  
+  
+  
+  
+  
+  
+  
 }
 
 /* [sql/69] 오늘 › 휴가·출장 체크 — 과정·달 묶음, 체크 줄, 제안 한 줄, 현장교사 기업 링크 */
@@ -494,18 +460,7 @@ body.adm .abs-row .aw{font-size:13px; color:var(--v-mute); overflow:hidden; text
 body.adm .abs-pr{margin:6px 0 0; font-size:13px; color:var(--v-ink)}
 body.adm .abs-pr.warn{color:var(--v-warn); font-weight:500}
 body.adm .abs-pr.note{color:var(--v-mute)}
-body.adm .abs-links{margin-top:14px}
-body.adm .abs-links > summary{cursor:pointer; font-size:14px; font-weight:500; padding:8px 0}
-body.adm .abs-links .n{font-weight:400; color:var(--v-mute)}
-body.adm .abs-mk{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:4px 0 8px}
-body.adm .abs-mk select{min-width:180px}
-body.adm .abs-mk input{flex:1; min-width:200px}
-body.adm .abs-url{display:flex; gap:8px; margin-top:8px}
-body.adm .abs-url input{flex:1; min-width:0; font-family:ui-monospace,Consolas,monospace; font-size:12px}
-body.adm .abs-link{display:flex; gap:12px; align-items:center; flex-wrap:wrap; min-height:44px; padding:4px 0; border-top:1px solid var(--v-line)}
-body.adm .abs-link .lc{font-weight:500}
-body.adm .abs-link .ll{flex:1; min-width:120px; font-size:13px}
-body.adm .abs-link.off{opacity:.55}
+
 @media (max-width:640px){
   body.adm .abs-row{grid-template-columns:64px minmax(0,1fr) auto; row-gap:2px}
   body.adm .abs-row .ak{grid-column:3; grid-row:1}
@@ -536,21 +491,12 @@ body.adm .cw-code{display:flex; align-items:center; gap:10px; flex-wrap:wrap; mi
 body.adm .cw-code:last-child{border-bottom:1px solid var(--v-line)}
 body.adm .cw-code .cw-co{min-width:140px; font-weight:500}
 /* (10/23) 기업에 알림 보내기 */
-body.adm .cn-bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 10px}
-body.adm .cn-list{max-height:280px; overflow:auto; border-top:1px solid var(--v-line); border-bottom:1px solid var(--v-line); margin:0 0 12px}
-body.adm .cn-row{display:flex; align-items:center; gap:10px; min-height:40px; padding:2px 0; border-bottom:1px solid var(--v-line); cursor:pointer}
-body.adm .cn-row:last-child{border-bottom:0}
-body.adm .cn-row .cw-co{min-width:140px; font-weight:500}
-body.adm .cn-row .note{margin:0}
+
 body.adm .cn-off{color:var(--v-mute)}
 body.adm .cn-old{color:var(--v-warn)}   /* (10/26) 마지막 앱 사용 7일 넘음 */
-body.adm .cn-title{width:100%; margin:0 0 8px; box-sizing:border-box}
-body.adm .cn-actions{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px}
+
 body.adm .cw-code code{font-family:ui-monospace,Consolas,monospace; font-size:14px; letter-spacing:.04em; padding:2px 8px; border:1px solid var(--v-line); border-radius:4px; background:var(--v-sunken)}
-body.adm .cw-ck{font-size:13px; font-weight:600}
-body.adm .cw-ck.done{color:var(--v-ink)}
-body.adm .cw-ck.pending{color:var(--v-warn)}
-body.adm .cw-ck.unknown,body.adm .cw-ck.na{color:var(--v-mute); font-weight:400}
+
 /* (10/23) 기업 › 담당 선생님 묶음 · 월말 할 일 달력(기업 앱 달력처럼 칸마다 글자) */
 body.adm #cw-mgr{width:auto; margin:0; min-width:120px}
 body.adm .cw-mgr-h{margin:16px 0 4px; font-size:14px; font-weight:700}

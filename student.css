@@ -29,7 +29,7 @@
   color-scheme:light dark;
   --blue-50:var(--v-cobalt-bg); --blue-100:var(--v-cobalt-bg); --blue-200:var(--v-cobalt-l); --blue-300:var(--v-cobalt-l);
   --blue-400:var(--v-cobalt); --blue-500:var(--v-cobalt); --blue-600:var(--v-cobalt); --blue-700:var(--v-cobalt-d);
-  --gold-300:var(--v-cobalt-bg); --gold-500:var(--v-cobalt); --gold-600:var(--v-cobalt-d);
+  --emph-300:var(--v-cobalt-bg); --emph-500:var(--v-cobalt); --emph-600:var(--v-cobalt-d);
   --coral-300:var(--v-warn-bg); --coral-500:var(--v-warn); --coral-600:var(--v-warn);
   --white:var(--v-paper); --paper:var(--v-bg);
   --gray-100:var(--v-sunken); --gray-200:var(--v-line); --gray-300:var(--v-line); --gray-400:var(--v-mute);
@@ -39,7 +39,7 @@
   --surface-page:var(--v-bg); --surface-card:var(--v-paper); --surface-sunken:var(--v-sunken);
   --text-primary:var(--v-ink); --text-secondary:var(--v-mute); --text-muted:var(--v-mute);
   --border-subtle:var(--v-line); --border-default:var(--v-line);
-  --focus-ring:var(--v-cobalt); --brand-gold:var(--v-cobalt); --accent-orange:var(--v-mute); --kdp-cyan:var(--v-cobalt);
+  --focus-ring:var(--v-cobalt); --brand-emph:var(--v-cobalt); --eyebrow-fg:var(--v-mute); --accent-alt:var(--v-cobalt);
   --tint-bg:var(--v-cobalt-bg); --tint-fg:var(--v-cobalt); --accent:var(--v-cobalt); --link:var(--v-cobalt);
   --tabbar-bg:color-mix(in srgb, var(--v-paper) 96%, transparent);
   --font-sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
@@ -57,10 +57,8 @@ body{background:var(--v-bg); color:var(--v-ink); font-variant-numeric:tabular-nu
 .todo-item .tt,.menu-tile .ml{font-weight:500}
 
 /* ── 3. 카드 — 그림자 대신 1px 선, 주황 윗줄 없앰 ── */
-.card,.mju-card{border:1px solid var(--v-line); box-shadow:none; border-radius:6px}
+.card{border:1px solid var(--v-line); box-shadow:none; border-radius:6px}
 .card.accent::before{display:none}
-.mju-card__accent{display:none}
-.mju-card--navy{background:var(--v-ink); color:var(--v-paper)}
 
 /* ── 4. D-day·배지 — 바탕 칠하지 않고 글자색으로(마감 임박만 warn) ── */
 .dday{background:transparent; color:var(--v-mute); font-family:inherit; font-weight:500; padding:2px 0; border-radius:0}
@@ -80,25 +78,25 @@ body{background:var(--v-bg); color:var(--v-ink); font-variant-numeric:tabular-nu
 .tabbar{border-top:1px solid var(--v-line); box-shadow:none}
 .tabbar a{font-size:12px; font-weight:500}
 
-/* (12/7 검수) gold 바탕이 남색으로 바뀐 뒤 글자(--blue-700=남색 진한색)가 남색 위 남색이 됨 — 알림 켜기 등 */
-body:not(.adm) .mju-btn--gold, body:not(.adm) .btn.gold{--_fg:#fff}
+/* (12/7 검수) 강조(emph, 옛 이름 gold) 바탕이 남색인데 글자도 진한 남색이던 것 — 알림 켜기 등. 옛 이름이 실제 색과 달라 생긴 사고라 12/7 이름을 emph 로 바꿈 */
+body:not(.adm) .mju-btn--emph, body:not(.adm) .btn.emph{--_fg:#fff}
 
 /* ── 6. 다크 모드 — styles.css 다크 블록이 박아 둔 옛 파랑·남색을 새 값으로(같은 선택자, 뒤에 로드돼 이김) ── */
 @media (prefers-color-scheme: dark){
   body:not(.adm) ::selection{background:var(--v-cobalt-bg)}
-  body:not(.adm) .card, body:not(.adm) .mju-card, body:not(.adm) .menu-tile{border-color:var(--v-line)}
-  body:not(.adm) .mju-badge--navy, body:not(.adm) .msg.student{background:var(--v-cobalt-bg); color:var(--v-cobalt)}
+  body:not(.adm) .card,body:not(.adm) .menu-tile{border-color:var(--v-line)}
+  body:not(.adm) .msg.student{background:var(--v-cobalt-bg); color:var(--v-cobalt)}
   body:not(.adm) .mju-badge--sky{background:var(--v-cobalt-bg); color:var(--v-cobalt)}
   body:not(.adm) .mju-badge--coral{background:var(--v-warn-bg); color:var(--v-warn)}
-  body:not(.adm) .mju-badge--gold{background:var(--v-cobalt-bg); color:var(--v-cobalt)}
+  body:not(.adm) .mju-badge--emph{background:var(--v-cobalt-bg); color:var(--v-cobalt)}
   body:not(.adm) .mju-alert--info, body:not(.adm) .mju-alert--success{border-color:var(--v-line); color:var(--v-ink)}
   body:not(.adm) .mju-alert--warning, body:not(.adm) .warn{border-color:var(--v-line); color:var(--v-warn)}
   body:not(.adm) .warn b{color:var(--v-warn)}
   body:not(.adm) .skel{background:var(--v-sunken)}
   body:not(.adm) .app{box-shadow:0 0 0 1px var(--v-line)}
-  body:not(.adm) .mju-btn:not(.mju-btn--secondary):not(.mju-btn--ghost):not(.mju-btn--gold):not(.mju-btn--coral):not(.mju-btn--onNavy),
-  body:not(.adm) .btn:not(.ghost):not(.gold):not(.coral){--_bg:var(--v-cobalt); --_bgh:var(--v-cobalt-d); --_fg:#121318}
-  body:not(.adm) .mju-btn--gold, body:not(.adm) .btn.gold{--_fg:#121318}
+  body:not(.adm) .mju-btn:not(.mju-btn--secondary):not(.mju-btn--ghost):not(.mju-btn--emph):not(.mju-btn--coral):not(.mju-btn--onNavy),
+  body:not(.adm) .btn:not(.ghost):not(.emph):not(.coral){--_bg:var(--v-cobalt); --_bgh:var(--v-cobalt-d); --_fg:#121318}
+  body:not(.adm) .mju-btn--emph, body:not(.adm) .btn.emph{--_fg:#121318}
 }
 
 /* ── 8. 홈(2단계) — 먹색 머리에 결론 한 문장 + 큰 숫자, 아래는 면 없이 1px 선으로 나눈 묶음과 목록 ── */
@@ -149,7 +147,7 @@ body:not(.adm) .mju-btn--gold, body:not(.adm) .btn.gold{--_fg:#fff}
 .op-els details[open] > summary{font-weight:600}
 .op-els ul{margin:6px 0 4px; padding-left:16px; font-size:13px; line-height:1.6; color:var(--v-mute)}
 .op-cur .oj-copy{margin:10px 0 0}
-.op-none{margin:10px 0; font-size:13px; color:var(--v-mute)}
+
 .op-all{margin-top:10px}
 .op-all > summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px;
   font-size:14px; font-weight:600; color:var(--v-cobalt)}
@@ -184,8 +182,7 @@ body:not(.adm) .mju-btn--gold, body:not(.adm) .btn.gold{--_fg:#fff}
 .ab-s{margin:4px 0 0; font-size:13px; line-height:1.5; color:var(--v-mute)}
 .ab-s b{font-weight:600; color:var(--v-ink)}
 .ab-warn{color:var(--v-warn)}
-.ab-note{display:block; width:100%; box-sizing:border-box; margin:10px 0 0; padding:9px 10px; font:inherit; font-size:14px;
-  color:var(--v-ink); background:var(--v-paper); border:1px solid var(--v-line); border-radius:6px}
+
 .ab-btns{display:flex; gap:8px; margin-top:8px}
 .ab-btn,.ab-cancel{min-height:40px; padding:0 16px; font:inherit; font-size:14px; font-weight:600; border-radius:6px; cursor:pointer}
 .ab-btn{flex:1; color:#fff; background:var(--v-cobalt); border:0}
@@ -199,9 +196,9 @@ body:not(.adm) .mju-btn--gold, body:not(.adm) .btn.gold{--_fg:#fff}
 .ev-tag.done{color:var(--v-mute); background:none; text-decoration:line-through}
 
 /* ── 7. 기능 글자 12px 하한(DESIGN.md) ── */
-.notice-card-time,.scale-ends,.pv-table th,.pv-table td,.cite,.act-row .at{font-size:12px}
+.notice-card-time,.pv-table th,.pv-table td,.act-row .at{font-size:12px}
 .cal-dow{font-size:12px}
-.ojt-t,.ojt-st,.oj-s,.oj-star{font-size:12.5px}
+.ojt-t,.ojt-st,.oj-s{font-size:12.5px}
 .mju-btn,.btn{border-radius:6px}
 
 /* [sql/89] 그날 능력단위·학습일지 첫 줄(달력 펼친 날) · 홈 이번 달 배정 시간 · 고용24 양식 안내 */
@@ -211,9 +208,7 @@ body:not(.adm) .mju-btn--gold, body:not(.adm) .btn.gold{--_fg:#fff}
 .ojd-line{flex:1; min-width:0; padding:7px 9px; border:1px solid var(--border-subtle, #e3e5ea); border-radius:8px; background:var(--surface-sunken, #f6f7f9); font-size:13px; line-height:1.4; word-break:keep-all; overflow-wrap:anywhere; user-select:all}
 .ojd-copy{flex:none; padding:7px 10px; border:1px solid var(--border-subtle, #e3e5ea); border-radius:8px; background:transparent; font-size:12.5px; color:inherit; cursor:pointer}
 .ojd-sel{margin-top:6px; width:100%; padding:6px 8px; border:1px solid var(--border-subtle, #e3e5ea); border-radius:8px; background:transparent; font-size:12.5px; color:inherit}
-.op-bn small.op-guide{display:block; margin-top:2px; font-size:12px; font-weight:400; color:var(--v-mute)}
-.w24-form{margin:8px 0 10px; padding-left:18px; font-size:12.5px; line-height:1.6; color:var(--v-mute)}
-.w24-form b{color:var(--v-ink, inherit)}
+
 /* (11/5) 학생 앱 '센터 선생님께 알리기' — 대화방 링크 버튼 */
 .ab-msg{display:flex; align-items:center; justify-content:center; min-height:40px; margin-top:8px; border-radius:6px; background:var(--v-cobalt); color:#fff; font-size:14px; font-weight:600; text-decoration:none}
 .ab-msg:active{background:var(--v-cobalt-d)}

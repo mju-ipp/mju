@@ -16,7 +16,7 @@
   --blue-50:#EEF5FB; --blue-100:#D7E9F7; --blue-200:#A9CDEC; --blue-300:#5FA3D8;
   --blue-400:#1F8FD0; --blue-500:#1078C4; --blue-600:#1078C4; --blue-700:#0C5E9C;
   /* ── 포인트: 오렌지(액센트) + 레드(긴급/삭제) ── */
-  --gold-300:#FDE3C4; --gold-500:#EF7D00; --gold-600:#C96400;
+  --emph-300:#FDE3C4; --emph-500:#EF7D00; --emph-600:#C96400;
   --coral-300:#FCD9CF; --coral-500:#E23B2E; --coral-600:#C12B20;
   /* ── 중립(KDP 블루그레이) ── */
   --white:#FFFFFF; --paper:#E9EEF6;
@@ -30,9 +30,9 @@
   --surface-page:var(--paper); --surface-card:var(--white); --surface-sunken:var(--gray-100);
   --text-primary:var(--ink-900); --text-secondary:var(--gray-600); --text-muted:var(--gray-500);
   --border-subtle:var(--gray-200); --border-default:var(--gray-300);
-  --focus-ring:#00A4D8; --brand-gold:var(--gold-500);
+  --focus-ring:#00A4D8; --brand-emph:var(--emph-500);
   /* KDP 오렌지 액센트(아이브로우·네임플레이트) + 시안 */
-  --accent-orange:#EF7D00; --kdp-cyan:#00A4D8;
+  --eyebrow-fg:#EF7D00; --accent-alt:#00A4D8;
   /* 파랑 틴트(연파랑 배경+블루 전경)·액센트·링크 — 다크모드에서 이 4개만 뒤집힘 */
   --tint-bg:var(--blue-50); --tint-fg:var(--blue-600); --accent:var(--blue-600); --link:var(--blue-500);
   --tabbar-bg:rgba(255,255,255,.96);
@@ -57,7 +57,7 @@
   --bg:var(--paper); --card:var(--white); --line:var(--gray-200);
   --text:var(--ink-900); --muted:var(--gray-500); --note:var(--gray-600);
   --ok:var(--success-500); --err:var(--danger-500);
-  --cream:#fff; --sand-bg:var(--gray-100); --clay:var(--gold-500); --sand:var(--gold-500);
+  --cream:#fff; --sand-bg:var(--gray-100); --clay:var(--emph-500); --sand:var(--emph-500);
   --radius:var(--radius-lg);
   --shadow:var(--shadow-md);
 }
@@ -112,7 +112,7 @@ a{color:var(--link); text-underline-offset:3px}
 .ph-back{width:32px; height:44px; margin-left:-8px; display:flex; align-items:center; justify-content:center;
   background:none; border:0; color:var(--text-primary); cursor:pointer; padding:0; text-decoration:none}
 .ph-back:active{opacity:.6}
-.ph-gold{display:none}  /* 골드 룰 제거 — 헤더 하단 헤어라인으로 대체 */
+.ph-rule{display:none}  /* 골드 룰 제거 — 헤더 하단 헤어라인으로 대체 */
 
 /* ── 본문 ── */
 .ph-body{padding:20px 16px 36px; flex:1; display:flex; flex-direction:column; gap:24px}
@@ -125,16 +125,16 @@ a{color:var(--link); text-underline-offset:3px}
 /* ===================================================================
    카드 / 공통 텍스트
    =================================================================== */
-.card,.mju-card{background:var(--surface-card); border:1px solid transparent;
+.card{background:var(--surface-card); border:1px solid transparent;
   border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); overflow:hidden}
 .card{padding:20px; display:block}
-.mju-card{display:flex; flex-direction:column}
-.mju-card--raised{box-shadow:var(--shadow-sm); border-color:transparent}
-.mju-card--navy{background:var(--blue-600); border-color:transparent; color:#fff}
-.mju-card__accent{height:4px; flex:none; background:var(--brand-gold)}
-.mju-card__body{padding:20px; display:flex; flex-direction:column; gap:8px}
+
+
+
+
+
 .card.accent{border-top:0; position:relative}
-.card.accent::before{content:""; display:block; position:absolute; left:0; right:0; top:0; height:4px; background:var(--gold-500)}
+.card.accent::before{content:""; display:block; position:absolute; left:0; right:0; top:0; height:4px; background:var(--emph-500)}
 
 h2{font-size:16px; font-weight:800; color:var(--text-primary); margin:0 0 12px; letter-spacing:-.01em}
 .ph-card-title{font-size:17px; font-weight:800; letter-spacing:-.02em; margin:0 0 10px;
@@ -168,15 +168,15 @@ h2{font-size:16px; font-weight:800; color:var(--text-primary); margin:0 0 12px; 
 .menu-tile .ml{font-size:14.5px; font-weight:750; letter-spacing:-.01em; color:var(--text-primary)}
 .menu-tile .mbadge{position:absolute; top:12px; right:12px}
 .menu-group-label{font-size:11px; font-weight:820; letter-spacing:.12em; text-transform:uppercase;
-  color:var(--accent-orange); margin:8px 2px}
+  color:var(--eyebrow-fg); margin:8px 2px}
 .menu-group-label:first-child{margin-top:0}
 
 /* ===================================================================
    폼 요소
    =================================================================== */
 label{display:block; font-size:13px; font-weight:750; color:var(--text-primary); margin:14px 0 6px; letter-spacing:-.01em}
-.field-label{font-size:13px; font-weight:750; margin:0 0 6px; display:block}
-.field-label .req,.req{color:var(--coral-600)}
+
+.req{color:var(--coral-600)}
 input[type=text],input[type=tel],input[type=email],input[type=password],input[type=number],input[type=date],input[type=search],select,textarea{
   width:100%; padding:12px 14px; font-size:16px; /* 16px=iOS 자동확대 방지 */
   border:1px solid var(--border-default); border-radius:8px; background:var(--surface-card); color:var(--text-primary);
@@ -210,13 +210,13 @@ select.ph-select{height:46px; padding:0 12px}
 .role-card .rc-s{font-size:12px; color:var(--text-muted); margin-top:1px}
 
 /* ── 동의 박스 ── */
-.consent,.consent-box{background:var(--surface-sunken); border-radius:12px; padding:14px 14px 6px; margin-top:14px;
+.consent{background:var(--surface-sunken); border-radius:12px; padding:14px 14px 6px; margin-top:14px;
   font-size:12.5px; color:var(--text-secondary); line-height:1.65}
-.consent-box .cb-t{font-size:13px; font-weight:800; margin-bottom:8px}
+
 .consent>b{font-size:13px; font-weight:800; color:var(--text-primary)}
-.consent-box ul,.consent ul{margin:0 0 10px; padding-left:16px}
-.consent-box li{font-size:12.5px; line-height:1.6; color:var(--text-secondary); margin-bottom:3px}
-.consent-box .cb-link,.consent a{font-size:12.5px; color:var(--blue-500); text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.consent ul{margin:0 0 10px; padding-left:16px}
+
+.consent a{font-size:12.5px; color:var(--blue-500); text-decoration:underline; text-underline-offset:3px; cursor:pointer}
 .check-row,.consent .row{display:flex; align-items:flex-start; gap:10px; padding:11px 0; min-height:44px;
   box-sizing:border-box; cursor:pointer; border-top:1px solid var(--gray-200); margin-top:10px}
 .consent .row:first-of-type{margin-top:10px}
@@ -246,12 +246,12 @@ select.ph-select{height:46px; padding:0 12px}
 .mju-btn:focus-visible,.btn:focus-visible{outline:2px solid var(--focus-ring); outline-offset:2px}
 .mju-btn[disabled],.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
 .mju-btn--sm{font-size:13px; padding:8px 14px; border-radius:var(--radius-sm)}
-.mju-btn--lg,.btn.lg{font-size:17px; padding:15px 28px}
+.btn.lg{font-size:17px; padding:15px 28px}
 .mju-btn--full,.btn{width:100%}
-.mju-btn--secondary,.btn.ghost{--_bg:var(--surface-card); --_fg:var(--tint-fg); --_bd:var(--accent); --_bgh:var(--tint-bg)}
-.btn.ghost{box-shadow:none}
-.mju-btn--ghost{--_bg:transparent; --_fg:var(--tint-fg); --_bd:transparent; --_bgh:var(--tint-bg)}
-.mju-btn--gold,.btn.gold{--_bg:var(--gold-500); --_fg:var(--blue-700); --_bd:transparent; --_bgh:var(--gold-600)}
+.mju-btn--secondary{--_bg:var(--surface-card); --_fg:var(--tint-fg); --_bd:var(--accent); --_bgh:var(--tint-bg)}
+
+
+.mju-btn--emph,.btn.emph{--_bg:var(--emph-500); --_fg:var(--blue-700); --_bd:transparent; --_bgh:var(--emph-600)}
 .mju-btn--coral,.btn.coral{--_bg:var(--coral-500); --_fg:#fff; --_bd:transparent; --_bgh:var(--coral-600)}
 /* 보조적 파괴 액션(정리·기록 비우기·행 삭제) — 채움 코랄(즉시 파괴)보다 한 단계 낮은 위험 신호 */
 .mju-btn--coral-outline{--_bg:var(--surface-card); --_fg:var(--coral-600); --_bd:var(--coral-500); --_bgh:var(--coral-300)}
@@ -263,9 +263,9 @@ select.ph-select{height:46px; padding:0 12px}
 .mju-badge{display:inline-flex; align-items:center; gap:6px; font-family:var(--font-sans);
   font-weight:700; font-size:12px; line-height:1; padding:5px 10px; border-radius:var(--radius-pill);
   white-space:nowrap; background:var(--tint-bg); color:var(--tint-fg)}
-.mju-badge--navy{background:var(--blue-600); color:#fff}
+
 .mju-badge--sky{background:var(--blue-100); color:var(--blue-600)}
-.mju-badge--gold{background:var(--gold-300); color:var(--gold-600)}
+.mju-badge--emph{background:var(--emph-300); color:var(--emph-600)}
 .mju-badge--coral{background:var(--coral-300); color:var(--coral-600)}
 .mju-badge--neutral{background:var(--gray-200); color:var(--gray-700)}
 .mju-badge--success{background:var(--success-50); color:var(--success-500)}
@@ -332,11 +332,10 @@ select.ph-select{height:46px; padding:0 12px}
 .empty-state .es{font-size:13px; line-height:1.65; color:var(--text-muted); max-width:250px; margin:0 auto}
 
 /* ── 만족도 5점 척도 ── */
-.scale-row{display:flex; gap:7px; margin-top:8px}
-.scale-btn{flex:1; height:46px; border-radius:11px; border:1.5px solid var(--border-default); background:var(--surface-card);
-  font-family:inherit; font-size:15px; font-weight:700; color:var(--text-secondary); cursor:pointer; transition:all 120ms ease}
-.scale-btn.sel{background:var(--accent); border-color:var(--accent); color:#fff}
-.scale-ends{display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-top:5px}
+
+
+
+
 
 /* ── 처리방침 문서 ── */
 .pv-sec{margin-bottom:18px}
@@ -356,29 +355,25 @@ select.ph-select{height:46px; padding:0 12px}
 .sec-check-row .tn{font-family:var(--mono); font-size:12.5px}
 
 /* ── 토스트 ── */
-.ph-toast{position:fixed; left:50%; bottom:28px; transform:translateX(-50%); background:var(--ink-800); color:var(--paper);
-  font-size:13px; font-weight:600; padding:10px 18px; border-radius:999px; white-space:nowrap; z-index:1200;
-  box-shadow:0 8px 24px rgba(7,22,72,.3); animation:toast-in 180ms ease}
+
 @keyframes toast-in{from{opacity:0; transform:translateX(-50%) translateY(8px)} to{opacity:1; transform:translateX(-50%) translateY(0)}}
 
 /* ===================================================================
    기존 .topbar (리디자인 안 된 페이지용) — 명지 네이비로 매핑
    =================================================================== */
-.topbar{background:var(--surface-card);
-  color:var(--text-primary); padding:44px 18px 18px; text-align:center; position:relative;
-  border-bottom:1px solid var(--border-subtle)}
-.topbar h1{margin:0; font-size:20px; font-weight:800; letter-spacing:-.03em; color:var(--text-primary)}
-.topbar h1::after{content:""; display:block; width:28px; height:3px; border-radius:999px; background:var(--accent-orange); margin:11px auto 0}
-.topbar p{margin:9px auto 0; font-size:12.5px; line-height:1.5; color:var(--text-muted); max-width:34ch}
+
+
+
+
 
 /* ===================================================================
    관리자 콘솔 (데스크톱 2단 레이아웃)
    =================================================================== */
 .adm-header{background:var(--surface-card); color:var(--text-primary); padding:0 24px; border-bottom:1px solid var(--border-subtle)}
 .adm-header-inner{max-width:1240px; margin:0 auto; min-height:64px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 0}
-.adm-header img.sym{width:26px; height:26px; object-fit:contain}
+
 .adm-header .ttl{font-size:16px; font-weight:800; letter-spacing:-.03em; color:var(--text-primary)}
-.adm-header .lk{font-size:10.5px; font-weight:820; letter-spacing:.13em; text-transform:uppercase; color:var(--accent-orange)}
+.adm-header .lk{font-size:10.5px; font-weight:820; letter-spacing:.13em; text-transform:uppercase; color:var(--eyebrow-fg)}
 .adm-header .mail{font-family:var(--mono); font-size:12px; color:var(--text-muted)}
 .adm-mark{display:inline-flex; align-items:center; flex-shrink:0}
 .adm-mark svg{display:block}
@@ -393,9 +388,9 @@ select.ph-select{height:46px; padding:0 12px}
   transition:background 120ms ease, color 120ms ease; width:100%}
 .adm-nav-item:hover{background:var(--blue-50); color:var(--blue-600)}
 .adm-nav-item.act{background:var(--blue-600); color:#fff}
-.adm-nav-item .cnt{margin-left:auto; font-family:var(--mono); font-size:11px; font-weight:700; color:var(--accent-orange)}
+.adm-nav-item .cnt{margin-left:auto; font-family:var(--mono); font-size:11px; font-weight:700; color:var(--eyebrow-fg)}
 .adm-nav-item.act .cnt{color:var(--blue-200)}
-.adm-nav-sep{height:1px; background:var(--gray-100); margin:6px 10px}
+
 .adm-main{display:flex; flex-direction:column; gap:18px; min-width:0}
 .adm-h2{font-size:19px; font-weight:800; letter-spacing:-.02em; margin:4px 0 0; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
 .adm-h2 .hint{font-size:12.5px; font-weight:500; color:var(--text-secondary)}   /* muted 는 밝은 배경에서 대비 4.5:1 미달 */
@@ -414,23 +409,20 @@ select.ph-select{height:46px; padding:0 12px}
 .act-row .av{color:var(--text-secondary)}
 .act-row .at{margin-left:auto; font-family:var(--mono); font-size:11.5px; color:var(--text-muted); flex-shrink:0}
 
-.mem-row{display:flex; align-items:center; gap:12px; padding:11px 0; border-top:1px solid var(--gray-100)}
-.mem-row:first-child{border-top:0}
-.mem-row .mn{font-size:14.5px; font-weight:800}
-.mem-row .md{font-size:12.5px; color:var(--text-muted); margin-top:2px}
-.mem-row .phone-btn{display:inline-flex; align-items:center; gap:5px; font-family:var(--mono); font-size:12px;
-  color:var(--text-secondary); background:var(--surface-sunken); border:0; border-radius:7px; padding:4px 8px; cursor:pointer}
-.icon-btn{width:36px; height:36px; border-radius:10px; border:1px solid var(--border-default); background:var(--surface-card);
-  color:var(--text-secondary); cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
-  transition:all 120ms ease; flex-shrink:0}
-.icon-btn:hover{border-color:var(--accent); color:var(--tint-fg)}
 
-.agg-row{display:grid; grid-template-columns:130px 1fr 52px; gap:14px; align-items:center; padding:9px 0}
-.agg-row .al{font-size:13.5px; font-weight:750}
-.agg-bar{height:10px; border-radius:999px; background:var(--gray-100); overflow:hidden}
-.agg-bar i{display:block; height:100%; border-radius:999px; background:var(--blue-500)}
-.agg-row .an{font-family:var(--mono); font-size:13px; font-weight:700; color:var(--blue-600); text-align:right}
-.agg-row.total .agg-bar i{background:var(--gold-500)}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .modal-veil{position:fixed; inset:0; background:rgba(7,22,72,.45); z-index:1100; display:flex; align-items:center;
   justify-content:center; padding:24px; backdrop-filter:blur(2px)}
@@ -451,7 +443,7 @@ select.ph-select{height:46px; padding:0 12px}
   .adm-nav::-webkit-scrollbar{height:5px}
   .adm-nav::-webkit-scrollbar-thumb{background:var(--gray-300); border-radius:999px}
   .adm-nav-item{width:auto; flex:0 0 auto}
-  .adm-nav-sep{width:1px; height:auto; align-self:stretch; margin:6px 2px; flex:0 0 auto}
+  
   .stat-row{grid-template-columns:1fr 1fr}
   /* iOS 포커스 확대 방지 — 폰 폭에서 관리자 입력 글꼴을 16px 이상으로 */
   body.adm input,body.adm select,body.adm textarea{font-size:max(16px,1em)}
@@ -463,11 +455,11 @@ select.ph-select{height:46px; padding:0 12px}
 /* 정보 담은 작은 글씨 키움(고령 가독성) */
 .ph-sub{font-size:13px}
 .notice-card-time{font-size:12.5px}
-.scale-ends{font-size:12px}
+
 .pv-sec p,.pv-sec li{font-size:13px}
 .pv-table th,.pv-table td{font-size:12px}
 /* 골드 배지 대비 개선(연골드 위 연골드 → 진골드 위 네이비) */
-.mju-badge--gold{background:var(--gold-500); color:var(--blue-700)}
+.mju-badge--emph{background:var(--emph-500); color:var(--blue-700)}
 
 /* iOS 노치/다이나믹아일랜드 안전영역 */
 .ph-header{padding-top:max(54px, calc(env(safe-area-inset-top, 0px) + 14px))}
@@ -589,21 +581,20 @@ body.has-tabbar .ph-body{padding-bottom:84px}
   clip:rect(0 0 0 0); white-space:nowrap; border:0}
 
 /* ── 진행단계 스테퍼 (기업담당자 홈 · 관리자 기업 탭) ── */
-.stage-list{display:flex; flex-direction:column; margin-top:6px}
-.stage-item{display:flex; gap:11px}
-.stage-item .stage-col{display:flex; flex-direction:column; align-items:center}
-.stage-dot{width:20px; height:20px; border-radius:999px; flex-shrink:0; display:flex; align-items:center;
-  justify-content:center; color:#fff; background:var(--gray-300); box-sizing:border-box}
-.stage-dot [data-lucide]{width:12px; height:12px}
-.stage-item.done .stage-dot{background:var(--success-500)}
-.stage-item.now  .stage-dot{background:var(--accent)}
-.stage-item.todo .stage-dot{background:transparent; border:2px solid var(--gray-300)}
-.stage-line{width:2px; flex:1; min-height:12px; background:var(--border-subtle)}
-.stage-item.done .stage-line{background:var(--success-500); opacity:.35}
-.stage-body{padding-bottom:13px; min-width:0; flex:1}
-.stage-t{font-size:13.5px; font-weight:750; display:flex; align-items:center; gap:7px; flex-wrap:wrap}
-.stage-item.todo .stage-t{color:var(--text-muted); font-weight:600}
-.stage-s{font-size:12px; color:var(--text-secondary); margin-top:2px; line-height:1.55}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ── 초대코드 입력 ── */
 .code-input{text-transform:uppercase; letter-spacing:.14em; font-family:var(--mono); font-weight:700}
@@ -614,14 +605,14 @@ body.has-tabbar .ph-body{padding-bottom:84px}
 .diag-card[open] > summary::after{transform:rotate(90deg)}
 
 /* ── 가입폼 관심직무 다중 칩 ── */
-.chips-wrap{display:flex; gap:7px; flex-wrap:wrap; margin-top:8px}
+
 
 /* ── 모집·소개 페이지 ── */
-.benefit-num{font-size:22px; font-weight:800; letter-spacing:-.02em; color:var(--tint-fg)}
-.benefit-cap{font-size:12px; color:var(--text-muted); margin-top:2px; line-height:1.5}
-.cite{font-size:11.5px; color:var(--text-muted); margin-top:8px; line-height:1.5}
-.cite::before{content:"근거 · "}
-.intro-flow{display:flex; flex-direction:column; gap:0; margin-top:6px}
+
+
+
+
+
 
 /* ── 학생 일정 월간 달력 (토큰만 사용 — 다크모드 자동 대응) ── */
 .cal-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
@@ -671,7 +662,7 @@ body.has-tabbar .ph-body{padding-bottom:84px}
     --shadow-lg:0 12px 28px rgba(0,0,0,.55),0 6px 10px rgba(0,0,0,.35);
   }
   /* 다크: 그림자가 약해 카드 헤어라인 복원(라이트는 테두리 제거 + 그림자로만 분리) */
-  body:not(.adm) .card, body:not(.adm) .mju-card, body:not(.adm) .menu-tile{border-color:var(--border-subtle)}
+body:not(.adm) .card,body:not(.adm) .menu-tile{border-color:var(--border-subtle)}
   body:not(.adm) ::selection{background:#2A4A7A}
   /* 라이트 전용 하드코딩 색 보정 */
   body:not(.adm) .warn{background:var(--warning-50); border-color:#574117; color:#E9CD92}
@@ -681,17 +672,17 @@ body.has-tabbar .ph-body{padding-bottom:84px}
   body:not(.adm) .mju-alert--warning{border-color:#574117; color:#E9CD92}
   body:not(.adm) .mju-badge--sky{background:#1B2F52; color:#9CC3F0}
   body:not(.adm) .mju-badge--coral{background:#3A1D18; color:#FF9C8C}
-  body:not(.adm) .mju-badge--gold{background:var(--gold-500); color:#142037}
+  body:not(.adm) .mju-badge--emph{background:var(--emph-500); color:#142037}
   body:not(.adm) .dday.muted{background:var(--gray-200); color:var(--gray-500)}
   /* 네이비 채움 요소 — 다크 카드(#151C2B) 위에서 가라앉으므로 밝은 브랜드 블루로 */
-  body:not(.adm) .mju-badge--navy{background:#1A4FA0}
+
   body:not(.adm) .msg.student{background:#1A4FA0}
   body:not(.adm) .skel{background:#232E45}
   body:not(.adm) .skel::after{background:linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent)}
   body:not(.adm) .app{box-shadow:0 0 0 1px var(--gray-100)}
   /* 네이비 채움 버튼은 다크에서 너무 가라앉음 → 살짝 밝은 브랜드 블루 */
-  body:not(.adm) .mju-btn:not(.mju-btn--secondary):not(.mju-btn--ghost):not(.mju-btn--gold):not(.mju-btn--coral):not(.mju-btn--onNavy),
-  body:not(.adm) .btn:not(.ghost):not(.gold):not(.coral){--_bg:#1A4FA0; --_bgh:#16438A}
+  body:not(.adm) .mju-btn:not(.mju-btn--secondary):not(.mju-btn--ghost):not(.mju-btn--emph):not(.mju-btn--coral):not(.mju-btn--onNavy),
+  body:not(.adm) .btn:not(.ghost):not(.emph):not(.coral){--_bg:#1A4FA0; --_bgh:#16438A}
 }
 
 /* ===== 관리자 가입자 표(정렬·필터·다중선택·개인지정) — 데스크톱 폴리시 ===== */
@@ -711,7 +702,7 @@ body.has-tabbar .ph-body{padding-bottom:84px}
 /* ===== 명단 등록 탭(onboard) 폼 폴리시 — 적정폭·번호·파일 드롭존·버튼 크기 ===== */
 #sec-onboard{counter-reset:onb}
 #sec-onboard .card{max-width:780px}
-#sec-onboard .card .ph-card-title::before{counter-increment:onb;content:counter(onb)" · ";color:var(--accent-orange);font-weight:800}
+#sec-onboard .card .ph-card-title::before{counter-increment:onb;content:counter(onb)" · ";color:var(--eyebrow-fg);font-weight:800}
 #sec-onboard input[type=file]{font-size:13px;padding:9px 10px;border:1px dashed var(--border-default);border-radius:8px;background:var(--surface-sunken);color:var(--text-secondary);cursor:pointer;flex:1;min-width:200px}
 #sec-onboard input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-right:10px;padding:7px 12px;border:0;border-radius:6px;background:var(--tint-bg);color:var(--tint-fg);cursor:pointer}
 
@@ -725,16 +716,16 @@ body.has-tabbar .ph-body{padding-bottom:84px}
 .ojt-st.short{color:var(--coral-600)}
 .ojt-st.none{color:var(--text-muted)}
 .ojt-st.none::before{background:transparent; box-shadow:0 0 0 1.2px currentColor inset}
-.ojt-sum{padding:2px 2px 12px; margin-bottom:10px; border-bottom:1px solid var(--border-subtle)}
-.ojt-big{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap}
-.ojt-big b{font-size:30px; font-weight:400; color:var(--tint-fg); line-height:1}
-.ojt-big span{font-size:13px; color:var(--text-secondary)}
-.ojt-legend{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; margin-top:10px; font-size:12px; color:var(--text-secondary)}
-.ojt-legend[hidden]{display:none}   /* display:flex 가 hidden 속성을 덮어 범례가 늘 보이던 것 */
-.ojt-legend .sw{display:inline-block; width:11px; height:11px; border-radius:3px; background:var(--tint-bg); vertical-align:-1px; margin-right:4px}
-.ojt-daycard{border:1px solid var(--tint-bg)}
-.ojt-daycard .ojt-st{font-size:12.5px; margin-left:4px}
-.ojt-daycard .ojt-st::before{width:6px; height:6px}
+
+
+
+
+
+   /* display:flex 가 hidden 속성을 덮어 범례가 늘 보이던 것 */
+
+
+
+
 
 /* ── 공지 첨부 링크(관리자 개편 7단계) — 본문 끝 '첨부 · 자료|일정|설문' 줄 ── */
 .notice-att{display:flex; flex-direction:column; gap:6px; margin-top:10px}
@@ -742,17 +733,17 @@ body.has-tabbar .ph-body{padding-bottom:84px}
 .notice-att-link b{font-weight:700; flex-shrink:0}
 .notice-att-link::after{content:"›"; margin-left:auto; font-size:18px; line-height:1}
 /* [OFF-JT 새 3단계] 내 수업 — 날짜별 달력 칸 · 날짜 상세 · 능력단위별 목록 (calendar.html, sql/62) */
-.oj-hide{display:none !important}
-.oj-seg{display:flex; padding:3px; border-radius:10px; background:var(--surface-sunken); margin-bottom:12px}
-.oj-seg button{flex:1; min-height:38px; border:0; border-radius:8px; background:transparent; font:inherit; font-size:14px; font-weight:600; color:var(--text-secondary); cursor:pointer}
-.oj-seg button.on{background:var(--surface-card); color:var(--text-primary); box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.oj-seg button:focus-visible{outline:2px solid var(--focus-ring); outline-offset:1px}
+
+
+
+
+
 .cal-cell.offjt{background:var(--tint-bg); color:var(--tint-fg); cursor:pointer; min-height:56px; justify-content:flex-start; padding-top:5px}
 .cal-cell.offjt.past{color:var(--tint-fg); opacity:.72}
 .oj-s{font-size:10px; font-weight:600; line-height:1.15; letter-spacing:-.03em; max-width:100%; overflow:hidden; white-space:nowrap}
-.oj-star{color:var(--coral-600); font-size:10px; margin-left:1px; vertical-align:1px}
-.ojt-legend .sw.oj{background:var(--tint-bg)}
-.oj-daycard{border:1px solid var(--tint-bg)}
+
+
+
 .oj-u{display:flex; flex-direction:column; gap:2px; padding:10px 0}
 .oj-u + .oj-u{border-top:1px solid var(--border-subtle)}
 details.oj-u > summary{list-style:none; cursor:pointer; display:flex; flex-direction:column; gap:2px; position:relative}
@@ -769,12 +760,12 @@ details.oj-u[open] > summary .oj-u-more{color:var(--text-muted)}
 .oj-el > summary{cursor:pointer; font-size:14px; font-weight:600; color:var(--text-primary); padding:6px 0}
 .oj-el ul{margin:0 0 6px; padding-left:18px; font-size:13.5px; line-height:1.6; color:var(--text-secondary)}
 .oj-el li + li{margin-top:4px}
-.oj-prog{display:flex; align-items:center; gap:8px; margin-top:4px}
-.oj-bar{flex:1; height:6px; border-radius:99px; background:var(--surface-sunken); overflow:hidden}
-.oj-bar i{display:block; height:100%; background:var(--accent); border-radius:99px}
-.oj-prog span{font-size:12px; color:var(--text-muted); white-space:nowrap}
-.oj-est{margin:0 0 10px; font-size:13px}
-.oj-grp{padding:14px 16px}
+
+
+
+
+
+
 /* [sql/63] 홈 일정 카드 — 달 넘기기 달력(학생: OFF-JT 수업·OJT 훈련·월 예정·능력단위) */
 /* 주말 칸 좁게 + 카드 안쪽 여백까지 써서 평일 수업 칸 넓게 */
 .hc-cal{grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; margin-left:-10px; margin-right:-10px}   /* 월~금 5칸 */
@@ -786,7 +777,7 @@ details.oj-u[open] > summary .oj-u-more{color:var(--text-muted)}
 .hc-day-t{margin:0 0 2px; font-size:14px; font-weight:700; color:var(--text-primary)}
 .hc-sub{margin:14px 0 2px; font-size:12.5px; font-weight:700; color:var(--text-muted)}
 .hc-chips{margin:6px 0 2px}
-.hc-grp{padding:8px 0 4px}
-.hc-grp + .hc-grp{border-top:1px solid var(--border-subtle)}
-.hc-grp-t{margin:6px 0 2px; font-size:15px; font-weight:700; color:var(--text-primary)}
+
+
+
 .hc-today{margin:12px 14px 0 0; min-height:36px; padding:0 14px; border:1px solid var(--border-default); border-radius:8px; background:var(--surface-card); font:inherit; font-size:13px; font-weight:600; color:var(--text-secondary); cursor:pointer}
