@@ -26,11 +26,11 @@ export function configReady() {
  *  서버 호출은 읽기 목록(PREVIEW_READ_RPC)만 보냄 — 나머지는 서버에 안 가고 오류 {code:'PREVIEW'}(새 쓰기 함수도 기본 막힘). */
 const PREVIEW_KEY = 'ilhak_preview', PREVIEW_HANDOFF = 'ilhak_preview_handoff';
 const PREVIEW_READ_RPC = new Set([
-  'center_id_for_slug', 'public_notices', 'poll_results', 'get_consultation',
+  'center_id_for_slug', 'public_notices',
   'my_attendance', 'my_attendance_days', 'my_absences', 'my_offjt_units',
   'my_targeted_calendar', 'my_targeted_calendar_from', 'my_task_checks', 'my_company_task_checks',
   'my_personal_notices', 'my_targeted_library', 'my_chats', 'my_chat_messages', 'my_chat_unread',
-  'company_home', 'my_company_info', 'my_company_stage', 'my_ojt_daily_units', 'company_ojt_units',
+  'company_home', 'my_company_info', 'my_ojt_daily_units', 'company_ojt_units',
 ]);
 const PREVIEW = (() => {
   if (/(^|\/)admin(\.html)?$/.test(location.pathname)) return null;   // GitHub Pages 는 /admin 로도 열림(11/5 검수)
