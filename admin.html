@@ -10,25 +10,25 @@
   <script src="./config.js"></script>
   <style>
     .msg{max-width:80%;padding:9px 12px;border-radius:12px;margin:5px 0;font-size:14px;white-space:pre-wrap}
-    .msg.student{background:var(--blue-50);color:var(--text-primary);margin-right:auto}
-    .msg.admin{background:var(--blue-600);color:#fff;margin-left:auto}
+    .msg.student{background:var(--v-cobalt-bg);color:var(--v-ink);margin-right:auto}
+    .msg.admin{background:var(--v-cobalt);color:#fff;margin-left:auto}
     table.rep{width:100%;border-collapse:collapse;margin-top:10px}
-    table.rep th,table.rep td{border:1px solid var(--gray-200);padding:7px 9px;font-size:14px;text-align:center}
-    table.rep th{background:var(--surface-sunken);color:var(--blue-600)}
+    table.rep th,table.rep td{border:1px solid var(--v-line);padding:7px 9px;font-size:14px;text-align:center}
+    table.rep th{background:var(--v-sunken);color:var(--v-cobalt)}
     .adm-2col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
     /* 가입자 화면 세그먼트 — 표 필터 칩(rg-seg)과 다른 위계로 보이게 세그먼트 컨트롤형 */
-    #mo-seg{display:inline-flex;gap:4px;background:var(--surface-sunken);border-radius:12px;padding:5px;margin:2px 0 0}
+    #mo-seg{display:inline-flex;gap:4px;background:var(--v-sunken);border-radius:12px;padding:5px;margin:2px 0 0}
     #mo-seg .chip{border:0;background:transparent;border-radius:9px;font-weight:800;padding:8px 16px}
-    #mo-seg .chip.on{background:var(--blue-600);color:#fff}
+    #mo-seg .chip.on{background:var(--v-cobalt);color:#fff}
     button.stat-cell{font:inherit;text-align:left;cursor:pointer}
-    button.stat-cell:hover{border-color:var(--accent)}
-    button.stat-cell:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+    button.stat-cell:hover{border-color:var(--v-cobalt)}
+    button.stat-cell:focus-visible{outline:2px solid var(--v-cobalt);outline-offset:2px}
     #sv-report{overflow-x:auto}
     @media(max-width:820px){.adm-2col{grid-template-columns:1fr}}
     @media print{ body *{visibility:hidden} #sv-report,#sv-report *{visibility:visible} #sv-report{position:absolute;left:0;top:0;width:100%} .adm-header,.adm-nav,.btn,.mju-btn{display:none!important} }
     /* [UX] 표 안 영구삭제 버튼을 복사·메일·수정과 시각 분리 — 오클릭 방지 */
-    .phone-btn.phone-btn--danger{color:var(--coral-600);background:transparent;border:1px solid var(--coral-300)}
-    .phone-btn.phone-btn--danger:hover{background:var(--coral-300)}
+    .phone-btn.phone-btn--danger{color:var(--v-warn);background:transparent;border:1px solid var(--v-warn-bg)}
+    .phone-btn.phone-btn--danger:hover{background:var(--v-warn-bg)}
   </style>
 </head>
 <body class="adm">
@@ -320,7 +320,7 @@
           <div class="card">
             <div style="display:flex;align-items:center;gap:8px">
               <p class="ph-card-title" style="margin:0;flex:1">등록된 일정</p>
-              <button class="mju-btn mju-btn--coral-outline mju-btn--sm" id="c-clean"><i data-lucide="trash-2"></i> 지난 일정 정리</button>
+              <button class="mju-btn mju-btn--danger-outline mju-btn--sm" id="c-clean"><i data-lucide="trash-2"></i> 지난 일정 정리</button>
             </div>
             <input type="text" id="c-q" placeholder="제목 검색" aria-label="일정 제목 검색" style="margin:6px 0;padding:8px 11px;font-size:13px;border-radius:8px" />
             <div id="c-list"></div>
@@ -439,7 +439,7 @@
             <button class="mju-btn mju-btn--secondary mju-btn--sm" id="rg-bcard" title="현장 설치용 — QR(개인 링크)·초대코드·설치 순서 카드, A4 한 장 8명"><i data-lucide="qr-code"></i> 설치 카드 인쇄</button>
             <button class="mju-btn mju-btn--secondary mju-btn--sm" id="rg-bcohort"><i data-lucide="users"></i> 기수 변경</button>
             <button class="mju-btn mju-btn--secondary mju-btn--sm" id="rg-bstatus"><i data-lucide="tag"></i> 상태 변경</button>
-            <button class="mju-btn mju-btn--coral mju-btn--sm" id="rg-bdelete"><i data-lucide="trash-2"></i> 삭제</button>
+            <button class="mju-btn mju-btn--danger mju-btn--sm" id="rg-bdelete"><i data-lucide="trash-2"></i> 삭제</button>
             <button class="mju-btn mju-btn--secondary mju-btn--sm" id="rg-clearsel">선택 해제</button>
           </div>
           <p class="note" id="rg-count"></p>
@@ -500,10 +500,10 @@
             <button type="button" class="phone-btn" id="stu-next" aria-label="다음 달">▶</button>
           </div>
           <div class="filter-chips" id="stu-months" style="margin:0 0 8px"></div>
-          <p class="note" id="stu-units" style="margin:0 0 4px;color:var(--text-primary)" hidden></p>
+          <p class="note" id="stu-units" style="margin:0 0 4px;color:var(--v-ink)" hidden></p>
           <p class="note" id="stu-lede" style="margin:0 0 8px"></p>
           <div class="stu-cal" id="stu-cal"></div>
-          <div class="stu-legend" id="stu-legend"><span><i class="sw"></i>훈련 날</span><span class="st-dot">인정</span><span class="st-dot" style="color:var(--danger-500)">모자람</span><span class="st-dot st-none">기록 없음</span></div>
+          <div class="stu-legend" id="stu-legend"><span><i class="sw"></i>훈련 날</span><span class="st-dot">인정</span><span class="st-dot" style="color:var(--v-warn)">모자람</span><span class="st-dot st-none">기록 없음</span></div>
           <div id="stu-days"></div>
           <div id="stu-plan"></div>
         </div>
@@ -515,16 +515,16 @@
       <div class="modal" style="width:460px">
         <h3 id="nv-h">이렇게 발행할까요?</h3>
         <p style="margin:0 0 12px">학생 화면에 아래처럼 보입니다.</p>
-        <div style="background:var(--surface-sunken);border-radius:14px;padding:16px 18px;margin-bottom:16px">
+        <div style="background:var(--v-sunken);border-radius:14px;padding:16px 18px;margin-bottom:16px">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-            <span class="mju-badge" style="background:var(--coral-500);color:#fff">NEW</span>
-            <span style="font-size:12px;color:var(--text-muted)">방금 전</span>
+            <span class="mju-badge" style="background:var(--v-warn);color:#fff">NEW</span>
+            <span style="font-size:12px;color:var(--v-mute)">방금 전</span>
           </div>
-          <p id="nv-ptitle" style="margin:0 0 6px;font-weight:800;font-size:15.5px;color:var(--text-primary)"></p>
-          <p id="nv-pbody" style="margin:0;font-size:13.5px;line-height:1.65;white-space:pre-wrap;color:var(--text-secondary)"></p>
+          <p id="nv-ptitle" style="margin:0 0 6px;font-weight:800;font-size:15.5px;color:var(--v-ink)"></p>
+          <p id="nv-pbody" style="margin:0;font-size:13.5px;line-height:1.65;white-space:pre-wrap;color:var(--v-mute)"></p>
         </div>
-        <p style="margin:0 0 4px;font-size:13.5px;color:var(--text-primary)"><b>받는 대상</b> · <span id="nv-target"></span></p>
-        <p id="nv-count" style="margin:0 0 18px;font-size:13.5px;color:var(--text-secondary)">예상 인원 계산 중…</p>
+        <p style="margin:0 0 4px;font-size:13.5px;color:var(--v-ink)"><b>받는 대상</b> · <span id="nv-target"></span></p>
+        <p id="nv-count" style="margin:0 0 18px;font-size:13.5px;color:var(--v-mute)">예상 인원 계산 중…</p>
         <p id="nv-dup" class="nv-dup" hidden></p>
         <div style="display:flex;gap:10px;justify-content:flex-end">
           <button class="mju-btn mju-btn--secondary" id="nv-cancel">취소</button>
@@ -541,7 +541,7 @@
         <label style="font-size:13px;font-weight:700" for="qv-aud">대상</label>
         <select id="qv-aud" class="ph-select" style="margin:4px 0 10px"><option value="all">전체</option><option value="student">학생</option></select>
         <label style="font-size:13px;font-weight:700" for="qv-cat">카테고리</label>
-        <input type="text" id="qv-cat" placeholder="예: 지원·면접 / 수당 / 서류·마감" style="width:100%;margin:4px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px" />
+        <input type="text" id="qv-cat" placeholder="예: 지원·면접 / 수당 / 서류·마감" style="width:100%;margin:4px 0 10px;padding:10px 12px;border:1px solid var(--v-line);border-radius:9px" />
         <label style="font-size:13px;font-weight:700" for="qv-q">질문 (익명화)</label>
         <textarea id="qv-q" class="ph-ta" rows="2" style="width:100%;margin:4px 0 10px"></textarea>
         <label style="font-size:13px;font-weight:700" for="qv-a">답변</label>
@@ -562,7 +562,7 @@
         <label style="font-size:13px;font-weight:700" for="qe-aud">대상</label>
         <select id="qe-aud" class="ph-select" style="margin:4px 0 10px"><option value="all">전체</option><option value="student">학생</option></select>
         <label style="font-size:13px;font-weight:700" for="qe-cat">카테고리</label>
-        <input type="text" id="qe-cat" list="qe-cats" style="width:100%;margin:4px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px" />
+        <input type="text" id="qe-cat" list="qe-cats" style="width:100%;margin:4px 0 10px;padding:10px 12px;border:1px solid var(--v-line);border-radius:9px" />
         <datalist id="qe-cats"></datalist>
         <label style="font-size:13px;font-weight:700" for="qe-q">질문</label>
         <textarea id="qe-q" class="ph-ta" rows="2" style="width:100%;margin:4px 0 10px"></textarea>
@@ -613,7 +613,7 @@
         <h3 id="pv-h">선택한 <span id="pv-n">0</span>명에게 개인 공지</h3>
         <p style="margin:0 0 12px">이 사람들에게만 <b>비공개</b>로 전달됩니다. 다른 학생·익명에겐 보이지 않아요.</p>
         <label style="font-size:13px;font-weight:700" for="pv-title">제목</label>
-        <input type="text" id="pv-title" placeholder="개인 공지 제목" style="width:100%;margin:4px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px" />
+        <input type="text" id="pv-title" placeholder="개인 공지 제목" style="width:100%;margin:4px 0 12px;padding:10px 12px;border:1px solid var(--v-line);border-radius:9px" />
         <label style="font-size:13px;font-weight:700" for="pv-body">내용</label>
         <textarea id="pv-body" class="ph-ta" rows="4" style="width:100%"></textarea>
         <p class="note" style="margin:8px 0 0">※ 푸시 알림엔 본문 대신 '개인 안내 도착'만 떠요(동료 잠금화면 노출 방지). 본문은 앱에서 본인만 열람.</p>
@@ -654,7 +654,7 @@
     function mkDelBtn(label, onDel, what) {
       const b = document.createElement('button'); b.type = 'button';
       b.textContent = label || '삭제';
-      b.className = 'mju-btn mju-btn--coral-outline mju-btn--sm';
+      b.className = 'mju-btn mju-btn--danger-outline mju-btn--sm';
       b.style.whiteSpace = 'nowrap';
       b.addEventListener('click', async () => {
         const name = (what || '').trim();
@@ -928,8 +928,8 @@
         `<button type="button" class="role-card pk-custom" style="padding:10px 12px;min-height:0;flex:1;min-width:120px"><span class="rc-dot"><i></i></span><span><span class="rc-t" style="font-size:13.5px">상세 지정</span><div class="rc-s">직무·대상·유형</div></span></button>` +
         `<button type="button" class="role-card pk-people" style="padding:10px 12px;min-height:0;flex:1;min-width:120px"><span class="rc-dot"><i></i></span><span><span class="rc-t" style="font-size:13.5px">명단 지정</span><div class="rc-s">가입자에서 직접 선택</div></span></button>` +
         `</div>` +
-        `<div class="pk-chips" style="display:none;margin-top:8px;background:var(--surface-sunken);border-radius:12px;padding:12px 14px"></div>` +
-        `<div class="pk-ppl" style="display:none;margin-top:8px;background:var(--surface-sunken);border-radius:12px;padding:12px 14px">` +
+        `<div class="pk-chips" style="display:none;margin-top:8px;background:var(--v-sunken);border-radius:12px;padding:12px 14px"></div>` +
+        `<div class="pk-ppl" style="display:none;margin-top:8px;background:var(--v-sunken);border-radius:12px;padding:12px 14px">` +
         `<input type="text" class="pk-ppl-q" placeholder="이름·기업·직무·담당 검색" aria-label="명단 검색" style="width:100%;padding:8px 10px;font-size:13px;border-radius:9px" />` +
         `<div class="pk-ppl-list" style="max-height:220px;overflow:auto;margin-top:8px"></div>` +
         `<p class="note" style="margin:6px 0 0">선택한 사람에게만 전달돼요. 공지는 비공개 개인 안내로, 자료·일정은 그 사람 화면에만 표시됩니다.</p>` +
@@ -942,13 +942,13 @@
       const pkey = p => (p.name || '') + '|' + (p.phone || '');
       async function recount() {
         if (st.mode === 'people') {
-          if (!sel.people.length) { countEl.style.color = 'var(--coral-600)'; countEl.textContent = '명단에서 받을 사람을 선택하세요'; }
+          if (!sel.people.length) { countEl.style.color = 'var(--v-warn)'; countEl.textContent = '명단에서 받을 사람을 선택하세요'; }
           else { countEl.style.color = ''; countEl.innerHTML = `명단 지정 <b>${sel.people.length}명</b>`; }
           return;
         }
         const dims = await loadRegDims();
         const n = (st.mode === 'all') ? dims.filter(r => !sel.aud || (r.target_type || 'student') === sel.aud).length : dims.filter(r => matchSel(sel, r)).length;
-        if (st.mode === 'custom' && selEmpty(sel)) { countEl.style.color = 'var(--coral-600)'; countEl.textContent = '받을 대상을 선택하세요'; }
+        if (st.mode === 'custom' && selEmpty(sel)) { countEl.style.color = 'var(--v-warn)'; countEl.textContent = '받을 대상을 선택하세요'; }
         else { countEl.style.color = ''; countEl.innerHTML = `예상 대상 <b>${n}명</b>`; }
       }
       async function renderPeople() {
@@ -979,7 +979,7 @@
       }
       function group(title, build) {
         const wrap = document.createElement('div');
-        const h = document.createElement('p'); h.style.cssText = 'margin:0 0 6px;font-size:12px;font-weight:800;color:var(--text-muted)'; h.textContent = title;
+        const h = document.createElement('p'); h.style.cssText = 'margin:0 0 6px;font-size:12px;font-weight:800;color:var(--v-mute)'; h.textContent = title;
         const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap'; build(row);
         wrap.appendChild(h); wrap.appendChild(row); return wrap;
       }
@@ -1239,14 +1239,14 @@
       (data || []).forEach(n => {
         const t = fmtTarget(n.target_scope, n.target_value);
         const e = document.createElement('div'); e.textContent = n.title;
-        const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;gap:8px;align-items:center';
+        const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--v-sunken);display:flex;justify-content:space-between;gap:8px;align-items:center';
         const st = !n.published ? '<span class="mju-badge mju-badge--neutral">내려짐</span>'
                  : n.pushed ? '<span class="mju-badge mju-badge--success">발송완료</span>'
                  : '<span class="mju-badge mju-badge--emph">발송대기</span>';
         const info = document.createElement('div'); info.innerHTML = `<b>${e.innerHTML}</b> ${st}<br/><span class="note">${t} · ${new Date(n.created_at).toLocaleString('ko-KR')}</span>`;
         if (n.published) { const rd = document.createElement('div'); rd.className = 'n-read'; info.appendChild(rd); readEls[n.id] = rd; }
         const tg = document.createElement('button'); tg.textContent = n.published ? '내리기' : '올리기';
-        tg.style.cssText = 'padding:5px 12px;font-size:13px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;white-space:nowrap';
+        tg.style.cssText = 'padding:5px 12px;font-size:13px;border:1px solid var(--v-line);border-radius:8px;background:#fff;cursor:pointer;white-space:nowrap';
         tg.addEventListener('click', async () => {
           tg.disabled = true;
           if (await updRow('notices', { published: !n.published }, n.id, $('n-status'))) logAction(n.published ? '공지내림' : '공지올림', n.title);
@@ -1299,7 +1299,7 @@
       el.innerHTML = '';
       data.forEach(t => {
         const row = document.createElement('div');
-        row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap';
+        row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--v-sunken);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap';
         row.innerHTML = `<div style="min-width:0;flex:1"><b style="font-size:13.5px">${esc(t.title)}</b><br/><span class="note">${esc(t.audience || '전체')} · ${t.due_date || '마감 미정'}${t.memo ? ' · ' + esc(t.memo) : ''}${t.published ? '' : ' · <b>내려짐</b>'}</span></div>`;
         const wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap';
         const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'phone-btn'; pb.textContent = t.published ? '내리기' : '발행';
@@ -1396,7 +1396,7 @@
       data.forEach(p => {
         const e = document.createElement('div'); e.textContent = p.title;
         const tgt = fmtTarget(p.scope, p.target);
-        const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;gap:8px;align-items:center';
+        const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--v-sunken);display:flex;justify-content:space-between;gap:8px;align-items:center';
         row.innerHTML = `<div style="min-width:0"><b>${e.innerHTML}</b><br/><span class="note">${tgt} · 대상 ${p.recipient_count ?? '?'} / 성공 ${p.success_count ?? '?'} · ${new Date(p.sent_at).toLocaleString('ko-KR')}</span></div>`;
         row.appendChild(mkDelBtn('삭제', async () => {
           const { data: del, error: derr } = await supabase.from('push_logs').delete().eq('id', p.id).select('id');
@@ -1608,7 +1608,7 @@
       }
       (data || []).forEach(r => {
         const e = document.createElement('div'); e.textContent = r.title;
-        const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;gap:8px;align-items:center';
+        const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--v-sunken);display:flex;justify-content:space-between;gap:8px;align-items:center';
         const isFile = !!(r.url || '') && (!/^https?:\/\//i.test(r.url || '') || /\/storage\/v1\/object\/(?:public\/|sign\/)?library\//.test(r.url || ''));
         const tgt = audText(r.job_key);   // (10/23) 'custom:{json}' 원문 대신 읽을 수 있는 대상
         row.innerHTML = `<div style="min-width:0"><b>${e.innerHTML}</b><br/><span class="note">${r.kind}${isFile ? ' · 파일' : ''} · ${esc(tgt)} · ${new Date(r.created_at).toLocaleDateString('ko-KR')}</span></div>`;
@@ -1677,7 +1677,7 @@
       const todayStr = ymdLocal();
       (data || []).forEach(r => {
         const e = document.createElement('div'); e.textContent = r.title;
-        const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;gap:8px;align-items:center';
+        const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--v-sunken);display:flex;justify-content:space-between;gap:8px;align-items:center';
         const tgt = audText(r.job_key);   // (10/23) 'custom:{json}' 원문 대신 읽을 수 있는 대상
         const past = r.event_date < todayStr ? ' <span class="mju-badge mju-badge--neutral">지남</span>' : '';
         row.innerHTML = `<div style="min-width:0"><b>${e.innerHTML}</b>${past}<br/><span class="note">${r.event_date} · ${r.kind} · ${esc(tgt)}</span></div>`;
@@ -1879,7 +1879,7 @@
         // 폴백(R15 admin_students 미적용): 앱 가입자(registrations)
         let { data, error } = await supabase.from('registrations').select('id,name,phone,target_type,job_key,company,type1,manager,role,interest_jobs,created_at,cohort,status').order('created_at', { ascending: false }).limit(1000);
         if (error && /column|schema cache/i.test(error.message || '')) ({ data, error } = await supabase.from('registrations').select('id,name,phone,target_type,job_key,company,type1,created_at').order('created_at', { ascending: false }).limit(1000));
-        if (error) { $('rg-table').innerHTML = '<tbody><tr><td style="padding:10px;color:var(--text-muted)">명단 조회 권한이 아직 없어요 — 시스템 담당자에게 서버 설정(R12·R15) 적용을 요청해주세요.</td></tr></tbody>'; return; }
+        if (error) { $('rg-table').innerHTML = '<tbody><tr><td style="padding:10px;color:var(--v-mute)">명단 조회 권한이 아직 없어요 — 시스템 담당자에게 서버 설정(R12·R15) 적용을 요청해주세요.</td></tr></tbody>'; return; }
         rows = (data || []).map(r => ({ ...r, signed: true, interest: regInterest(r) }));
       }
       // 알림 켠 기기 현황 (sql/46) — 실패 시 조용히 빈 맵(기존 동작 보존)
@@ -2048,7 +2048,7 @@
         (isStu ? '<th class="nosort">코드</th>' : '') +
         ((isStu || (regSeg === 'company' && ccReady) || regSeg === 'applicant') ? '<th class="nosort">관리</th>' : '') + '</tr></thead>';
       const tb = document.createElement('tbody');
-      if (!rows.length) tb.innerHTML = `<tr><td colspan="${cols.length + (isStu ? 3 : (regSeg === 'company' ? (ccReady ? 2 : 1) : (regSeg === 'applicant' ? 1 : 0)))}" style="color:var(--text-muted)">없음</td></tr>`;
+      if (!rows.length) tb.innerHTML = `<tr><td colspan="${cols.length + (isStu ? 3 : (regSeg === 'company' ? (ccReady ? 2 : 1) : (regSeg === 'applicant' ? 1 : 0)))}" style="color:var(--v-mute)">없음</td></tr>`;
       const fmtD = v => v ? new Date(v).toLocaleDateString('ko-KR') : '-';
       rows.forEach(r => {
         const tr = document.createElement('tr'); if (canSel && regSel.has(r.id)) tr.className = 'on';
@@ -2193,7 +2193,7 @@
             return ['<option value="">(미지정)</option>'].concat(list.map(o => `<option value="${esc(o)}"${o === cur ? ' selected' : ''}>${esc(o)}</option>`)).join('');
           };
           editorTr = document.createElement('tr');
-          const td = document.createElement('td'); td.colSpan = cols.length + 2; td.style.cssText = 'padding:10px;background:var(--gray-50,#f6f6f7)';
+          const td = document.createElement('td'); td.colSpan = cols.length + 2; td.style.cssText = 'padding:10px;background:#f6f6f7';
           td.innerHTML =
             '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">' +
             `<label class="note">기수 <input class="le-cohort" value="${esc(r.cohort || '')}" placeholder="예 2026" style="width:96px"></label>` +
@@ -2437,7 +2437,7 @@ document.getElementById('out').innerHTML = h;
       el.innerHTML = (data && data.length) ? '' : '<p class="note">처리할 요청이 없어요.</p>';
       const rmap = { phone: '번호 불일치', name: '이름 불일치', none: '명단에 없음' };
       (data || []).forEach(r => {
-        const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;gap:8px;align-items:center';
+        const row = document.createElement('div'); row.style.cssText = 'padding:9px 0;border-bottom:1px solid var(--v-sunken);display:flex;justify-content:space-between;gap:8px;align-items:center';
         const info = document.createElement('div');
         info.innerHTML = `<b>${esc(r.name || '')}</b> <span class="note">[${r.target_type === 'company' ? '기업' : '학생'} · ${rmap[r.reason] || r.reason || ''}]</span><br/><span class="note">${esc(r.phone || '')} · ${new Date(r.created_at).toLocaleString('ko-KR')}</span>`;
         // 처리완료 = 요청 행 삭제(복구 불가) — 확인 + 실패 표면화
@@ -2540,9 +2540,9 @@ document.getElementById('out').innerHTML = h;
       list.innerHTML = '';
       for (const t of tasks) {
         const box = document.createElement('div');
-        box.style.cssText = 'padding:10px 0;border-bottom:1px solid var(--gray-100)';
+        box.style.cssText = 'padding:10px 0;border-bottom:1px solid var(--v-sunken)';
         const dd = t.due_date ? Math.round((new Date(t.due_date) - new Date(ymdLocal(0))) / 86400000) : null;
-        const ddTxt = dd === null ? '' : dd < 0 ? `<span class="mju-badge mju-badge--coral">지남 D+${-dd}</span>` : dd === 0 ? '<span class="mju-badge mju-badge--coral">오늘 마감</span>' : `<span class="mju-badge ${dd <= 3 ? 'mju-badge--emph' : 'mju-badge--sky'}">D-${dd}</span>`;
+        const ddTxt = dd === null ? '' : dd < 0 ? `<span class="mju-badge mju-badge--danger">지남 D+${-dd}</span>` : dd === 0 ? '<span class="mju-badge mju-badge--danger">오늘 마감</span>' : `<span class="mju-badge ${dd <= 3 ? 'mju-badge--emph' : 'mju-badge--sky'}">D-${dd}</span>`;
         box.innerHTML = `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">${esc(t.title)}</b> <span class="mju-badge mju-badge--neutral">${esc(t.audience || '전체')}</span> ${ddTxt} <span class="note">${esc(t.due_date || '')}</span><span style="margin-left:auto" class="note tp-prog">집계 중…</span></div>`;
         list.appendChild(box);
         // 월 학습활동서 할 일(sql/60) — 매월 1일 자동 생성, 마감 3일, 1일 전원·2일 미완료자에게 자동 알림
@@ -2571,20 +2571,20 @@ document.getElementById('out').innerHTML = h;
           const pct = base ? Math.round(done / base * 100) : 0;
           const bar = document.createElement('div');
           bar.style.cssText = 'display:flex;align-items:center;gap:10px;margin-top:8px';
-          bar.innerHTML = `<div style="flex:1;height:4px;border-radius:2px;background:var(--gray-200);overflow:hidden"><div style="width:${pct}%;height:100%;background:var(--accent)"></div></div><b style="font-size:13px;font-weight:500;white-space:nowrap">${done}/${base} 완료${!p.company && unknown.length ? `<span style="font-weight:400;color:var(--text-muted)"> · 앱 미가입 ${unknown.length}명 별도</span>` : ''}</b>`;
+          bar.innerHTML = `<div style="flex:1;height:4px;border-radius:2px;background:var(--v-line);overflow:hidden"><div style="width:${pct}%;height:100%;background:var(--v-cobalt)"></div></div><b style="font-size:13px;font-weight:500;white-space:nowrap">${done}/${base} 완료${!p.company && unknown.length ? `<span style="font-weight:400;color:var(--v-mute)"> · 앱 미가입 ${unknown.length}명 별도</span>` : ''}</b>`;
           box.appendChild(bar);
           // [명단 표시] 숫자만으론 누가 처리했는지 알 수 없어 이름을 그대로 편다(운영자 요청 2026-08-28).
           //   완료·미완료·미가입 세 줄. 비어 있는 줄은 만들지 않는다. 이름은 PII라 화면 표시까지만(내보내기는 기존 복사 버튼).
           const nameLine = (label, arr, color) => {
             if (!arr.length) return;
             const d = document.createElement('div');
-            d.style.cssText = 'margin-top:6px;font-size:12.5px;line-height:1.65;color:var(--text-muted);word-break:keep-all';
+            d.style.cssText = 'margin-top:6px;font-size:12.5px;line-height:1.65;color:var(--v-mute);word-break:keep-all';
             d.innerHTML = `<b style="color:${color}">${esc(label)} ${arr.length}${p.company ? '곳' : '명'}</b> · ${arr.map(esc).join(', ')}`;
             box.appendChild(d);
           };
-          nameLine('완료', doneNames, 'var(--text-primary)');
-          nameLine('미완료', pending, 'var(--text-primary)');
-          if (!p.company) nameLine('앱 미가입 — 설치 안내 필요', unknown, 'var(--text-muted)');
+          nameLine('완료', doneNames, 'var(--v-ink)');
+          nameLine('미완료', pending, 'var(--v-ink)');
+          if (!p.company) nameLine('앱 미가입 — 설치 안내 필요', unknown, 'var(--v-mute)');
           const act = document.createElement('div');
           act.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px';
           if (pending.length) {
@@ -2707,14 +2707,14 @@ document.getElementById('out').innerHTML = h;
       const off = rows.filter(r => !r.published).length;
       sum.textContent = `${rows.length}건` + (off ? ` (내려짐 ${off}건)` : '') + ' · 학생 화면에는 올라간 글만 보여요';
       el.appendChild(sum);
-      const btnCss = 'padding:4px 10px;font-size:12.5px;border:1px solid var(--line);border-radius:8px;background:var(--surface-card);cursor:pointer;white-space:nowrap';
+      const btnCss = 'padding:4px 10px;font-size:12.5px;border:1px solid var(--v-line);border-radius:8px;background:var(--v-paper);cursor:pointer;white-space:nowrap';
       Object.entries(byCat).forEach(([cat, list]) => {
         const h = document.createElement('p');
-        h.style.cssText = 'margin:14px 0 4px;font-size:12px;font-weight:800;color:var(--text-muted)';
+        h.style.cssText = 'margin:14px 0 4px;font-size:12px;font-weight:800;color:var(--v-mute)';
         h.textContent = `${cat} · ${list.length}`; el.appendChild(h);
         list.forEach(r => {
           // 좁은 화면에서는 버튼이 질문 아래 줄로 내려가게(질문은 말줄임 없이 줄바꿈)
-          const row = document.createElement('div'); row.style.cssText = 'padding:7px 0;border-bottom:1px solid var(--gray-100);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 8px;align-items:center;font-size:13.5px';
+          const row = document.createElement('div'); row.style.cssText = 'padding:7px 0;border-bottom:1px solid var(--v-sunken);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 8px;align-items:center;font-size:13.5px';
           const aud = r.audience === 'all' ? ' <span class="mju-badge mju-badge--neutral">전체</span>' : '';
           const st = r.published ? '' : ' <span class="mju-badge mju-badge--neutral">내려짐</span>';
           row.innerHTML = `<div style="min-width:0;flex:1 1 220px;line-height:1.45">${esc(r.question)}${aud}${st}</div>`;
@@ -3137,7 +3137,7 @@ document.getElementById('out').innerHTML = h;
       const bad = attRows.filter(r => judgedRow(r) && (r.status === 'short' || r.status === 'none'));
       $('stu-days').innerHTML = (bad.length
         ? '<p class="ph-card-title" style="margin:20px 0 4px;font-size:15px">모자란 날</p>' + bad.map(r =>
-            `<div class="act-row"><span class="ak">${esc(mdOf(r.day))}</span><span class="av" style="color:var(--danger-500)">${esc(badWhy(r))}</span><span class="at">${r.start_time ? '정규 ' + esc(hm(r.start_time)) + '–' + esc(hm(r.end_time)) + ' · ' : ''}${Number(r.planned_hours)}h</span></div>`).join('')
+            `<div class="act-row"><span class="ak">${esc(mdOf(r.day))}</span><span class="av" style="color:var(--v-warn)">${esc(badWhy(r))}</span><span class="at">${r.start_time ? '정규 ' + esc(hm(r.start_time)) + '–' + esc(hm(r.end_time)) + ' · ' : ''}${Number(r.planned_hours)}h</span></div>`).join('')
         : '') + (schedRows.length ? '<div id="stu-unit"><p class="note" style="margin:12px 0 0">능력단위를 누르면 학습안내서의 능력단위요소·수행과업이 여기에 나와요.</p></div>' : '');
       if (!schedRows.length) return;
       // 학습안내서 시간·요소 — 같은 연도 offjt_units 에서 과목·능력단위로 찾음(학생 직무 것 우선, 없으면 다른 직무의 같은 단위)
@@ -3745,7 +3745,7 @@ document.getElementById('out').innerHTML = h;
       }
       return true;
     }
-    const ATTN_STATE = { short: ['모자람', 'var(--danger-500)'], todo: ['진행 중', 'var(--accent)'], ok: ['채움', 'var(--text-primary)'], noreg: ['미등록', 'var(--text-muted)'], wait: ['집계 전', 'var(--text-muted)'] };
+    const ATTN_STATE = { short: ['모자람', 'var(--v-warn)'], todo: ['진행 중', 'var(--v-cobalt)'], ok: ['채움', 'var(--v-ink)'], noreg: ['미등록', 'var(--v-mute)'], wait: ['집계 전', 'var(--v-mute)'] };
     async function attnLoad(force) {
       const list = $('at-list'); if (!list) return;
       if (!attnCache || force) list.innerHTML = '<p class="note">불러오는 중…</p>';
@@ -3815,12 +3815,12 @@ document.getElementById('out').innerHTML = h;
       const risk = mrows.filter(r => r.cum.best != null && r.cum.best < 80).length;
       const synced = monthSyncedAt(attnMonth);
       $('at-sum').innerHTML =
-        `<span class="note"><b style="font-size:16px;color:var(--danger-500)">${n('short')}</b>명 모자람</span>` +
-        `<span class="note"><b style="font-size:16px;color:var(--accent)">${n('todo')}</b>명 진행 중</span>` +
-        `<span class="note"><b style="font-size:16px;color:var(--text-primary)">${n('ok')}</b>명 채움</span>` +
-        (n('noreg') ? `<span class="note"><b style="font-size:16px;color:var(--text-muted)">${n('noreg')}</b>명 정규시간 미등록</span>` : '') +
+        `<span class="note"><b style="font-size:16px;color:var(--v-warn)">${n('short')}</b>명 모자람</span>` +
+        `<span class="note"><b style="font-size:16px;color:var(--v-cobalt)">${n('todo')}</b>명 진행 중</span>` +
+        `<span class="note"><b style="font-size:16px;color:var(--v-ink)">${n('ok')}</b>명 채움</span>` +
+        (n('noreg') ? `<span class="note"><b style="font-size:16px;color:var(--v-mute)">${n('noreg')}</b>명 정규시간 미등록</span>` : '') +
         (n('wait') ? `<span class="note">${n('wait')}명 집계 전</span>` : '') +
-        (risk ? `<span class="note"><b style="font-size:16px;color:var(--danger-500)">${risk}</b>명 전체 80% 위험</span>` : '') +
+        (risk ? `<span class="note"><b style="font-size:16px;color:var(--v-warn)">${risk}</b>명 전체 80% 위험</span>` : '') +
         `<span class="note">실적 반영 ${fmtFetched(synced)}</span>`;
       // 목록 — 모자람 먼저, 그다음 달성률 낮은 순, 집계 전은 맨 아래
       const ORD = { short: 0, todo: 1, ok: 2, noreg: 3, wait: 4 };
@@ -3843,8 +3843,8 @@ document.getElementById('out').innerHTML = h;
         const meta = [r.company, (si.jobs || []).join('·'), si.type, si.manager && '담당 ' + si.manager].filter(x => x && x !== '-').join(' · ');
         row.innerHTML = `<span class="nm"><b>${esc(r.name)}</b> <span class="note">${esc(meta || r.company)}</span>`
           + (r.units ? `<br/><span class="note" style="font-size:12px">${esc(r.units)}</span>` : '') + `</span>`
-          + `<span class="bar" title="${regPct != null ? `월 ${r.planned}h 중 ${r.done}h · 눈금 = 오늘까지 정규 ${r.d.reg}h` : `월 ${r.planned}h 중 ${r.done}h`}"><i style="width:${pct}%;background:${r.state === 'short' ? 'var(--danger-500)' : 'var(--accent)'}"></i>${regPct != null && regPct < 100 ? `<b style="left:${regPct}%"></b>` : ''}</span>`
-          + `<span class="val" style="color:${r.state === 'short' ? 'var(--danger-500)' : 'inherit'}">${val}</span>`
+          + `<span class="bar" title="${regPct != null ? `월 ${r.planned}h 중 ${r.done}h · 눈금 = 오늘까지 정규 ${r.d.reg}h` : `월 ${r.planned}h 중 ${r.done}h`}"><i style="width:${pct}%;background:${r.state === 'short' ? 'var(--v-warn)' : 'var(--v-cobalt)'}"></i>${regPct != null && regPct < 100 ? `<b style="left:${regPct}%"></b>` : ''}</span>`
+          + `<span class="val" style="color:${r.state === 'short' ? 'var(--v-warn)' : 'inherit'}">${val}</span>`
           + `<span class="note sub">${esc(sub)}</span>`
           + `<span class="st-dot" style="color:${col}">${label}</span>`;
         const acts = document.createElement('span'); acts.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap';
@@ -4284,7 +4284,7 @@ document.getElementById('out').innerHTML = h;
         `<td><input type="number" class="ou-h" min="0" step="0.5" value="${r.hours ?? ''}" aria-label="시간" style="width:72px"></td>` +
         `<td class="note" style="white-space:nowrap">${r.sessions ? r.sessions + '회' : '-'}</td>` +
         `<td style="white-space:nowrap">${r.elements.length ? `요소 ${r.elements.length} · 문장 ${r.elements.reduce((a, e) => a + (e.tasks || []).length, 0)}` : '<span class="note">없음</span>'} <button type="button" class="mju-btn mju-btn--secondary mju-btn--sm ou-p">요소 붙여넣기</button></td>` +
-        `<td><button type="button" class="mju-btn mju-btn--coral-outline mju-btn--sm ou-x" aria-label="이 줄 빼기">빼기</button></td></tr>`).join('') + '</table>' +
+        `<td><button type="button" class="mju-btn mju-btn--danger-outline mju-btn--sm ou-x" aria-label="이 줄 빼기">빼기</button></td></tr>`).join('') + '</table>' +
         '<p class="note" style="margin:4px 0 0">수업 = 올라간 수업일정에서 그 단위가 나온 횟수(학생 진행 막대의 분모). 시간이 비어 있으면 학생 화면에 시간이 안 보여요.</p>';
       box.querySelectorAll('tr[data-i]').forEach(tr => {
         const i = +tr.dataset.i;

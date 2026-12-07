@@ -78,13 +78,13 @@
         const leaked = !error && Array.isArray(data) && data.length > 0;
         html += `<div class="sec-check-row"><i data-lucide="${leaked ? 'unlock' : 'lock'}"></i><span class="tn">${t}</span><span style="margin-left:auto">` +
           (leaked
-            ? `<span class="mju-badge mju-badge--coral">읽힘 FAIL · ${data.length}줄 노출</span>`
+            ? `<span class="mju-badge mju-badge--danger">읽힘 FAIL · ${data.length}줄 노출</span>`
             : `<span class="mju-badge mju-badge--success">차단됨 PASS</span>`) + `</span></div>`;
       }
       for (const t of PUBLIC_OK) {
         const { error } = await supabase.from(t).select('*').limit(1);
         html += `<div class="sec-check-row"><i data-lucide="${error ? 'alert-triangle' : 'check'}"></i><span class="tn">${t}</span><span style="margin-left:auto">` +
-          (error ? `<span class="mju-badge mju-badge--coral">읽기 오류</span>`
+          (error ? `<span class="mju-badge mju-badge--danger">읽기 오류</span>`
                  : `<span class="mju-badge mju-badge--neutral">공개 정상</span>`) +
           `</span></div>` +
           (error ? `<p class="ph-note" style="margin:2px 0 6px">정책/컬럼 확인: ${error.message}</p>`
@@ -99,7 +99,7 @@
         const exposed = !error && Array.isArray(data) && data.length > 0;
         html += `<div class="sec-check-row"><i data-lucide="${exposed ? 'unlock' : 'lock'}"></i><span class="tn">notices</span><span style="margin-left:auto">` +
           (exposed
-            ? `<span class="mju-badge mju-badge--coral">노출 FAIL · ${data.length}줄 (sql/38 미적용)</span>`
+            ? `<span class="mju-badge mju-badge--danger">노출 FAIL · ${data.length}줄 (sql/38 미적용)</span>`
             : `<span class="mju-badge mju-badge--success">차단됨 PASS</span>`) + `</span></div>`;
         html += '<p class="ph-note" style="margin:2px 0 6px">FAIL 이면 sql/37 배포·검증 후 <b>sql/38</b> 을 적용해 anon 직접 SELECT 를 target_scope=\'all\' 로 조이세요.</p>';
       }
@@ -110,7 +110,7 @@
         const deletedRows = !error && Array.isArray(data) && data.length > 0;   // sentinel 이라 정상이면 절대 발생 안 함
         html += `<div class="sec-check-row"><i data-lucide="${deletedRows ? 'unlock' : 'lock'}"></i><span class="tn">${t}</span><span style="margin-left:auto">` +
           (deletedRows
-            ? `<span class="mju-badge mju-badge--coral">삭제됨 FAIL · ${data.length}줄</span>`
+            ? `<span class="mju-badge mju-badge--danger">삭제됨 FAIL · ${data.length}줄</span>`
             : `<span class="mju-badge mju-badge--success">삭제 차단/0행 PASS</span>`) + `</span></div>`;
       }
       html += '<p class="ph-note" style="margin:2px 0 6px">이 삭제 점검은 <b>anon 도달 가능한 삭제 구멍</b>만 잡습니다. 교차센터 <b>관리자</b> 삭제 격리(adminB→타센터 0건)는 STAGING_VERIFY §8 + pglite(docs/VERIFICATION.md)로 별도 검증.</p>';

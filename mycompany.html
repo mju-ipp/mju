@@ -12,14 +12,14 @@
   <script src="./config.js"></script>
   <style>
     .info-block{margin-top:12px}
-    .info-block .ib-t{font-weight:700;font-size:13.5px;color:var(--text-secondary);display:flex;align-items:center;gap:6px}
+    .info-block .ib-t{font-weight:700;font-size:13.5px;color:var(--v-mute);display:flex;align-items:center;gap:6px}
     .info-block .ib-t [data-lucide]{width:16px;height:16px}
     .info-block .ib-b{white-space:pre-wrap;font-size:14px;line-height:1.6;margin-top:4px;
-      background:var(--surface-sunken);border-radius:10px;padding:10px 12px}
-    .ct-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--gray-100);font-size:14px}
+      background:var(--v-sunken);border-radius:10px;padding:10px 12px}
+    .ct-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--v-sunken);font-size:14px}
     .ct-row:last-child{border-bottom:0}
-    .ct-row .role{color:var(--text-muted);font-size:13px;flex-shrink:0}
-    .nt-item{display:block;padding:10px 0;border-bottom:1px solid var(--gray-100);text-decoration:none;color:inherit}
+    .ct-row .role{color:var(--v-mute);font-size:13px;flex-shrink:0}
+    .nt-item{display:block;padding:10px 0;border-bottom:1px solid var(--v-sunken);text-decoration:none;color:inherit}
     .nt-item:last-of-type{border-bottom:0}
     .nt-item b{font-size:14px}
     /* (12/7 검수) 카드 안 아이콘 소제목 안 회색 상자 = 3중 상자 → 구분선과 소제목 위계만 */
@@ -118,7 +118,7 @@
       $('info').innerHTML = INFO_BLOCKS.map(([k, ic, label]) =>
         `<div class="info-block"><div class="ib-t"><i data-lucide="${ic}"></i>${label}</div>` +
         (info[k] ? `<div class="ib-b">${esc(info[k])}</div>`
-                 : `<div class="ib-b" style="color:var(--text-muted)">아직 입력 전 — 운영팀 등록 시 여기에 표시</div>`) +
+                 : `<div class="ib-b" style="color:var(--v-mute)">아직 입력 전 — 운영팀 등록 시 여기에 표시</div>`) +
         `</div>`).join('');
       window.lucide?.createIcons();
     }
