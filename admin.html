@@ -1659,8 +1659,10 @@
     async function plMissLoad() {
       const el = $('pl-miss'); if (!el) return;
       if (nAud === 'company') { el.innerHTML = ''; return; }   // (12/7) 기업 공지 화면에는 학생 알림 현황을 안 보임
+      const g = _plGen;
       try {
         const [st, ps] = await Promise.all([supabase.from('students').select('name'), supabase.rpc('admin_push_status')]);
+        if (g !== _plGen) return;   // (12/7) 첫 로드(학생)가 늦게 끝나 기업 공지 화면을 덮던 것
         if (st.error || ps.error) { el.innerHTML = ''; return; }
         const on = new Set((ps.data || []).filter(r => Number(r.devices) > 0).map(r => (r.name || '').replace(/\s+/g, '')));
         const miss = [...new Set((st.data || []).map(s => (s.name || '').trim()).filter(n => n && !on.has(n.replace(/\s+/g, ''))))];
@@ -1671,10 +1673,12 @@
         el.appendChild(b);
       } catch (_) { el.innerHTML = ''; }
     }
-    let plShowAuto = false;
+    let plShowAuto = false, _plGen = 0;
     async function plLoad() {
+      const g = ++_plGen;
       plMissLoad();
       const { data: raw, error } = await supabase.from('push_logs').select('id,title,scope,target,recipient_count,success_count,sent_at').order('sent_at', { ascending: false }).limit(150);
+      if (g !== _plGen) return;
       const el = $('pl-list'), more = $('pl-more'); if (more) more.innerHTML = '';
       if (error) { el.innerHTML = '<p class="note">발송 기록을 볼 권한이 아직 없어요 — 시스템 담당자에게 서버 설정(R8) 적용을 요청해주세요.</p>'; return; }
       // (12/7 검수) 학생·기업 공지 화면이 같은 기록을 보여 비콘 자동 알림에 직접 쓴 공지가 묻혔음 → 받는 쪽으로 나누고 자동 비콘 알림은 접음
