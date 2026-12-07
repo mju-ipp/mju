@@ -453,68 +453,6 @@
         </div>
       </div>
 
-      <!-- 명단 등록 — 가입자 탭의 '명단 등록·추가' 세그먼트로 표시(단독 탭 아님) -->
-      <div class="tabsec" id="sec-onboard" style="display:none">
-        <div class="card">
-          <p class="ph-card-title">명단 일괄등록 (CSV)</p>
-          <p class="ph-note" style="margin-bottom:6px">학생 명단을 CSV로 올려요. 첫 줄은 머리글(예: 이름,학번,휴대폰…)이에요.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
-            <!-- (학생 전용 전환) 기업 명단 옵션 제거 — 복원 시 <option value="company">기업 명단</option> 되살리기 -->
-            <select id="bulk-type" aria-label="명단 종류">
-              <option value="student">학생 명단</option>
-            </select>
-            <button class="mju-btn mju-btn--secondary mju-btn--sm" id="bulk-template" type="button">템플릿 받기</button>
-            <input type="file" id="bulk-file" aria-label="CSV 파일 선택" accept=".csv,text/csv" />
-            <button class="mju-btn" id="bulk-upload" type="button" disabled>업로드</button>
-          </div>
-          <div id="bulk-preview" class="note" style="margin:4px 0"></div>
-          <div class="status" id="bulk-status"></div>
-        </div>
-        <div class="card">
-          <p class="ph-card-title">학생 1명 추가</p>
-          <p class="ph-note" style="margin-bottom:6px">합격자가 나올 때마다 한 명씩 명단에 추가하고 초대코드를 바로 발급해요.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <input id="as-name" placeholder="이름" aria-label="이름" style="flex:1;min-width:110px" />
-            <input id="as-no" placeholder="학번(선택)" aria-label="학번(선택)" style="flex:1;min-width:110px" />
-            <input id="as-phone" placeholder="휴대폰(선택)" aria-label="휴대폰(선택)" inputmode="numeric" style="flex:1;min-width:130px" />
-            <input id="as-cohort" placeholder="기수(예 2026)" aria-label="기수" style="flex:1;min-width:110px" />
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
-            <select id="as-job" aria-label="직무 선택" style="flex:1;min-width:140px"><option value="">직무(선택)</option></select>
-            <select id="as-company" aria-label="소속기업 선택" style="flex:1;min-width:140px"><option value="">소속기업(선택)</option></select>
-            <button class="mju-btn" id="as-add" type="button" style="flex:0 0 auto">추가 + 코드발급</button>
-          </div>
-          <div class="status" id="as-status"></div>
-        </div>
-        <!-- (학생 전용 전환) 기업 추가 카드 숨김 — 기업담당자 가입 폐지. 복원 시 display 제거 -->
-        <div class="card" style="display:none">
-          <p class="ph-card-title">기업 1개 추가 (단발 지정)</p>
-          <p class="ph-note" style="margin-bottom:6px">학습기업이 새로 지정될 때 한 곳씩 추가하고 기업 초대코드를 바로 발급해요(HRD담당자 정보는 선택).</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <input id="ac-name" placeholder="기업명" aria-label="기업명" style="flex:2;min-width:150px" />
-            <input id="ac-mgr" placeholder="담당자명(선택)" aria-label="담당자명(선택)" style="flex:1;min-width:120px" />
-            <input id="ac-phone" placeholder="담당자 연락처(선택)" aria-label="담당자 연락처(선택)" inputmode="numeric" style="flex:1;min-width:140px" />
-            <input id="ac-email" placeholder="담당자 이메일(선택)" aria-label="담당자 이메일(선택)" style="flex:1;min-width:150px" />
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
-            <button class="mju-btn" id="ac-add" type="button" style="flex:0 0 auto">추가 + 코드발급</button>
-          </div>
-          <div class="status" id="ac-status"></div>
-        </div>
-        <div class="card">
-          <p class="ph-card-title">기수 일괄 이동 (졸업)</p>
-          <p class="ph-note" style="margin-bottom:6px">한 기수를 다른 라벨로 한 번에 옮겨요(데이터는 보존·이력 유지). 졸업이면 상태를 '수료'로 함께 표시할 수 있어요.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <select id="gr-from" aria-label="옮길 기수 선택"><option value="">옮길 기수 선택</option></select>
-            <span class="note">→</span>
-            <input id="gr-to" placeholder="새 기수(예: 졸업·2025)" aria-label="새 기수" style="min-width:140px" />
-            <label class="note" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="gr-done" /> 상태를 '수료'로 표시</label>
-            <button class="mju-btn" id="gr-go" type="button" style="flex:0 0 auto">기수 일괄 이동</button>
-          </div>
-          <div class="status" id="gr-status"></div>
-        </div>
-      </div>
-
       <!-- 모집 콘텐츠 (공고·사례·QnA) -->
       <div class="tabsec" id="sec-recruit" style="display:none">
         <h2 class="adm-h2">FAQ <span class="hint">공개 페이지(자주 묻는 질문)에 노출됩니다</span></h2>
@@ -753,8 +691,8 @@
     }
 
     // 탭 전환 — location.hash 기록·복원(새로고침·뒤로가기·링크 공유에도 탭 유지) + 활성화 시 해당 탭 재조회
-    // ⚠️ 'onboard'는 단독 탭이 아니지만 제거 금지 — #onboard 해시 호환(showTab 재매핑)과 sec-onboard 끄기(display 루프)가 이 항목에 의존
-    const TAB_KEYS = ['dash', 'notice', 'cocodes', 'cotasks', 'library', 'calendar', 'chat', 'members', 'attn', 'cowork', 'onboard', 'recruit']; // (파일럿) 'stages','centers','vote' 탭 제거 — 섹션·로직은 보존, 키만 빼서 진입 차단
+    // (12/7 사용자) '명단 등록·추가' 화면 삭제 — 옛 #onboard 주소는 TAB_ALIAS 로 명단(members)에 착지
+    const TAB_KEYS = ['dash', 'notice', 'cocodes', 'cotasks', 'library', 'calendar', 'chat', 'members', 'attn', 'cowork', 'recruit']; // (파일럿) 'stages','centers','vote' 탭 제거 — 섹션·로직은 보존, 키만 빼서 진입 차단
     // 탭별 로더 — 아침에 켜둔 콘솔이 로그인 시점 스냅샷에 고정되지 않게, 탭을 열 때마다 새로 조회
     const TAB_LOAD = {
       dash: () => dashLoad(),
@@ -769,17 +707,17 @@
       recruit: () => rcLoad(),
     };
     // [개편 2단계] 메뉴 묶음 — 화면 키 → 묶음, 묶음별 하위 탭(순서 = 표시 순서). 새 메뉴 해시(#today 등)는 첫 화면 별칭.
-    const TAB_GROUP = { dash: 'today', members: 'students', onboard: 'students', attn: 'students', notice: 'students', calendar: 'students',
+    const TAB_GROUP = { dash: 'today', members: 'students', attn: 'students', notice: 'students', calendar: 'students',
       cowork: 'company', cocodes: 'company', cotasks: 'company', coallow: 'company', coclose: 'company',
       chat: 'consult', library: 'settings', recruit: 'settings' };
     const GROUP_SUBS = {
-      students: [['members', '명단'], ['attn', '출석 진도'],   // (12/7 사용자) '명단 등록·추가' 하위 탭 뺌 — 등록·기수 이동은 AI가 #onboard 주소로 열어 처리
+      students: [['members', '명단'], ['attn', '출석 진도'],   // (12/7 사용자) '명단 등록·추가' 화면 삭제
       ['notice', '공지'], ['calendar', '일정·할 일']],
       company: [['cocodes', '기업·초대코드'], ['cotasks', '평가·면담 달력']],   // (12/7 사용자 정리) 기업 공지 뺌 — 보낸 공지 0건, 알림 켠 기업 0곳   // (10/23 사용자) 전담인력수당·월 마감 탭 뺌(섹션·로직은 보존)
       consult: [['chat', '대화방 (기업방·1:1)']],   // (12/7 사용자 정리) '1:1 상담' 뺌 — 상담 0건, 대화방 1:1이 같은 일
       settings: [['library', '자료'], ['recruit', 'FAQ']],   // (12/7 사용자 정리) 만족도·설문 뺌 — 만든 설문 0개, 응답 0건
     };
-    const TAB_ALIAS = { coallow: 'cotasks', coclose: 'cotasks', today: 'dash', students: 'members', company: 'cocodes', cowork: 'cocodes', send: 'notice', settings: 'library' };
+    const TAB_ALIAS = { onboard: 'members', coallow: 'cotasks', coclose: 'cotasks', today: 'dash', students: 'members', company: 'cocodes', cowork: 'cocodes', send: 'notice', settings: 'library' };
     function resolveTab(t) { return TAB_ALIAS[t] || t; }
     function renderSubnav(key) {
       const box = $('subnav'); const subs = GROUP_SUBS[TAB_GROUP[key]];
@@ -797,7 +735,6 @@
       if (tab === 'centers' && window.ADMIN_ROLE !== 'super_admin') tab = 'dash';   // 해시 직접 입력·뒤로가기로도 역할 게이트 우회 불가
       const key = tab;   // 하위 탭 강조용(onboard 는 members 섹션의 등록 세그먼트로 재매핑되기 전 값)
       let seg = null;
-      if (tab === 'onboard') { tab = 'members'; seg = 'onboard'; }   // '명단 등록' = 가입자 섹션의 등록 세그먼트
       // (10/22) 기업 묶음 — 기업 담당자 자료(sec-cowork) 한 화면을 칸별로 나눠 보여 줌 / 공지는 같은 화면을 학생·기업 대상으로
       const CW_VIEW = { cocodes: 'codes', cotasks: 'tasks', coallow: 'al', coclose: 'ms' };
       if (CW_VIEW[tab]) { cwView(CW_VIEW[tab]); tab = 'cowork'; }
@@ -823,7 +760,6 @@
     function moShow(seg) {
       moSeg = seg;
       [...$('sec-members').querySelectorAll(':scope > .card')].forEach(c => { c.style.display = seg === 'roster' ? '' : 'none'; });
-      $('sec-onboard').style.display = seg === 'onboard' ? 'block' : 'none';
       $('mo-hint').textContent = seg === 'roster'
         ? '참여학생은 정렬·필터 후 체크 → 개인 공지·코드 발급 / 휴대폰은 운영자만 열람'
         : 'CSV 일괄등록 · 단건 추가 · 기수 이동(졸업)';
@@ -842,7 +778,7 @@
     // 페이지 폼은 값만, 모달 폼은 '모달이 열려 있는 동안'만 검사 — 제출·취소 후 잔존 값이 상시 오탐하지 않게
     const DRAFT_IDS = ['n-title', 'n-body', 'l-title', 'l-url', 'c-title', 'c-memo',
       
-      'qa-cat', 'qa-q', 'qa-a', 'ch-text', 'as-name', 'ac-name', 'gr-to'];
+      'qa-cat', 'qa-q', 'qa-a', 'ch-text'];
     const MODAL_DRAFTS = {
       'qv-veil': ['qv-q', 'qv-a', 'qv-cat'],
       'qe-veil': ['qe-q', 'qe-a', 'qe-cat'],
@@ -2003,7 +1939,6 @@
       fillSel('rg-fsigned', ['가입', '미가입']);
       const cohorts = [...new Set(regCache.map(r => r.cohort).filter(Boolean))].sort();
       fillSel('rg-fcohort', cohorts);
-      fillSel('gr-from', cohorts);   // [정합성] 졸업(기수 일괄 이동) 출발 기수 선택지
       regRender();
     }
     function fillSel(id, vals) {
@@ -2333,24 +2268,6 @@
       logAction('CSV내보내기', (isStu ? '참여학생' : regSeg) + ' ' + rows.length + '행');
     });
     $('rg-clearsel').addEventListener('click', () => { regSel.clear(); regRender(); });
-    // [정합성] 졸업 = 기수 일괄 이동(graduate_cohort RPC, 센터 스코프). 데이터 보존, 선택 시 status='수료'.
-    $('gr-go')?.addEventListener('click', async () => {
-      const from = $('gr-from').value, to = $('gr-to').value.trim(), done = $('gr-done').checked;
-      if (!from || !to) { setStatus($('gr-status'), '옮길 기수와 새 기수를 입력하세요.', 'error'); return; }
-      if (!confirm(`'${from}' 기수를 '${to}'(으)로 일괄 이동할까요?` + (done ? " 상태도 '수료'로 표시됩니다." : ''))) return;
-      $('gr-go').disabled = true; setStatus($('gr-status'), '이동 중...', 'info');
-      try {
-        const { data, error } = await supabase.rpc('graduate_cohort', { p_from: from, p_to: to, p_set_completed: done });
-        if (error) throw error;
-        setStatus($('gr-status'), `${(data && data.rows) || 0}건 이동했어요.`, 'ok');
-        logAction('기수이동', from + '→' + to + (done ? ' (수료)' : ''));
-        $('gr-to').value = ''; $('gr-done').checked = false; regLoad();
-      } catch (e) {
-        const m = e.message || e;
-        setStatus($('gr-status'), /not_admin|no_center/.test(m) ? '권한 없음' : (/PGRST202|42883|function|schema cache/i.test(m) ? '서버 업데이트(설정 33) 적용 전이에요 — 시스템 담당자에게 요청해주세요.' : '오류: ' + m), 'error');
-      }
-      $('gr-go').disabled = false;
-    });
     // 일괄 삭제 — 학생 students / 기업담당자 company_contacts / 명단외·지원자 registrations (센터 스코프 RLS 직접 삭제)
     $('rg-bdelete').addEventListener('click', async () => {
       const sel = regCache.filter(r => regSel.has(r.id));
@@ -2904,142 +2821,6 @@ document.getElementById('out').innerHTML = h;
       if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
       return rows.filter(r => r.some(x => (x || '').trim() !== ''));
     }
-    let bulkRows = [], bulkType = '', _bulkGen = 0;
-    function bulkBuild() {
-      const gen = ++_bulkGen;                 // 레이스 가드: 더 최신 선택이 생기면 이 onload 결과는 폐기
-      const type = $('bulk-type').value;
-      const map = BULK_MAP[type];
-      const f = ($('bulk-file').files || [])[0];
-      bulkRows = []; bulkType = '';
-      if (!f) { $('bulk-preview').textContent = ''; $('bulk-upload').disabled = true; return; }
-      const rd = new FileReader();
-      rd.onload = () => {
-        if (gen !== _bulkGen) return;         // 그 사이 타입/파일이 바뀜 → 이 결과 무시(엉뚱한 매핑 업로드 방지)
-        // Excel '다른 이름으로 저장' 기본 CSV는 CP949 — UTF-8로 읽어 깨지면(U+FFFD) EUC-KR 재시도
-        const buf = rd.result;
-        let text = new TextDecoder('utf-8').decode(buf);
-        if (text.includes('�')) {
-          try { const alt = new TextDecoder('euc-kr').decode(buf); if (!alt.includes('�')) text = alt; } catch (_) {}
-        }
-        if (text.includes('�')) {   // 두 인코딩 모두 실패 — 깨진 이름이 그대로 명단에 들어가지 않게 차단
-          $('bulk-preview').innerHTML = '<span style="color:var(--coral-600)">한글이 깨져 읽혔어요 — Excel에서 <b>CSV UTF-8</b> 형식으로 다시 저장한 뒤 올려주세요.</span>';
-          $('bulk-upload').disabled = true; return;
-        }
-        const grid = parseCSV(text.replace(/^﻿/, ''));
-        if (grid.length < 2) { $('bulk-preview').textContent = '데이터 행이 없어요(머리글 + 1행 이상).'; bulkRows = []; bulkType = ''; $('bulk-upload').disabled = true; return; }
-        const hdr = grid[0].map(h => (h || '').trim());
-        const skipped = [];                    // 이름 없어 제외된 행 번호(머리글 제외, 1부터)
-        const built = grid.slice(1).map((cells, ri) => {
-          const o = {};
-          hdr.forEach((h, i) => {
-            const col = map[h]; if (!col) return;
-            const v = (cells[i] || '').trim(); if (v === '') return;
-            if (col === 'job_keys') o[col] = v.split(/[;|]/).map(s => s.trim()).filter(Boolean);
-            else o[col] = v;
-          });
-          if (!o.name) skipped.push(o);   // 빈 줄 필터링으로 원본 행 번호가 어긋날 수 있어 개수만 안내
-          return o;
-        }).filter(o => o.name);
-        bulkRows = built; bulkType = type;     // 파싱에 쓴 타입을 행과 함께 고정 → 업로드가 그 타입의 RPC 를 호출
-        const unmapped = hdr.filter(h => h && !map[h]);
-        // 업로드 전 미리보기 — 열 매핑 결과를 눈으로 확인하고 올리게(첫 5행)
-        const KOR = { name: '이름', student_no: '학번', phone: '휴대폰', dept_key: '학과', company: type === 'student' ? '소속기업' : undefined, job_keys: '직무', type1: '유형', semester: '학기', manager: '담당', cohort: '기수', biz_no: '사업자번호', status: '상태', contact_name: '담당자명', contact_phone: '담당자연락처', contact_email: '담당자이메일' };
-        const cols = [...new Set(built.flatMap(o => Object.keys(o)))];
-        const head = cols.map(c => `<th style="padding:4px 8px;border:1px solid var(--gray-200);background:var(--surface-sunken);font-size:12px">${esc(KOR[c] || c)}</th>`).join('');
-        const body = built.slice(0, 5).map(o => '<tr>' + cols.map(c => `<td style="padding:4px 8px;border:1px solid var(--gray-200);font-size:12px">${esc(Array.isArray(o[c]) ? o[c].join('·') : (o[c] || ''))}</td>`).join('') + '</tr>').join('');
-        $('bulk-preview').innerHTML =
-          '인식된 행 <b>' + bulkRows.length + '</b>개' +
-          (skipped.length ? ` · <span style="color:var(--coral-600)">이름 값이 없어 ${skipped.length}행 제외됨 — 파일에서 이름 열을 확인하세요</span>` : '') +
-          (unmapped.length ? ' · 무시된 열: ' + esc(unmapped.join(', ')) : '') +
-          (built.length ? `<div style="overflow-x:auto;margin-top:6px"><table style="border-collapse:collapse">${'<tr>' + head + '</tr>'}${body}</table>${built.length > 5 ? '<p class="note" style="margin:4px 0 0">…외 ' + (built.length - 5) + '행</p>' : ''}</div>` : '');
-        $('bulk-upload').disabled = bulkRows.length === 0;
-      };
-      rd.readAsArrayBuffer(f);
-    }
-    $('bulk-type')?.addEventListener('change', bulkBuild);
-    $('bulk-file')?.addEventListener('change', bulkBuild);
-    $('bulk-template')?.addEventListener('click', () => {
-      const type = $('bulk-type').value;
-      const blob = new Blob(['﻿' + BULK_TPL[type]], { type: 'text/csv;charset=utf-8' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-      a.download = (type === 'student' ? '학생명단' : '기업명단') + '_템플릿.csv'; a.click();
-    });
-    $('bulk-upload')?.addEventListener('click', async () => {
-      if (!bulkRows.length || !bulkType) return;
-      // 라이브 select 가 아니라, bulkRows 를 파싱할 때 고정해둔 bulkType 으로 RPC 선택(타입/행 불일치 방지)
-      const fn = bulkType === 'student' ? 'bulk_upsert_student_roster' : 'bulk_upsert_companies';
-      $('bulk-upload').disabled = true; setStatus($('bulk-status'), '업로드 중...', 'info');
-      const { data, error } = await supabase.rpc(fn, { p_rows: bulkRows });
-      $('bulk-upload').disabled = false;
-      if (error) {
-        const msg = /function|PGRST202|42883|schema cache/i.test(error.message || '') ? '서버 업데이트(설정 27·28) 적용 전이에요 — 시스템 담당자에게 요청해주세요.' : (error.message || error);
-        setStatus($('bulk-status'), '오류: ' + msg, 'error'); return;
-      }
-      setStatus($('bulk-status'), '' + ((data && data.count) || 0) + "건 처리됐어요 — 위의 '가입자 현황'에서 확인하세요.", 'ok');
-      $('bulk-file').value = ''; bulkRows = []; $('bulk-preview').textContent = '';
-      regLoad();   // 방금 올린 명단이 가입자 탭에 바로 보이게(교차 탭 정합성)
-    });
-
-    // [②c] 학생 1명 수기 추가 + 즉시 코드발급 — bulk_upsert_student_roster([1])·issueCode 재사용(center 서버 주입).
-    //   ⚠️ 파스타임이 아니라 로그인(refresh) 후 호출한다 → ADMIN_CENTER_ID 가 정해진 뒤라야 회사 목록이 센터로 좁혀진다.
-    let _addStuPickersDone = false;
-    async function populateAddStudentPickers() {
-      if (_addStuPickersDone) return; _addStuPickersDone = true;
-      const jobSel = $('as-job');
-      const jobNames = await loadJobs();   // [원장] jobs 테이블(center 스코프) — value=name 으로 저장돼 job_key 와 일치
-      if (jobSel) jobNames.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; jobSel.appendChild(o); });
-      const coSel = $('as-company');
-      const names = await loadCompanies();   // 센터 스코프 + 캐시(중복 쿼리 제거)
-      if (coSel) names.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; coSel.appendChild(o); });
-    }
-    $('as-add')?.addEventListener('click', async () => {
-      const name = $('as-name').value.trim();
-      if (!name) { setStatus($('as-status'), '이름을 입력하세요.', 'error'); return; }
-      // 휴대폰 선택 — 전화 없이 추가해도 sql/50(이름 단독 대조)로 코드 가입·알림 모두 동작
-      const ph = $('as-phone').value.trim();
-      const row = { name };
-      if (ph) row.phone = ph;
-      const no = $('as-no').value.trim(); if (no) row.student_no = no;
-      const job = $('as-job').value; if (job) row.job_keys = [job];
-      const co = $('as-company').value; if (co) row.company = co;
-      const coh = $('as-cohort').value.trim(); if (coh) row.cohort = coh;
-      $('as-add').disabled = true; setStatus($('as-status'), '추가 중...', 'info');
-      const { error: e1 } = await supabase.rpc('bulk_upsert_student_roster', { p_rows: [row] });
-      if (e1) {
-        const m = /function|PGRST202|42883|schema cache/i.test(e1.message || '') ? '서버 업데이트(설정 28) 적용 전이에요 — 시스템 담당자에게 요청해주세요.' : (e1.message || e1);
-        setStatus($('as-status'), '오류: ' + m, 'error'); $('as-add').disabled = false; return;
-      }
-      let codeMsg = '';
-      try { const code = await issueCode(name, ph); if (code) codeMsg = ' · 초대코드 ' + code; } catch (_) {}
-      $('as-add').disabled = false;
-      setStatus($('as-status'), '' + name + ' 명단 추가됨' + codeMsg + ' (가입은 학생이 코드로)', 'ok');
-      $('as-name').value = ''; $('as-no').value = ''; $('as-phone').value = ''; $('as-job').value = ''; $('as-company').value = ''; $('as-cohort').value = '';
-      regLoad();   // 가입자 탭에 바로 반영
-    });
-
-    // [②c] 기업 1명(곳) 수기 추가 + 즉시 코드발급 — bulk_upsert_companies([1])·issueCoCode 재사용(center 서버 주입).
-    $('ac-add')?.addEventListener('click', async () => {
-      const name = $('ac-name').value.trim();
-      if (!name) { setStatus($('ac-status'), '기업명을 입력하세요.', 'error'); return; }
-      const row = { name };
-      const mgr = $('ac-mgr').value.trim(); if (mgr) row.contact_name = mgr;
-      const ph = $('ac-phone').value.trim(); if (ph) row.contact_phone = ph;
-      const em = $('ac-email').value.trim(); if (em) row.contact_email = em;
-      $('ac-add').disabled = true; setStatus($('ac-status'), '추가 중...', 'info');
-      const { error: e1 } = await supabase.rpc('bulk_upsert_companies', { p_rows: [row] });
-      if (e1) {
-        const m = /function|PGRST202|42883|schema cache/i.test(e1.message || '') ? '서버 업데이트 적용 전이에요 — 시스템 담당자에게 요청해주세요.' : (e1.message || e1);
-        setStatus($('ac-status'), '오류: ' + m, 'error'); $('ac-add').disabled = false; return;
-      }
-      companies = null;   // loadCompanies 캐시 무효화 → 드롭다운·기업 탭에 즉시 반영
-      let codeMsg = '';
-      try { const code = await issueCoCode(name); if (code) codeMsg = ' · 기업코드 ' + code; } catch (_) {}
-      $('ac-add').disabled = false;
-      setStatus($('ac-status'), '' + name + ' 추가됨' + codeMsg + ' (담당자는 코드로 가입)', 'ok');
-      $('ac-name').value = ''; $('ac-mgr').value = ''; $('ac-phone').value = ''; $('ac-email').value = '';
-      coInfoLoad();   // 기업 코드·정보 다시 읽기
-    });
-
     // ===== [디자인 재정리] 오늘 머리 — '오늘 처리할 일 N건' = 모자란 학생 + 휴가·출장 + 미답변 상담 + 3일 안 마감 =====
     //   (10/23) '알림 못 받는 학생'은 오늘 할 일이 아니라 앱 세팅 과제라 큰 숫자에서 뺌(84명이 더해져 매일 90건대로 보이던 것)
     const dashCnt = { short: null, absence: null, chat: null, push: null, due: null, field: null, uv: null };
@@ -4594,7 +4375,7 @@ document.getElementById('out').innerHTML = h;
       } catch (_) { /* 폴백: 레거시 전체 콘솔 */ }
       applyRoleUI();
       await applyCenterVocab();   // [원장] 담당/유형/상태 등을 DB(centers.vocab)에서 먼저 배급 → 이후 모든 로더가 DB값 사용
-      dashLoad(); initPickers(); nLoad(); plLoad(); lLoad(); cLoad(); tkLoad(); ojLoad().then(ouLoad).catch(() => {}); chLoad(); regLoad(); uvLoad(); rcLoad(); coInfoLoad(); populateAddStudentPickers();
+      dashLoad(); initPickers(); nLoad(); plLoad(); lLoad(); cLoad(); tkLoad(); ojLoad().then(ouLoad).catch(() => {}); chLoad(); regLoad(); uvLoad(); rcLoad(); coInfoLoad();
       loadAttOptions().catch(() => {});   // [개편 7단계] 보내기 첨부 목록 — #notice 로 바로 열어도 채워지게
       attnLoad();   // 출석 진도도 첫 로드에 포함 — #attn 으로 바로 열거나 새로고침하면 빈 화면이던 것(기존 누락)
       if (['cocodes', 'cotasks', 'coallow', 'coclose'].includes(resolveTab(location.hash.slice(1)))) cwLoad().catch(() => {});   // [sql/70] #cowork 로 바로 열 때만(평소엔 탭을 열 때)
