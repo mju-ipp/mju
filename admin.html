@@ -6,7 +6,7 @@
   <title>관리자 · 일학습병행 앱</title>
   <meta name="theme-color" content="#002968" />
   <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./admin.css?v=20261207-1" /><!-- 배포 때 v 를 올려 캐시된 옛 스타일과 새 HTML 이 섞이지 않게 -->
+  <link rel="stylesheet" href="./admin.css?v=20261218-1" /><!-- 배포 때 v 를 올려 캐시된 옛 스타일과 새 HTML 이 섞이지 않게 -->
   <script src="./config.js"></script>
   <style>
     .msg{max-width:80%;padding:9px 12px;border-radius:12px;margin:5px 0;font-size:14px;white-space:pre-wrap}
@@ -86,11 +86,15 @@
       <div class="adm-subnav" id="subnav" role="tablist" aria-label="하위 화면" hidden></div>
       <!-- 전담인력(운영팀) 요약 -->
       <div class="tabsec" id="sec-dash">
-        <!-- [디자인 재정리 10/15] 오늘 = 먹색 머리(결론 문장 + 큰 숫자) + 처리할 일 목록. 0건 항목은 회색 한 줄로 접고, 자료 갱신 도구는 맨 아래 -->
         <div class="dash-hero">
-          <div class="when" id="d-when"></div>
-          <h2 class="hero-h">오늘 처리할 일 <span class="big" id="d-todo">–</span><span class="unit">건</span></h2>
-          <div class="meta"><span id="d-meta-fetch"></span></div>
+          <div class="hero-top"><div class="when" id="d-when"></div>
+            <button type="button" id="d-retry">다시 조회</button>
+          </div>
+          <div role="status" aria-atomic="true">
+            <h2 class="hero-h">오늘 처리할 일 <span class="hero-count"><span class="big" id="d-todo">–</span><span class="unit" id="d-unit" hidden>건</span></span></h2>
+            <p id="d-summary">아직 조회하지 않았어요.</p>
+          </div>
+          <div class="meta" id="d-meta-fetch"></div>
         </div>
         <!-- 옛 숫자 줄 — 값은 JS가 계속 채움(다른 곳 참조용), 화면에는 숨김 -->
         <div class="stat-row" hidden>
@@ -298,7 +302,8 @@
 
       <!-- 캘린더 -->
       <div class="tabsec" id="sec-calendar" style="display:none">
-        <h2 class="adm-h2">일정</h2>
+        <h2 class="adm-h2">일정·할 일</h2>
+        <p class="calendar-guide">날짜를 알리려면 <b>일정</b>에, 대상자가 직접 완료를 체크해야 하면 <b>할 일</b>에 등록하세요.</p>
         <div class="adm-2col">
           <details class="card reg-fold">   <!-- (12/7 사용자) 등록 폼은 접어 두고 목록을 넓게 -->
             <summary class="ph-card-title">일정 등록</summary>
@@ -308,7 +313,7 @@
             <input type="date" id="c-date" />
             <label for="c-kind">종류</label>
             <select id="c-kind" class="ph-select"><option>외부평가</option><option>마감</option><option>OT</option><option>특강</option><option>행사</option><option selected>기타</option></select>
-            <p class="note" style="margin:4px 0 0">오늘 화면의 'D-3 마감 임박' 숫자에는 종류가 <b>마감</b>인 일정만 집계돼요.</p>
+            <p class="note" style="margin:4px 0 0">종류를 <b>마감</b>으로 고르면 마감 3일 전부터 당일까지 ‘오늘’의 일정 마감에 포함돼요.</p>
             <label>대상</label>
             <div id="c-tgt"></div>
             <label for="c-memo">메모 (선택)</label>
@@ -326,11 +331,11 @@
             <div id="c-list"></div>
           </div>
         </div>
-        <!-- [할 일 관리] tasks — 학생·기업 앱의 체크 가능한 항목 + 요약 탭 진행률의 원장 -->
+        <!-- [할 일 관리] tasks — 학생·기업 앱의 체크 가능한 항목 -->
         <div class="adm-2col" style="margin-top:18px">
           <details class="card reg-fold">   <!-- (12/7 사용자) 등록 폼은 접어 두고 목록을 넓게 -->
             <summary class="ph-card-title">할 일 등록</summary>
-            <p class="note" style="margin:0 0 6px">일정과 달리 <b>완료 체크</b>가 붙어요 — 학생·기업 앱 홈에 표시되고 오늘 화면의 '이달의 확인 업무' 진행률로 집계됩니다.</p>
+            <p class="note" style="margin:0 0 6px">학생은 홈에서 <b>완료 체크</b>를 할 수 있어요. 마감일을 넣어도 ‘오늘’의 일정 마감에는 포함되지 않아요.</p>
             <label for="tk-title">제목 <span class="req">*</span></label>
             <input type="text" id="tk-title" placeholder="예: 9월분 출석결과확인 등록 (고용24)" />
             <label for="tk-aud">대상</label>
@@ -610,6 +615,7 @@
 
   <script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.min.js"></script>
   <script type="module">
+    import { workSummary } from './work-rules.js';
     import { supabase, configReady, setStatus, applyCenterVocab, friendlyError } from './app.js';
     const $ = id => document.getElementById(id);
     const esc = s => { const e = document.createElement('div'); e.textContent = s || ''; return e.innerHTML; };
@@ -710,7 +716,7 @@
         box.appendChild(b);
       });
     }
-    function showTab(tab, opts) {
+    function showTab(tab) {
       tab = resolveTab(tab);
       if (!TAB_KEYS.includes(tab)) tab = 'dash';
       if (tab === 'centers' && window.ADMIN_ROLE !== 'super_admin') tab = 'dash';   // 해시 직접 입력·뒤로가기로도 역할 게이트 우회 불가
@@ -733,7 +739,7 @@
       if ($('ch-room').classList.contains('open')) chClose();   // 다른 화면으로 가면 대화 창도 닫음
       TAB_KEYS.concat(['cowork']).forEach(t => { const el = $('sec-' + t); if (el) el.style.display = (t === tab ? 'block' : 'none'); });
       if (tab === 'members') moShow(seg || 'roster');   // 명시적 #members = 항상 현황(배지·지표 진입점 착지 보정). #onboard 만 등록 세그먼트
-      if (adminEmail && !(opts && opts.noLoad) && TAB_LOAD[tab]) TAB_LOAD[tab]();   // 로그인 전에는 조회 안 함
+      if (adminEmail && TAB_LOAD[tab]) TAB_LOAD[tab]();   // 로그인 전에는 조회 안 함
     }
 
     // 가입자 탭 하위 세그먼트 — 현황(가입자 표·가입 도움)과 명단 등록(CSV·단건·기수 이동)을 한 탭에서 전환
@@ -1287,7 +1293,7 @@
         pb.addEventListener('click', async () => {
           const { error: e } = await supabase.from('tasks').update({ published: !t.published }).eq('id', t.id);
           if (e) { alert('변경 실패: ' + (e.message || e)); return; }
-          logAction(t.published ? '할일내림' : '할일발행', t.title); tkLoad(); dashTasksLoad();
+          logAction(t.published ? '할일내림' : '할일발행', t.title); tkLoad();
         });
         wrap.appendChild(pb);
         if (t.due_date) {
@@ -1307,7 +1313,7 @@
         wrap.appendChild(mkDelBtn('삭제', async () => {
           const { data: del, error: e } = await supabase.from('tasks').delete().eq('id', t.id).select('id');
           if (e) throw e; if (!del || !del.length) throw new Error('row-level security');
-          logAction('할일삭제', t.title); tkLoad(); dashTasksLoad();
+          logAction('할일삭제', t.title); tkLoad();
         }, '할 일: ' + (t.title || '') + ' — 완료 체크 기록도 함께 삭제됩니다'));
         row.appendChild(wrap); el.appendChild(row);
       });
@@ -1331,7 +1337,7 @@
       logAction('할일등록', title + ' → ' + aud);
       setStatus($('tk-status'), '등록했어요 — 대상 앱 홈과 요약 카드에 바로 표시됩니다.', 'ok');
       $('tk-title').value = ''; $('tk-memo').value = ''; $('tk-link').value = ''; $('tk-due').value = '';
-      tkLoad(); dashTasksLoad();
+      tkLoad();
     });
 
     // ===== 발송 기록 =====
@@ -1695,8 +1701,9 @@
     const chAt = s => { const d = new Date(s), n = new Date(); return d.toDateString() === n.toDateString() ? d.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' }) : `${d.getMonth() + 1}/${d.getDate()}`; };
     async function chLoad() {
       const el = $('ch-list');
-      const { data, error } = await supabase.rpc('admin_chat_rooms');
-      if (error || !data || !data.ok) { loadFail(el, '대화방을 불러오지 못했어요.' + (error ? ' (' + error.message + ')' : ''), chLoad); return; }
+      setDashCnt('chat', null, '조회 중');
+      const { data, error } = await Promise.resolve(supabase.rpc('admin_chat_rooms')).catch(error => ({ error }));
+      if (error || !data?.ok || !Array.isArray(data.rooms)) { setDashCnt('chat', null); loadFail(el, '대화방을 불러오지 못했어요.' + (error ? ' (' + error.message + ')' : ''), chLoad); return; }
       chRooms = data.rooms || []; chMe = data.me || {};
       _chUnread = chRooms.reduce((a, r) => a + Number(r.unread || 0), 0); consultBadge();
       if (chCur) { const r = chRooms.find(x => x.id === chCur.id); if (r) chCur = r; }
@@ -2436,9 +2443,10 @@ document.getElementById('out').innerHTML = h;
     // ===== 운영 요약(대시보드) =====
     // 지표 카드 → 해당 탭으로 (보고 끝나는 대시보드가 아니라 행동으로 이어지게)
     document.querySelectorAll('.stat-cell[data-go]').forEach(c => c.addEventListener('click', () => { location.hash = c.dataset.go; }));
-    async function dashLoad() {
+    async function dashLoad(readOnly = false) {
+      for (const k of ['due', 'field', 'uv', 'short', 'absence']) setDashCnt(k, null, '조회 중');
       const st = $('d-status'); st.textContent = '';
-      const { data, error } = await supabase.rpc('admin_stats');
+      const { data, error } = await Promise.resolve(supabase.rpc('admin_stats')).catch(error => ({ error }));
       if (error) {
         setStatus(st, '요약 지표를 아직 쓸 수 없어요 — 시스템 담당자에게 서버 설정(R9 admin_stats) 적용을 요청해주세요.', 'error');
       } else if (data) {
@@ -2447,183 +2455,46 @@ document.getElementById('out').innerHTML = h;
       // 마감 임박(D-3) — 확인할 화면이 없는 tasks 대신, 카드 클릭이 향하는 일정 탭의 '마감' 일정으로 계산(소스=화면 일치)
       try {
         const t0 = ymdLocal(0), t3 = ymdLocal(3);
-        const { count: due3 } = await supabase.from('calendar_events').select('id', { count: 'exact', head: true }).eq('kind', '마감').gte('event_date', t0).lte('event_date', t3);
+        const { count: due3, error: dueError } = await supabase.from('calendar_events').select('id', { count: 'exact', head: true }).eq('kind', '마감').gte('event_date', t0).lte('event_date', t3);
+        if (dueError) throw dueError;
         $('d-due3').textContent = due3 ?? '–';
         $('d-due3-cell').classList.toggle('warn', due3 > 0);   // 경고색은 마감 임박이 실제로 있을 때만
         setDashCnt('due', due3);
-      } catch (_) { $('d-due3').textContent = '–'; }
+      } catch (_) { $('d-due3').textContent = '–'; setDashCnt('due', null); }
       // (11/30) 평가지·면담일지 — 안 받았고 마감이 오늘~3일 안(지난 건은 11/5 결정대로 뺌)
       try {
         const t0 = ymdLocal(0), t3 = ymdLocal(3);
-        const [{ data: ft0, error: fe }, me, { data: stm }] = await Promise.all([
+        const [{ data: ft0, error: fe }, me, { data: stm, error: se }] = await Promise.all([
           supabase.from('field_tasks').select('company_key,kind,due_on,title').is('done_on', null).gte('due_on', t0).lte('due_on', t3).order('due_on'),
           myAdminName(), supabase.from('students').select('company,manager')]);
+        if (fe || se || !Array.isArray(ft0) || !Array.isArray(stm)) throw new Error('평가·면담 조회 실패');
         // 내 담당 기업만(기업 탭 기본값과 같음) — 전체로 세면 다른 선생님 기업 일괄 마감까지 90건 가까이 됨
         const myCos = new Set((stm || []).filter(s => me && (s.manager || '').trim() === me).map(s => normCo(s.company)));
         const ft = me && myCos.size ? (ft0 || []).filter(t => myCos.has(normCo(t.company_key))) : (ft0 || []);
-        if (!fe) {
-          const md = s => `${Number(s.slice(5, 7))}/${Number(s.slice(8, 10))}`;
-          // 기업마다 한 줄로 묶음(과정이 여러 개면 같은 종류가 여러 건)
-          const byCo = new Map();
-          (ft || []).forEach(t => { const k = t.company_key || ''; if (!byCo.has(k)) byCo.set(k, []); byCo.get(k).push(t); });
-          $('d-field-list').innerHTML = [...byCo.entries()].map(([co, xs]) => {
-            const kinds = {}; xs.forEach(t => { kinds[t.kind] = (kinds[t.kind] || 0) + 1; });
-            const due = xs[0].due_on;
-            return `<div class="drow"><span class="dl"><b>${esc(co)}</b> · ${Object.entries(kinds).map(([k, n]) => esc(k) + (n > 1 ? ' ' + n + '건' : '')).join(', ')} · ${due === t0 ? '오늘 마감' : md(due) + ' 마감'}</span></div>`;
-          }).join('');
-          setDashCnt('field', (ft || []).length);
-        }
-      } catch (_) {}
+        const md = s => `${Number(s.slice(5, 7))}/${Number(s.slice(8, 10))}`;
+        // 기업마다 한 줄로 묶음(과정이 여러 개면 같은 종류가 여러 건)
+        const byCo = new Map();
+        (ft || []).forEach(t => { const k = t.company_key || ''; if (!byCo.has(k)) byCo.set(k, []); byCo.get(k).push(t); });
+        $('d-field-list').innerHTML = [...byCo.entries()].map(([co, xs]) => {
+          const kinds = {}; xs.forEach(t => { kinds[t.kind] = (kinds[t.kind] || 0) + 1; });
+          const due = xs[0].due_on;
+          return `<div class="drow"><span class="dl"><b>${esc(co)}</b> · ${Object.entries(kinds).map(([k, n]) => esc(k) + (n > 1 ? ' ' + n + '건' : '')).join(', ')} · ${due === t0 ? '오늘 마감' : md(due) + ' 마감'}</span></div>`;
+        }).join('');
+        setDashCnt('field', ft.length);
+      } catch (_) { setDashCnt('field', null); }
       try {
         const { count: uvN, error: ue } = await supabase.from('unverified_signups').select('id', { count: 'exact', head: true });
-        if (!ue) setDashCnt('uv', uvN || 0);
-      } catch (_) {}
+        setDashCnt('uv', ue ? null : uvN);
+      } catch (_) { setDashCnt('uv', null); }
+      dashShortLoad(readOnly);
+      dashAbsLoad(readOnly);
       // 오늘 발송 = push_logs 중 sent_at 이 오늘 0시 이후 (calendar.html 표준 Date 패턴)
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const { count } = await supabase.from('push_logs').select('id', { count: 'exact', head: true }).gte('sent_at', today.toISOString());
       $('d-sent').textContent = count ?? '?';
       // (10/27) 파이프라인 헬스·최근 활동 줄은 오늘 탭에서 뺌(사용자 "꼭 필요한 정보만")
       dailyLastLoad();   // [개편 4단계] 이번 달 출결 결과 반영 상태
-      dashShortLoad();   // [개편 5단계] 정규시간보다 인정시간이 모자란 학생
-      dashAbsLoad().catch(() => {});    // [sql/69] 휴가·출장 체크
     }
-
-    // (10/23) 최근 활동 이름 띄어쓰기 — 기록(admin_logs.action)은 그대로 두고 화면에서만
-    const LOG_LABEL = {
-      '가입기록삭제': '가입 기록 삭제', '가입자수정': '가입자 수정', '개인공지': '개인 공지', '공고발행': '공고 발행', '공지발행': '공지 발행', '공지발행(명단)': '공지 발행(명단)',
-      '공지삭제': '공지 삭제', '기수이동': '기수 이동', '기업공지': '기업 공지', '기업설문응답삭제': '기업 설문 응답 삭제', '기업정보저장': '기업 정보 저장', '기업코드발급': '기업 코드 발급',
-      '단계변경': '단계 변경', '담당자삭제': '담당자 삭제', '발송기록비움': '발송 기록 비움', '발송기록삭제': '발송 기록 삭제', '사례등록': '사례 등록', '상담답변': '상담 답변',
-      '상담삭제': '상담 삭제', '상담종료': '상담 종료', '설문발행': '설문 발행', '설문삭제': '설문 삭제', '설문응답삭제': '설문 응답 삭제', '일괄기수변경': '일괄 기수 변경',
-      '일괄삭제': '일괄 삭제', '일괄상태변경': '일괄 상태 변경', '일정등록': '일정 등록', '일정등록(명단)': '일정 등록(명단)', '일정삭제': '일정 삭제', '자료등록(명단)': '자료 등록(명단)',
-      '자료삭제': '자료 삭제', '지난일정정리': '지난 일정 정리', '지원자삭제': '지원자 삭제', '코드발급': '코드 발급', '코드일괄발급': '코드 일괄 발급', '투표발행': '투표 발행',
-      '투표삭제': '투표 삭제', '학생삭제': '학생 삭제', '할일등록': '할 일 등록', '할일복사': '할 일 복사', '할일삭제': '할 일 삭제', 'chat_post': '대화방 글',
-      'CSV내보내기': 'CSV 내보내기', 'FAQ공개': 'FAQ 공개', 'FAQ삭제': 'FAQ 삭제', 'FAQ수정': 'FAQ 수정',
-    };
-    const logLabel = a => LOG_LABEL[a] || a || '';
-    // ===== [medium-1] 이달의 확인 업무 — tasks 완료체크(sql/40 admin_task_progress) 진행률·미완료자 독촉 =====
-    // 동선: 진행률 바 → [미완료 N명 — 독촉 공지] → 가입자 regSel 프리필 → 기존 개인 공지 모달(pv) 재사용 → 사람이 확인 후 발송.
-    // 동명이인은 이름 매칭이 모호하므로 자동 선택에서 제외하고 안내만(오발송 방지 — 완전 자동화 금지 원칙).
-    async function dashTasksLoad() {
-      const list = $('d-tp-list'); if (!list) return;   // (10/27) 오늘 탭에서 칸을 뺌 — 함수는 보존
-      if (!list) return;
-      list.innerHTML = '<p class="note">불러오는 중...</p>'; setStatus($('d-tp-status'), '', 'info');
-      // 창: 지난 7일(놓친 마감 포함) ~ 앞으로 31일, 마감 임박순 6건
-      const tq = cols => supabase.from('tasks').select(cols)
-        .eq('published', true)
-        .gte('due_date', ymdLocal(-7)).lte('due_date', ymdLocal(31))
-        .order('due_date', { ascending: true }).limit(6);
-      let { data: tasks, error } = await tq('id,title,kind,due_date,audience,published,auto_key');
-      if (error) ({ data: tasks, error } = await tq('id,title,kind,due_date,audience,published'));   // sql/60 적용 전
-      if (error) { list.innerHTML = '<p class="note">할 일 목록을 불러오지 못했어요.</p>'; return; }
-      if (!(tasks || []).length) {
-        list.innerHTML = '<p class="note">이번 달 확인할 할 일이 없어요 — 학생 › 일정·할 일에서 할 일을 등록하면 여기에 진행률이 표시됩니다.</p>';
-        return;
-      }
-      list.innerHTML = '';
-      for (const t of tasks) {
-        const box = document.createElement('div');
-        box.style.cssText = 'padding:10px 0;border-bottom:1px solid var(--v-sunken)';
-        const dd = t.due_date ? Math.round((new Date(t.due_date) - new Date(ymdLocal(0))) / 86400000) : null;
-        const ddTxt = dd === null ? '' : dd < 0 ? `<span class="mju-badge mju-badge--danger">지남 D+${-dd}</span>` : dd === 0 ? '<span class="mju-badge mju-badge--danger">오늘 마감</span>' : `<span class="mju-badge ${dd <= 3 ? 'mju-badge--emph' : 'mju-badge--sky'}">D-${dd}</span>`;
-        box.innerHTML = `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">${esc(t.title)}</b> <span class="mju-badge mju-badge--neutral">${esc(t.audience || '전체')}</span> ${ddTxt} <span class="note">${esc(t.due_date || '')}</span><span style="margin-left:auto" class="note tp-prog">집계 중…</span></div>`;
-        list.appendChild(box);
-        // 월 학습활동서 할 일(sql/60) — 매월 1일 자동 생성, 마감 3일, 1일 전원·2일 미완료자에게 자동 알림
-        if (t.auto_key && t.auto_key.startsWith('diary:') && t.due_date) {
-          const dm = Number(t.due_date.slice(5, 7));
-          const an = document.createElement('div'); an.className = 'note'; an.style.margin = '4px 0 0';
-          an.textContent = `자동 할 일 · 알림 자동 발송: ${dm}/1 09시 전원, ${dm}/2 09시 완료 체크 안 한 학생`;
-          box.appendChild(an);
-        }
-        try {
-          const { data: p, error: pe } = await supabase.rpc('admin_task_progress', { p_task_id: t.id });
-          const prog = box.querySelector('.tp-prog');
-          if (pe) { prog.textContent = /function|does not exist|schema cache|PGRST202|42883/i.test(pe.message || '') ? '서버 설정(sql/40) 적용 후 표시돼요' : '집계 실패 — 새로고침해 보세요'; continue; }
-          if (!p || p.ok !== true) {
-            prog.textContent = (p && p.reason === 'company_audience') ? '기업 단위 집계는 서버 설정(sql/41) 적용 후 표시돼요' : '집계 불가';
-            continue;
-          }
-          prog.textContent = '';
-          const done = p.done || 0, total = p.total || 0;
-          const doneNames = Array.isArray(p.done_names) ? p.done_names : [];
-          const pending = Array.isArray(p.pending_names) ? p.pending_names : [];
-          const unknown = Array.isArray(p.unknown_names) ? p.unknown_names : [];
-          // (10/23) 진행률 분모 = 앱에 가입한 학생(완료+미완료). 미가입은 체크할 수 없어 따로 — '1/92'처럼 막대가 0%에 가깝게 보이던 것
-          //   (기업 단위 집계는 미가입 개념이 없어 그대로 total)
-          const base = p.company ? total : (done + pending.length) || total;
-          const pct = base ? Math.round(done / base * 100) : 0;
-          const bar = document.createElement('div');
-          bar.style.cssText = 'display:flex;align-items:center;gap:10px;margin-top:8px';
-          bar.innerHTML = `<div style="flex:1;height:4px;border-radius:2px;background:var(--v-line);overflow:hidden"><div style="width:${pct}%;height:100%;background:var(--v-primary)"></div></div><b style="font-size:13px;font-weight:500;white-space:nowrap">${done}/${base} 완료${!p.company && unknown.length ? `<span style="font-weight:400;color:var(--v-mute)"> · 앱 미가입 ${unknown.length}명 별도</span>` : ''}</b>`;
-          box.appendChild(bar);
-          // [명단 표시] 숫자만으론 누가 처리했는지 알 수 없어 이름을 그대로 편다(운영자 요청 2026-08-28).
-          //   완료·미완료·미가입 세 줄. 비어 있는 줄은 만들지 않는다. 이름은 PII라 화면 표시까지만(내보내기는 기존 복사 버튼).
-          const nameLine = (label, arr, color) => {
-            if (!arr.length) return;
-            const d = document.createElement('div');
-            d.style.cssText = 'margin-top:6px;font-size:12.5px;line-height:1.65;color:var(--v-mute);word-break:keep-all';
-            d.innerHTML = `<b style="color:${color}">${esc(label)} ${arr.length}${p.company ? '곳' : '명'}</b> · ${arr.map(esc).join(', ')}`;
-            box.appendChild(d);
-          };
-          nameLine('완료', doneNames, 'var(--v-ink)');
-          nameLine('미완료', pending, 'var(--v-ink)');
-          if (!p.company) nameLine('앱 미가입 — 설치 안내 필요', unknown, 'var(--v-mute)');
-          const act = document.createElement('div');
-          act.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px';
-          if (pending.length) {
-            if (!p.company && (dd === null || dd <= 3)) {
-              const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'mju-btn mju-btn--emph mju-btn--sm';
-              pb.innerHTML = `<i data-lucide="send"></i> 미완료 ${pending.length}명 — 독촉 공지`;
-              pb.addEventListener('click', () => tpNudge(t, pending));
-              act.appendChild(pb);
-            } else if (!p.company) {
-              // [개편 5단계] 독촉은 마감 D-3부터 — 그 전엔 셀프체크 미완료가 대부분이라 독촉이 이르다
-              const od = new Date(t.due_date); od.setDate(od.getDate() - 3);
-              const lb = document.createElement('span'); lb.className = 'note'; lb.style.margin = '0';
-              lb.textContent = `독촉 공지는 ${od.getMonth() + 1}/${od.getDate()}(D-3)부터 열려요`;
-              act.appendChild(lb);
-            } else {
-              const lb = document.createElement('span'); lb.className = 'note'; lb.innerHTML = `<b>미완료 기업 ${pending.length}곳</b>`; act.appendChild(lb);
-            }
-            const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'phone-btn'; cp.textContent = p.company ? '기업명 복사' : '이름 복사';
-            cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(pending.join('\n')); const o = cp.textContent; cp.textContent = '복사됨'; setTimeout(() => { cp.textContent = o; }, 1200); } catch (_) {} });
-            act.appendChild(cp);
-          }
-          // [Step 6-lite] 마감 리마인드 — 자동 무인 발송 대신 '초안 프리필 + 사람 확인 후 발행' (오발송 방지 원칙)
-          const nb = document.createElement('button'); nb.type = 'button'; nb.className = 'phone-btn'; nb.textContent = '안내 공지 초안';
-          nb.addEventListener('click', () => {
-            $('n-title').closest('details')?.setAttribute('open', '');   // (12/7) 접힌 공지 쓰기 칸 열기
-            $('n-title').value = '[마감 안내] ' + (t.title || '');
-            $('n-body').value = `'${t.title}' 마감일이 ${t.due_date || '(기한 확인)'} 입니다. 기한 내 처리 부탁드려요. 처리 후에는 앱 홈에서 완료 체크를 눌러주세요.`;
-            showTab('notice'); window.scrollTo({ top: 0 });
-          });
-          act.appendChild(nb);
-          box.appendChild(act);
-          if (window.lucide) window.lucide.createIcons();
-        } catch (_) { const prog = box.querySelector('.tp-prog'); if (prog) prog.textContent = '집계 실패'; }
-      }
-      if (typeof coN !== 'undefined' && coN) { const n = document.createElement('p'); n.className = 'note'; n.style.margin = '8px 0 0'; n.textContent = '기업 대상 할 일 ' + coN + '건은 기업 단위 체크(sql/41) 적용 후 여기에 표시됩니다.'; list.appendChild(n); }
-    }
-    // 미완료자 독촉 — regCache(가입자 명단)에서 이름 매칭 → regSel 프리필 → 기존 개인 공지 모달 재사용
-    function tpNudge(task, names) {
-      const pool = regCache.filter(r => (r.target_type || 'student') === 'student');
-      const picked = [], dup = [], miss = [];
-      names.forEach(nm => {
-        const hits = pool.filter(r => (r.name || '').trim() === String(nm).trim());
-        if (hits.length === 1) picked.push(hits[0].id);
-        else if (hits.length > 1) dup.push(nm);
-        else miss.push(nm);
-      });
-      if (!picked.length) { setStatus($('d-tp-status'), '가입자 명단에서 이름을 찾지 못했어요 — 학생 › 명단에서 [새로고침] 후 다시 시도해주세요.', 'error'); return; }
-      regSel.clear(); picked.forEach(id => regSel.add(id));
-      let note = '';
-      if (dup.length) note += `동명이인 ${dup.length}명(${dup.slice(0, 3).join(', ')}${dup.length > 3 ? ' 외' : ''})은 자동 선택에서 제외했어요 — 학생 › 명단에서 직접 선택하세요. `;
-      if (miss.length) note += `명단 미매칭 ${miss.length}명은 제외됐어요.`;
-      $('pv-title').value = '[확인 요청] ' + (task.title || '');
-      $('pv-body').value = `'${task.title}' 마감(${task.due_date || '기한 확인'})까지 완료 확인이 필요해요. 앱 홈에서 완료 체크를 눌러주세요. 이미 처리하셨다면 체크만 부탁드려요.`;
-      setStatus($('pv-status'), `미완료 ${picked.length}명 선택됨. ${note}`.trim(), note ? 'error' : 'info');
-      openModal('pv-veil');
-    }
-    $('d-tp-refresh')?.addEventListener('click', dashTasksLoad);
 
     // ===== 모집 콘텐츠 (공고·사례·QnA) =====
     const tblMissing = (m) => /relation|does not exist|schema cache/i.test(m || '');
@@ -2781,24 +2652,29 @@ document.getElementById('out').innerHTML = h;
     }
 
     // ===== 인증 =====
-    // ===== [디자인 재정리] 오늘 머리 — '오늘 처리할 일 N건' = 모자란 학생 + 휴가·출장 + 미답변 상담 + 3일 안 마감 =====
-    //   (10/23) '알림 못 받는 학생'은 오늘 할 일이 아니라 앱 세팅 과제라 큰 숫자에서 뺌(84명이 더해져 매일 90건대로 보이던 것)
-    const dashCnt = { short: null, absence: null, chat: null, push: null, due: null, field: null, uv: null };
-    const HERO_KEYS = ['short', 'absence', 'chat', 'due', 'field', 'uv'];   // (11/30) field = 평가·면담 3일 안 마감(안 받음), uv = 가입 도움 요청   // (10/27) chat = 대화방 안 읽은 학생 글
+    // 오늘 합계: 확인한 수만 숫자로 보관. 미조회·조회 중·실패·자료 없음은 0과 구분.
+    const HERO_LABEL = { short: '출결', absence: '휴가·출장', chat: '답할 글', due: '일정 마감', field: '평가·면담', uv: '가입 도움 요청' };
+    const HERO_KEYS = Object.keys(HERO_LABEL);
+    const dashCnt = Object.fromEntries(HERO_KEYS.map(k => [k, null]));
+    const dashState = Object.fromEntries(HERO_KEYS.map(k => [k, '미조회']));
+    $('d-retry').addEventListener('click', () => { dashLoad(true); chLoad(); });
     // (10/23 사용자 '나만 쓰는 게 아니니') 오늘 탭 '내 학생/전체' 칩 없앰 — 모자란 학생·알림 못 받는 학생·휴가·출장 모두 전체
     const dashScope = 'all';
     function renderHero() {
       const d = new Date();
       $('d-when').textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;
-      const vals = HERO_KEYS.map(k => dashCnt[k]);
-      $('d-todo').textContent = vals.every(v => v === null) ? '–' : vals.reduce((s, v) => s + (v || 0), 0);
-      setTabCnt('dash', vals.reduce((s, v) => s + (v || 0), 0));   // (10/27) '오늘' 메뉴 숫자 = 큰 숫자(전엔 휴가·출장만)
+      const {total, message, incomplete, pending} = workSummary(HERO_LABEL, dashCnt, dashState);
+      $('d-todo').textContent = total ?? '–';
+      $('d-unit').hidden = total === null;
+      setTabCnt('dash', total);
+      $('d-summary').textContent = message;
+      $('d-summary').classList.toggle('incomplete', incomplete);
+      $('d-retry').disabled = pending;
       const sec = (id, n, nid, unit) => { const el = $(id); if (!el) return; el.hidden = !n; if (nid) $(nid).textContent = n ? n + unit : ''; };
       // (10/27) 답할 글 — 상담 미답변·대화방 새 글을 한 칸에 줄로
       const ch = dashCnt.chat || 0;
       sec('d-consult-sec', ch, 'd-consult-n', '건');
       $('d-chat-row').hidden = !ch; $('d-chat-txt').textContent = ch ? `대화방에 학생이 쓴 새 글 ${ch}건` : '';
-      sec('d-push-sec', dashCnt.push, null, '명');   // 명 수는 dashPushLoad 가 범위에 맞춰 씀
       sec('d-due-sec', dashCnt.due, 'd-due-n', '건');
       sec('d-field-sec', dashCnt.field, 'd-field-n', '건');
       sec('d-uv-sec', dashCnt.uv, 'd-uv-n', '건');
@@ -2811,7 +2687,16 @@ document.getElementById('out').innerHTML = h;
       if (dashCnt.uv === 0) quiet.push('가입 도움 요청 없음');
       $('d-quiet').hidden = !quiet.length; $('d-quiet').textContent = quiet.join(' · ');
     }
-    function setDashCnt(k, n) { dashCnt[k] = (n == null || isNaN(n)) ? null : Number(n); renderHero(); }
+    function setDashCnt(k, n, state = '조회 실패') {
+      dashCnt[k] = Number.isSafeInteger(n) && n >= 0 ? n : null;
+      dashState[k] = dashCnt[k] === null ? state : '확인';
+      if (dashCnt[k] === null) {
+        if (k === 'short') { $('d-meta-fetch').textContent = ''; $('d-short-card').hidden = state !== '자료 없음'; }
+        if (k === 'absence') $('d-abs-sec').hidden = true;
+        if (k === 'chat') setTabCnt('consult', null);
+      }
+      renderHero();
+    }
     // 명단에 있는데 알림 켠 기기가 0인 학생 이름
     async function pushMissNames() {
       const [st, ps] = await Promise.all([supabase.from('students').select('name'), supabase.rpc('admin_push_status')]);
@@ -3140,11 +3025,16 @@ document.getElementById('out').innerHTML = h;
     }
 
     // 오늘 › 정규시간보다 인정시간이 모자란 학생
-    async function dashShortLoad() {
+    async function dashShortLoad(readOnly = false) {
+      setDashCnt('short', null, '조회 중');
+      try { await dashShortRows(readOnly); }
+      catch (_) { setDashCnt('short', null); }
+    }
+    async function dashShortRows(readOnly) {
       const list = $('d-short-list'); if (!list) return;
-      try { await fetchAttn(); } catch (_) {}
+      if (!await fetchAttn(readOnly)) { setDashCnt('short', null); return; }
       const dc = await loadDaily(true);
-      if (!dc.ok) { $('d-short-card').style.display = 'none'; return; }
+      if (!dc.ok) { setDashCnt('short', null); return; }
       // (10/23) 내 학생 = 명단 담당(students.manager)이 내 이름인 학생(휴가·출장 체크와 같은 기준). 내 이름이 없으면 전부 내 학생
       const [me, { data: mgrRows }] = await Promise.all([myAdminName(), supabase.from('students').select('name,manager')]);
       const mgrOfNm = {}; (mgrRows || []).forEach(s => { mgrOfNm[normNm(s.name)] = (s.manager || '').trim(); });
@@ -3164,8 +3054,8 @@ document.getElementById('out').innerHTML = h;
       // (10/23) 시각은 하나만 — 실적이 반영된 시각(없으면 출결 조회 시각)
       $('d-meta-fetch').textContent = dc.byName.size ? `출결 반영 ${fmtFetched(synced || fetched)}` : '';
       $('d-short-card').hidden = !!dc.byName.size && !itemsAll.length;
-      setDashCnt('short', dc.byName.size ? items.length : null);   // 큰 숫자·탭 배지 = 목록과 같은 기준(전체)
-      if (!dc.byName.size) { list.innerHTML = '<p class="note">이번 달 출결 결과를 아직 올리지 않았어요 — 아래 [출결 결과 올리기]로 올리면 여기에 표시돼요.</p>'; return; }
+      setDashCnt('short', dc.byName.size ? items.length : null, '자료 없음');   // 큰 숫자·탭 배지 = 목록과 같은 기준(전체)
+      if (!dc.byName.size) { list.innerHTML = '<p class="note">이번 달 출결 자료가 없어요. 학생 › 출석 진도에서 출결 결과를 올려 주세요.</p>'; return; }
       if (!items.length) {
         const others = itemsAll.length - items.length;
         list.innerHTML = `<p class="note">${others > 0 ? `${me ? esc(me) + ' 담당 학생 중' : '내 학생 중'} 모자란 학생은 없어요. 다른 선생님 담당 ${others}명은 [전체]에서 보여요.` : '모자란 학생이 없어요.'}</p>`;
@@ -3252,7 +3142,12 @@ document.getElementById('out').innerHTML = h;
       } catch (_) { return ''; }
     }
     const absScope = 'all'; let absAt = 0;   // (10/23) 내 학생/전체 칩 없앰 — 항상 전체
-    async function dashAbsLoad() {
+    async function dashAbsLoad(readOnly = false) {
+      setDashCnt('absence', null, '조회 중');
+      try { await dashAbsRows(readOnly); }
+      catch (_) { setDashCnt('absence', null); }
+    }
+    async function dashAbsRows(readOnly) {
       const list = $('d-abs-list'); if (!list) return;
       absAt = Date.now();
       const today = ymdLocal(0);
@@ -3262,8 +3157,7 @@ document.getElementById('out').innerHTML = h;
         myAdminName(),
         supabase.from('students').select('id,manager'),
       ]);
-      if (error) { $('d-abs-sec').hidden = true; setDashCnt('absence', null); return; }   // sql/69 적용 전
-      $('d-abs-sec').hidden = false;
+      if (error || !Array.isArray(abs)) { $('d-abs-sec').hidden = true; setDashCnt('absence', null); return; }   // sql/69 적용 전
       const mgrOf = {}; (mgr || []).forEach(s => { mgrOf[s.id] = (s.manager || '').trim(); });
       const isMine = a => !me || mgrOf[a.student_id] === me;   // 내 이름이 없으면 전부 내 학생으로
       // 그 달 과정 정규시간 — 과정 단위 제안과 '반영' 판정에 씀
@@ -3281,17 +3175,18 @@ document.getElementById('out').innerHTML = h;
       // 반영 판정: 그 학생의 그 날 정규시간이 없어졌으면 'applied' — 정규시간을 못 읽었으면 판정하지 않음(전부 반영으로 바뀌는 사고 방지)
       const has = (a) => dailyErr || (daily[a.day.slice(0, 7)] || []).some(r => r.day === a.day && normNm(r.name) === normNm(a.name) && Number(r.planned_hours) > 0);
       const gone = (abs || []).filter(a => !has(a));
-      if (gone.length) {
+      if (!readOnly && gone.length) {
         const uid = ((await supabase.auth.getSession()).data.session || {}).user?.id || null;
         await supabase.from('attendance_absences').update({ state: 'applied', handled_at: new Date().toISOString(), handled_by: uid, updated_at: new Date().toISOString() })
           .in('id', gone.map(a => a.id));
       }
-      const sent = await absNotify();   // 방금 반영된 건 + 지난번에 못 보낸 건
+      const sent = readOnly ? '' : await absNotify();   // 방금 반영된 건 + 지난번에 못 보낸 건
       const openAll = (abs || []).filter(a => has(a));
       const open = absScope === 'all' ? openAll : openAll.filter(isMine);
       $('d-abs-n').textContent = open.length ? open.length + '건' : '';
-      setDashCnt('absence', open.length);   // 오늘 처리할 일·탭 배지 = 목록과 같은 기준(전체)
-      $('d-abs-status').textContent = [gone.length ? `정규시간이 없어진 ${gone.length}건은 '반영'으로 표시했어요.` : '', sent].filter(Boolean).join(' ');
+      setDashCnt('absence', dailyErr ? null : open.length);   // 오늘 처리할 일·탭 배지 = 목록과 같은 기준(전체)
+      $('d-abs-sec').hidden = false;
+      $('d-abs-status').textContent = [dailyErr ? '정규시간을 확인할 수 없어 접수 목록만 표시해요. 오늘 합계는 보류했어요.' : '', !readOnly && gone.length ? `정규시간이 없어진 ${gone.length}건은 '반영'으로 표시했어요.` : '', sent].filter(Boolean).join(' ');
       absPlans = [];
       if (!open.length) {
         const others = openAll.length - open.length;
@@ -3319,7 +3214,7 @@ document.getElementById('out').innerHTML = h;
         const rows = daily[month].filter(r => r.course === course);
         const studs = new Set(rows.map(r => normNm(r.name)));
         const p = absPropose(month, rows, new Set(items.map(a => a.day)), today, items.map(a => a.want_day).filter(Boolean));
-        if (course && p.ops.length) (byMonth[month] = byMonth[month] || []).push({ label: course, ops: p.ops,
+        if (!dailyErr && course && p.ops.length) (byMonth[month] = byMonth[month] || []).push({ label: course, ops: p.ops,
           // [sql/90] 옮길 날 기록용 — 기업이 고른 날이 계획에 들어갔으면 그 날, 아니면 계획의 첫 넣는 날
           moves: items.map(a => ({ id: a.id, to: a.want_day && p.ops.some(o => o[0] === a.want_day && o[1] !== 'del') ? a.want_day : p.first })) });
         const nMove = absMoves[(items[0].company || '') + '|' + month] || 0;   // [sql/90] 이번 달 그 기업 변경 횟수(품질관리 — 잦으면 모니터링 대상)
@@ -3330,6 +3225,7 @@ document.getElementById('out').innerHTML = h;
             `<span class="ak ${a.kind}">${ABS_K[a.kind] || a.kind}</span><span class="aw">${esc(who.trim())}${a.want_day ? ' · 희망 ' + esc(mdOf(a.want_day)) : ''}${a.note ? ' · ' + esc(a.note) : ''}</span>` +
             `<button type="button" class="phone-btn" data-reject="${esc(a.id)}">반려</button></div>`;
         });
+        if (dailyErr) { h += '</div>'; return; }
         h += `<p class="abs-pr">빼기 ${p.out.map(x => `${mdOf(x.d)}(${dowOf(x.d)}) ${x.h}h`).join(', ') || '-'} → 넣기 ${esc(p.adds.join(', ') || '-')}</p>` +
           (p.short > 0 ? `<p class="abs-pr warn">이 달 안에 ${p.short}시간을 넣을 빈 평일이 없어요 — 다른 날을 직접 정해 주세요.</p>` : '') +
           (studs.size > 1 ? `<p class="abs-pr note">같은 과정 ${studs.size}명 모두 이 날짜로 함께 옮겨져요.</p>` : '') + `</div>`;
@@ -4306,13 +4202,14 @@ document.getElementById('out').innerHTML = h;
       } catch (_) { /* 폴백: 레거시 전체 콘솔 */ }
       applyRoleUI();
       await applyCenterVocab();   // [원장] 담당/유형/상태 등을 DB(centers.vocab)에서 먼저 배급 → 이후 모든 로더가 DB값 사용
-      dashLoad(); initPickers(); nLoad(); plLoad(); lLoad(); cLoad(); tkLoad(); ojLoad().then(ouLoad).catch(() => {}); chLoad(); regLoad(); uvLoad(); rcLoad(); coInfoLoad();
-      loadAttOptions().catch(() => {});   // [개편 7단계] 보내기 첨부 목록 — #notice 로 바로 열어도 채워지게
-      attnLoad();   // 출석 진도도 첫 로드에 포함 — #attn 으로 바로 열거나 새로고침하면 빈 화면이던 것(기존 누락)
-      if (['cocodes', 'cotasks', 'coallow', 'coclose'].includes(resolveTab(location.hash.slice(1)))) cwLoad().catch(() => {});   // [sql/70] #cowork 로 바로 열 때만(평소엔 탭을 열 때)
-      // URL 해시의 탭 복원(새로고침·재로그인 후 작업 위치 유지) — 위에서 전체 로드했으니 중복 조회는 생략
-      const t = resolveTab(location.hash.slice(1));
-      if (t && TAB_KEYS.includes(t) && !(t === 'centers' && window.ADMIN_ROLE !== 'super_admin')) showTab(t, { noLoad: true });
+      // 공통 배지·타기팅·오늘 요약만 선조회. 목록은 직접 링크와 탭 이동 모두 TAB_LOAD를 거친다.
+      initPickers(); coInfoLoad();
+      const resolved = resolveTab(location.hash.slice(1));
+      const initial = TAB_KEYS.includes(resolved) ? resolved : 'dash';
+      if (initial !== 'dash') dashLoad();
+      if (initial !== 'chat') chLoad();
+      if (initial !== 'members') uvLoad();
+      showTab(initial);
     }
     $('loginBtn').addEventListener('click', async () => {
       const email = $('email').value.trim(), password = $('pw').value;

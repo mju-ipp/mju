@@ -222,6 +222,7 @@
 
   <script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.min.js"></script>
   <script type="module">
+    import { studentQueue } from './work-rules.js';
     import { supabase, configReady, getQueryParam, isInAppBrowser, isStandalone, setStatus, friendlyError, attachPhoneFormat, getCenter, requireCenterId, centerLookupNetFailed, matchSel, getProfile, isPreview, closePreview, isPreviewBlocked } from './app.js';
 
     if (window.lucide) window.lucide.createIcons();
@@ -236,6 +237,7 @@
 
     // [sql/63] 학생 홈 상태 — 아래 renderAttendance/renderSchedule 호출보다 먼저 선언(let 은 선언 줄 전에 읽으면 오류)
     let _stuData = null;     // stuData() 한 번만 부른 결과(Promise)
+    let tasksExpanded = false;
     let homeYm = null, homeSel = null;   // 홈 달력이 보여주는 달·펼친 날(완료 체크 후 다시 그려도 유지)
     const _absByYm = {};     // [sql/69] 달마다 내 휴가·출장 체크 { byDay, size } — 체크·취소하면 그 달만 지우고 다시 읽음
     let homeKind = '';  // 그 달 일정 목록의 종류 거르기(옛 일정 화면 기능을 홈으로)
@@ -584,10 +586,23 @@
     }
 
     // 홈 일정 — calendar_events(center 스코프)에서 이번 달 + 다가오는 일정.
-    // calendar.html 의 visible()·dday()·토큰 병합 규칙을 그대로 사용. 실패/미해석이면 조용히 미표시(홈 회귀 0).
+    // calendar.html 의 visible()·dday()·토큰 병합 규칙을 그대로 사용. 학생은 조회 실패와 빈 목록을 구분.
     async function renderSchedule(prof) {
-      if (!configReady()) return;
       const mount = document.getElementById('home-cal');
+      const isCompany = prof.target_type === 'company';
+      const taskError = text => '<p class="task-error" role="alert">' + text + '</p><button type="button" class="task-retry">다시 시도</button>';
+      function bindRetry() {
+        mount.querySelector('.task-retry')?.addEventListener('click', e => {
+          e.currentTarget.disabled = true;
+          renderSchedule(prof);
+        });
+      }
+      function unavailable() {
+        if (isCompany) return;
+        mount.innerHTML = '<div class="card today-card">' + taskError('할 일과 일정을 불러오지 못했어요.') + '</div>';
+        bindRetry();
+      }
+      if (!configReady()) return unavailable();
       const pad = n => String(n).padStart(2, '0');
       const now = new Date();
       const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
@@ -608,9 +623,9 @@
           .select('title,event_date,kind,job_key,memo')
           .gte('event_date', monthStart).eq('center_id', cid)
           .order('event_date', { ascending: true });
-        if (error) return;
+        if (error || (!isCompany && !Array.isArray(data))) return unavailable();
         all = (data || []).filter(visible);
-      } catch (_) { return; }
+      } catch (_) { return unavailable(); }
       // 나에게만 지정된 일정(토큰) 병합 — calendar.html 과 동일(범위 RPC 우선, 미적용이면 기존 RPC)
       if (prof.token) {
         try {
@@ -628,7 +643,7 @@
       }
       // 기존 '할 일'(tasks) 합치기 — 마감일 있으면 일정으로(달력 점+목록), 마감 미정은 목록에 '미정'으로.
       //   audience(기업/매칭학생/전체)로 가시성 결정. 지난 마감은 7일까지 '지남 D+n'으로 노출(놓친 마감 인지 — TASKS v2 Q2).
-      let undated = [];
+      let undated = [], tasksLoaded = false;
       const weekAgo = new Date(now); weekAgo.setDate(weekAgo.getDate() - 7);
       const weekAgoStr = `${weekAgo.getFullYear()}-${pad(weekAgo.getMonth() + 1)}-${pad(weekAgo.getDate())}`;
       try {
@@ -638,15 +653,21 @@
           .in('audience', aud).eq('published', true).eq('center_id', cid)
           .order('due_date', { ascending: true });
         if (!terr && Array.isArray(tasks)) {
-          const seen = new Set(all.map(x => x.title + '|' + x.event_date));
+          // 학생은 일정과 제목·날짜가 같아도 별개 할 일. 기업의 기존 중복 처리만 유지.
+          const seen = isCompany ? new Set(all.map(x => x.title + '|' + x.event_date)) : new Set();
           tasks.forEach(t => {
+            const key = isCompany ? t.title + '|' + t.due_date : t.id;
+            if (!isCompany || t.due_date) {
+              if (seen.has(key)) return;
+              seen.add(key);
+            }
             if (t.due_date) {
-              if (t.due_date >= weekAgoStr && !seen.has(t.title + '|' + t.due_date)) {
+              if (t.due_date >= weekAgoStr) {
                 all.push({ title: t.title, event_date: t.due_date, kind: t.kind || '할 일', memo: t.memo, link: t.link, task_id: t.id, aud: t.audience });
-                seen.add(t.title + '|' + t.due_date);
               }
             } else undated.push({ title: t.title, memo: t.memo, link: t.link, task_id: t.id, aud: t.audience });
           });
+          tasksLoaded = true;
         }
       } catch (_) {}
       // [sql/70] 기업 담당자: 우리 회사 내부평가·면담일지 마감(field_tasks)을 홈 일정에 — 달력 칸에 글자로(사용자 10/22)
@@ -664,7 +685,6 @@
       // [TASKS v2] 내 완료 체크 상태 — 학생: 토큰(sql/40) / 기업담당자: 기업코드로 '기업' 할 일만 기업 단위(sql/41).
       //   RPC 미배포·무토큰·무코드면 체크 UI 없이 기존 표시(회귀 0).
       let myChecks = new Set(), checksOn = false;
-      const isCompany = prof.target_type === 'company';
       const chkIds = all.concat(undated).filter(r => r.task_id && (!isCompany || r.aud === '기업')).map(r => r.task_id);
       if (chkIds.length && (isCompany ? prof.code : prof.token)) {
         try {
@@ -752,7 +772,7 @@
           `<button type="button" class="ab-btn" data-kind="trip" data-d="${ds}">출장</button></div></div>`;
       }
 
-      // 다가오는 일정 — 일정+마감일 합본(오늘 이후) 최대 4건 + 마감 미정(최대 2건). 링크 있으면 '바로가기'.
+      // 홈 카드와 월별 목록 공용 행.
       const rowHtml = (r, badge) => {
         const safeLink = (r.link && /^https?:\/\//i.test(r.link)) ? r.link : null;
         const link = safeLink ? `<a class="tlink" href="${encodeURI(safeLink)}" target="_blank" rel="noopener">바로가기 ↗</a>` : '';
@@ -765,7 +785,14 @@
             ? `<button type="button" class="task-chk done" data-task="${r.task_id}" data-done="1" aria-label="완료 해제">✓ 완료</button>`
             : `<button type="button" class="task-chk" data-task="${r.task_id}" aria-label="완료 체크">완료 체크</button>`)
           : '';
-        // (10/16 사용자 요청) 목록은 제목·날짜만 — 메모(부연설명)는 빼고, 날짜를 누르면 아래 칸에서 볼 수 있음
+        if (!isCompany && r.task_id) {
+          const memo = r.memo?.trim() ? '<details class="task-memo"><summary>메모 보기</summary><div>' + esc(r.memo) + '</div></details>' : '';
+          const due = r.event_date ? sub + ' 마감 ' + badge : sub;
+          return `<div class="todo-item student-task" data-task-id="${r.task_id}"><div class="tt">${esc(r.title)}</div>` +
+            `<div class="td">${due}</div>` +
+            (link || memo ? `<div class="task-actions">${memo}${link}</div>` : '') + chk + '</div>';
+        }
+        // 일반 일정과 기업 목록은 날짜를 눌러 메모 확인
         return `<div class="todo-item"><div style="flex:1"><div class="tt"${done || r.done ? ' style="text-decoration:line-through;color:var(--v-mute)"' : ''}>${esc(r.title)}</div><div class="td">${sub}</div>${link}</div>${chk}${badge}</div>`;
       };
       // 그 달 일정 전체 목록 + 종류 거르기(옛 일정 화면 기능). 지난 일정은 '종료', 놓친 마감 할 일은 7일까지 '지남 D+n'(Q2)
@@ -779,15 +806,21 @@
         const dd = dday(r.event_date); return `<span class="dday ${dd.cls}">${dd.label}</span>`;
       };
       // (11/30 개편) 홈 맨 위 '할 일' — 아직 안 한 할 일(지난 7일 놓친 것 ~ 다음 달 7일 마감, 마감 미정)만. 달력 아래 목록에서는 뺌(중복)
-      const isOpenTask = r => r.task_id && !myChecks.has(r.task_id) && (!isCompany || r.aud === '기업');
+      const queue = studentQueue(all, undated, myChecks, weekAgoStr, ymAdd(thisYm, 1) + '-07');
+      const isOpenTask = r => queue.ids.has(r.task_id);
       function todoCard() {
         if (isCompany) return '';
-        const lim = ymAdd(thisYm, 1) + '-07';
-        const open = all.filter(r => isOpenTask(r) && r.event_date >= weekAgoStr && r.event_date <= lim).concat(undated.filter(isOpenTask));
-        const rows = open.slice(0, 5).map(r => rowHtml(r, r.event_date ? badgeOf(r) : `<span class="dday muted">미정</span>`)).join('');
-        return `<div class="card today-card"><p class="ph-card-title"><i data-lucide="list-checks"></i> 할 일${open.length ? ' <b class="today-n">' + open.length + '</b>' : ''}</p>` +
-          (rows || `<p class="today-none">지금 남은 할 일이 없어요</p>`) +
-          (open.length > 5 ? `<p class="ph-note" style="margin:8px 0 0">나머지 ${open.length - 5}건은 아래 달력 목록에</p>` : '') + `</div>`;
+        const open = queue.rows;
+        const title = '<p class="ph-card-title"><i data-lucide="list-checks"></i> 할 일';
+        if (!tasksLoaded) return '<div class="card today-card">' + title + '</p>' + taskError('할 일을 불러오지 못했어요.') + '</div>';
+        const rows = (tasksExpanded ? open : open.slice(0, 5)).map(r => rowHtml(r, r.event_date ? badgeOf(r) : '')).join('');
+        const notice = !chkIds.length ? '' : checksOn
+          ? '<p class="task-help">완료 체크는 내 기록용이며 실제 제출을 대신하지 않아요.</p>'
+          : prof.token ? taskError('완료 기록을 불러오지 못해 완료한 할 일도 표시될 수 있어요.')
+          : '<p class="task-help">완료 기록을 확인하려면 다시 인증해 주세요.</p>';
+        const toggle = open.length > 5 ? `<button type="button" id="student-task-toggle" aria-expanded="${tasksExpanded}" aria-controls="student-task-list">${tasksExpanded ? '접기' : '전체 보기 (' + open.length + '건)'}</button>` : '';
+        return '<div class="card today-card">' + title + (open.length ? ' <b class="today-n">' + open.length + '</b>' : '') + '</p>' + notice +
+          '<div id="student-task-list">' + (rows || '<p class="today-none">지금 남은 할 일이 없어요</p>') + '</div>' + toggle + '</div>';
       }
       function monthList(ym) {
         let rs = all.filter(r => r.event_date.slice(0, 7) === ym);
@@ -889,7 +922,7 @@
           if (isOjtDay(r) && (st !== 'ok' || absOf(ds))) h += absBlock(ds);   // 인정된 날은 체크할 일이 없음(이미 체크한 건 보여 줌)
           if (r.track !== 'offjt') h += ojtDayUnits(ds) || ojtUnits(ds.slice(0, 7));
         });
-        evts.forEach(r => { h += `<div class="oj-u"><span class="oj-u-s">${esc(r.kind || '일정')}</span><span class="oj-u-n">${esc(r.title)}</span>${r.memo ? `<span class="oj-u-meta">${esc(r.memo)}</span>` : ''}</div>`; });
+        evts.forEach(r => { h += `<div class="oj-u"><span class="oj-u-s">${!isCompany && r.task_id ? '할 일' : esc(r.kind || '일정')}</span><span class="oj-u-n">${esc(r.title)}</span>${r.memo ? `<span class="oj-u-meta">${esc(r.memo)}</span>` : ''}</div>`; });
         return h + '</div>';
       }
 
@@ -957,6 +990,14 @@
               (homeYm !== thisYm ? `<button type="button" class="hc-today" id="hc-today">이번 달로</button>` : '') +
           `</div>`;
         window.lucide?.createIcons();
+        if (!isCompany) {
+          bindRetry();
+          mount.querySelector('#student-task-toggle')?.addEventListener('click', () => {
+            tasksExpanded = !tasksExpanded;
+            draw();
+            mount.querySelector('#student-task-toggle')?.focus({ preventScroll: true });
+          });
+        }
         mount.querySelectorAll('.hc-chips .chip').forEach(b => b.addEventListener('click', () => { homeKind = b.dataset.k; draw(); }));
         mount.querySelector('#hc-prev')?.addEventListener('click', () => { homeYm = ymAdd(homeYm, -1); homeSel = null; draw(); });
         mount.querySelector('#hc-next')?.addEventListener('click', () => { homeYm = ymAdd(homeYm, 1); homeSel = null; draw(); });

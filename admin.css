@@ -289,11 +289,24 @@ body.adm .tabsec > .adm-h2, body.adm .tabsec .hq-head > .adm-h2{font-size:16px; 
 
 /* 오늘 — 먹색 결론 띠: 메뉴 선부터 오른쪽 끝까지 */
 body.adm .dash-hero{background:var(--v-head); color:#fff; margin:-32px -40px 8px; padding:20px 40px 18px}
-body.adm .dash-hero .when{font-size:13px; color:var(--v-mute-on-ink)}
-body.adm .dash-hero .hero-h{margin:6px 0 0; font-size:24px; font-weight:700; letter-spacing:-.01em; display:flex; align-items:baseline; gap:12px; color:#fff}
-body.adm .dash-hero .big{font-size:32px; font-weight:400; line-height:1; color:var(--v-on-head)}   /* (12/7 검수) 56px 숫자 타일 → 1~2건에 띠 170px는 과함 */
-body.adm .dash-hero .unit{font-size:17px; font-weight:400; color:var(--v-mute-on-ink)}
-body.adm .dash-hero .meta{margin-top:14px; display:flex; flex-wrap:wrap; gap:4px 20px; font-size:13px; color:var(--v-mute-on-ink); white-space:pre}
+body.adm .dash-hero .hero-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+body.adm .dash-hero .when{font-size:14px; color:var(--v-mute-on-ink)}
+body.adm #d-retry{min-height:40px; padding:6px 14px; border:1px solid var(--v-on-head); border-radius:8px; color:white; background:transparent; font:inherit; font-size:14px; cursor:pointer}
+body.adm #d-retry:hover:not(:disabled){color:var(--v-head); background:white}
+body.adm #d-retry:focus-visible{outline:2px solid white; outline-offset:3px}
+body.adm #d-retry:disabled{opacity:.65; cursor:wait}
+body.adm .dash-hero .hero-h{margin:4px 0 0; font-size:22px; font-weight:600; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; color:#fff}
+body.adm .hero-count{white-space:nowrap}
+body.adm .dash-hero .big{font-size:44px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.1; color:var(--v-on-head)}
+body.adm .dash-hero .unit{margin-left:4px; font-size:18px; font-weight:500}
+body.adm #d-summary{font-size:14px; margin:10px 0 0; line-height:1.6; color:white; word-break:keep-all}
+body.adm #d-summary.incomplete{padding-left:10px; border-left:3px solid #ffcf79; color:#ffe3ae}
+body.adm .dash-hero .meta{margin-top:8px; font-size:13px; color:var(--v-mute-on-ink)}
+body.adm #d-summary:empty,body.adm .dash-hero .meta:empty{display:none}
+body.adm #sec-dash .dsec-h{align-items:center; flex-wrap:wrap; margin-bottom:10px}
+body.adm #sec-dash .dsec-h .n:not(:empty){border-radius:6px; padding:2px 8px; background:var(--v-bg); color:var(--v-head); font-weight:700; white-space:nowrap}
+body.adm #sec-dash .drow + .drow{border-top:0}
+body.adm .calendar-guide{margin:0 0 16px; padding:12px 16px; background:var(--v-bg); border-left:3px solid var(--v-primary); line-height:1.65; font-size:14px; word-break:keep-all}
 
 /* 묶음 공통 틀 */
 body.adm .dsec{padding:28px 0 0}
@@ -309,9 +322,6 @@ body.adm .drow{display:flex; align-items:center; gap:16px; min-height:52px; padd
 body.adm .drow .dl{flex:1; min-width:0; font-size:14px}
 body.adm .dquiet{margin:20px 0 0; padding:14px 0; border-top:1px solid var(--v-line); border-bottom:1px solid var(--v-line); font-size:13px; color:var(--v-mute)}
 body.adm .dquiet[hidden]{display:none}
-/* 이번 달 마감(확인 업무) — 묶음 안 항목 사이 선 */
-body.adm #d-tp-list > div{border-top:1px solid var(--v-line); border-bottom:0 !important; padding:12px 0 !important}
-body.adm #d-tp-list > div:last-child{border-bottom:1px solid var(--v-line) !important}
 /* 자료 갱신 — 한 줄짜리 도구 */
 body.adm .dtools .trow{display:flex; align-items:center; gap:12px; min-height:52px; padding:8px 0; border-top:1px solid var(--v-line)}
 body.adm .dtools .trow:last-of-type{border-bottom:1px solid var(--v-line)}
@@ -336,7 +346,9 @@ body.adm .adm-2col > .card,body.adm .adm-2col > div > .card{padding-top:20px}
   body.adm .adm-nav-item{padding:0 14px}
   body.adm .adm-main{padding:16px 16px 48px}
   body.adm .dash-hero{margin:-16px -16px 8px; padding:20px 16px}
-  body.adm .dash-hero .big{font-size:44px}
+  body.adm .dash-hero .big{font-size:36px}
+  body.adm .dash-hero .hero-h{font-size:20px}
+  body.adm #sec-dash .drow{gap:8px; flex-wrap:wrap}
   body.adm .dtools .trow{flex-wrap:wrap}
 }
 body.adm .stat-row[hidden]{display:none}

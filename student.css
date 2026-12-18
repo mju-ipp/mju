@@ -218,3 +218,24 @@ body.tab-page .ph-header .ph-back{display:none}
 .faq-item{ border-bottom:1px solid var(--v-line); margin:0}
 
 .faq-item .fq-a{}
+
+/* 학생 홈 할 일: 긴 제목은 한 줄 폭 전체, 마감 표시는 날짜 바로 옆에 둔다. */
+#home-cal .student-task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;overflow-wrap:anywhere;border-color:var(--v-line);padding:12px 0}
+#home-cal .student-task .tt{grid-column:1/-1;font-weight:650;font-size:16px;line-height:1.5;color:var(--v-ink);word-break:keep-all}
+#home-cal .student-task .td{grid-column:1;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;font-size:14px}
+.student-task .dday{font-size:14px;font-weight:700}
+.student-task .dday.urgent{padding:2px 8px;border-radius:6px;background:var(--v-warn-bg);color:var(--v-warn)}
+.student-task .task-actions{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}
+.student-task .task-chk{grid-column:2;grid-row:2;min-height:44px;padding:8px 12px;background:var(--v-primary-bg);border:0;color:var(--v-primary)}
+.student-task .task-memo[open]{width:100%}
+@media(max-width:340px){#home-cal .student-task .td{font-size:13px}.student-task .task-chk{padding:8px}}
+.student-task .tlink,.student-task .task-memo summary{min-height:44px;margin:0;padding:10px 4px;font-size:14px;font-weight:700;color:var(--v-primary);cursor:pointer}
+.student-task .task-memo summary{width:fit-content;line-height:24px}
+.task-memo > div{padding:12px;border-radius:8px;background:var(--v-sunken);color:var(--v-ink);white-space:pre-wrap;font-size:14px;line-height:1.6}
+.today-card .task-help,.today-card .task-error{margin:4px 0 12px;font-size:14px;line-height:1.55;color:var(--v-mute);word-break:keep-all}
+.today-card .task-error{color:var(--v-warn)}
+.today-card .task-retry,#student-task-toggle{width:100%;min-height:44px;padding:10px;border:0;border-radius:8px;background:var(--v-primary-bg);color:var(--v-primary);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.today-card .task-retry{margin-bottom:12px}
+@media (prefers-color-scheme:dark){
+  #home-cal .today-card .today-n{color:var(--v-warn);background:var(--v-warn-bg)}
+}
